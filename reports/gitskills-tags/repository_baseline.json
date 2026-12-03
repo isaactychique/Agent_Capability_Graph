@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-03T17:20:10.041637+00:00",
+  "remote": "https://github.com/isaactychique/Agent_Capability_Graph",
+  "default_branch": "main",
+  "base_commit": "b6464c9c5bada8caf045c4d3ad8bef65e7de35d4",
+  "remote_head_at_final_check": "b6464c9c5bada8caf045c4d3ad8bef65e7de35d4",
+  "local_branch": "delivery/gitskills-keywords-v1",
+  "prior_pr": {
+    "number": 4,
+    "state": "closed",
+    "merged": false,
+    "branch_present": false
+  },
+  "publication_status": "user_approved_main_merge_and_data_release",
+  "pre_submission_checked_at": "2026-12-03T17:30:57.798098+00:00",
+  "authorization_scope": "GitSkills files and two release assets; main merge explicitly authorized; MCP remote writes require separate approval"
+}
