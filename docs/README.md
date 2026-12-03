@@ -9,7 +9,7 @@ Documentation is grouped by subject. Start with the
 | `architecture/` | [Workflow](architecture/workflow.md), [database architecture](architecture/architecture.md), [corpus policy](architecture/corpus_policy.md), [URI design](architecture/uri_design.md) |
 | `capabilities/` | [Capabilities](capabilities/capabilities.md), [provenance](capabilities/capability_provenance.md), [rule curation](capabilities/override_curation.md) |
 | `llm/` | [Detailed extraction workflow](llm/llm_workflow.md), [reference](llm/llm_extraction.md), [pilot results](llm/llm_pilot.md) |
-| `data/` | [Sources](data/data_sources.md), [release schema](data/gitskills.md), [integration](data/gitskills_integration.md), [metadata provenance](data/metadata_provenance.md) |
+| `data/` | [Sources](data/data_sources.md), [release schema](data/gitskills.md), [keyword processing](data/gitskills_tags.md), [integration](data/gitskills_integration.md), [metadata provenance](data/metadata_provenance.md) |
 | `validation/` | [SHACL](validation/validation.md), [semantic review protocol](validation/capability_validation.md), [query semantics](validation/query_semantics_review.md) |
 | `demos/` | [Commands](demos/demo_commands.md), [meeting brief](demos/meeting_brief.md) |
 | `lin/` | [Metadata recommendations](lin/metadata_mapping.md), original questions, extraction proposal and identity analysis |

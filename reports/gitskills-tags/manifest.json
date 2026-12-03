@@ -1,0 +1,95 @@
+{
+  "dataset": "gitskills-keywords",
+  "version": "gitskills-tags-v1",
+  "schema_version": 1,
+  "created_at": "2026-12-03T17:17:00.665456+00:00",
+  "scope": "full",
+  "sample_selection": null,
+  "input_dataset_revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "input_manifest_sha256": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+  "source_release": "https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-metadata-v1",
+  "runtime": {
+    "python": "3.14.0",
+    "duckdb": "2.0.0"
+  },
+  "implementation_sha256": {
+    "__init__.py": "08cb7c6d0d0aeaf73ab4ba989983c16d9c0afa6c1b15e6488c0f3ed24d7ec692",
+    "__main__.py": "75f727f9e9dd1e7f9e5bfc231d9c11ae2ab74e740eabb4bde8f6bf369321d64e",
+    "aggregate.py": "ba4bc371cc3490bc14f6502cff47785caae8455f1f32b509c3d23e221d49fade",
+    "export.py": "34c96fc2760826ae6c8c2c8787de421990e0d0d3d5732ceea3fc81ea3613d5ed",
+    "extract.py": "f59ad7bf49e76cdb3d5ccf0300ff14d547d4badd2872f802fbba0ca2eda6068a",
+    "inputs.py": "caf874d4cf6d8bda44857656df1f4bd4ec2e16df82c855c5bb4f9a0dbb04d5db",
+    "rules.py": "97fec12e843de5373bc9d44cc6b51265f6d2077eb33ff77dbae3d6207605a797",
+    "validate.py": "d0e5fc974e7b2db4330850ce8b2092899979d51559c036fefdc2aaedf39dca76"
+  },
+  "rules_sha256": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa",
+  "assets": {
+    "content_keywords.csv": {
+      "bytes": 63127014,
+      "sha256": "3298667f12099e36eba0b1e1d7cff9956c48b9a586ba3c51ad47fee739cd8383",
+      "rows": 748264
+    },
+    "content_keywords.parquet": {
+      "bytes": 7041167,
+      "sha256": "3e5308d7b7770f1cb3c71d1ea584cc983d84a24ed51e2c8e3d0a68868fdcf23f",
+      "rows": 748264
+    },
+    "input_manifest.json": {
+      "bytes": 11616,
+      "sha256": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f"
+    },
+    "keyword_statistics.csv": {
+      "bytes": 3385536,
+      "sha256": "7f378e5c5c96931db5f1f19afd418a0db02d5ae84f52fdedb3450083690b746a",
+      "rows": 83376
+    },
+    "keyword_statistics.parquet": {
+      "bytes": 602479,
+      "sha256": "4d1f86dcb082e58f161944e1b1813fda353ba26ad8e2ea34fcf5073e5ade3d32",
+      "rows": 83376
+    },
+    "pair_changes.csv": {
+      "bytes": 4629939,
+      "sha256": "fbcb53f88786761ca0d6a4ef4b03c744267ba7d7b66ef1589596b8edf440a368",
+      "rows": 70603
+    },
+    "pair_changes.parquet": {
+      "bytes": 622223,
+      "sha256": "343c3ddfd639dd077e9cfa0ca9dd29322e792ef35b3fd00057e57ba06cdb15a5",
+      "rows": 70603
+    },
+    "rules.json": {
+      "bytes": 250,
+      "sha256": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa"
+    },
+    "summary.json": {
+      "bytes": 3763,
+      "sha256": "af2123e6716f747971b742157fc1904230f1ff3b560ba0973028da085d66d51b"
+    },
+    "tag_declarations.csv": {
+      "bytes": 21487098,
+      "sha256": "6da02f13f7d36c61b4468f546f5a87c3f4718b5d5c923440c2b0a730e06480bc",
+      "rows": 145874
+    },
+    "tag_declarations.parquet": {
+      "bytes": 5967141,
+      "sha256": "be2efb979052d81b1769f933bf9038198e59d6554c4c2a2855c5538641e77820",
+      "rows": 145874
+    },
+    "transformations.csv": {
+      "bytes": 93579165,
+      "sha256": "98960b8e4c05f95813a634f0f91b896b55c402b86261a01a45f9fd257691dae0",
+      "rows": 758812
+    },
+    "transformations.parquet": {
+      "bytes": 13806267,
+      "sha256": "cfdeb962bd9fffc96767d3287217ee2ea7952544d4024b187e54bf2a6158617a",
+      "rows": 758812
+    },
+    "validation.json": {
+      "bytes": 15421,
+      "sha256": "569037f759239893b1515d0d66cdeaf59964690d791a031a5efdeaed7b1e355a"
+    }
+  },
+  "limitations": "Parsed declarations only; no semantic review, synonym merging, capability classification or behavior validation. Original parser failures remain source limitations."
+}

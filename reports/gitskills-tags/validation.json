@@ -1,0 +1,713 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "export_schema_version",
+      "actual": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "check": "manifest_checksum",
+      "actual": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+      "expected": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+      "passed": true
+    },
+    {
+      "check": "contents.parquet:sha256",
+      "actual": "21f9769629d5ef67929a8e130da9c999751faf4952a80bd7559c4defef13af58",
+      "expected": "21f9769629d5ef67929a8e130da9c999751faf4952a80bd7559c4defef13af58",
+      "passed": true
+    },
+    {
+      "check": "contents.parquet:sha256sums",
+      "actual": "21f9769629d5ef67929a8e130da9c999751faf4952a80bd7559c4defef13af58",
+      "expected": "21f9769629d5ef67929a8e130da9c999751faf4952a80bd7559c4defef13af58",
+      "passed": true
+    },
+    {
+      "check": "contents.parquet:bytes",
+      "actual": 325373410,
+      "expected": 325373410,
+      "passed": true
+    },
+    {
+      "check": "contents:schema",
+      "actual": [
+        {
+          "name": "file_sha",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parse_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "representative_repository",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "representative_path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "skill_license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "license_state",
+          "type": "VARCHAR"
+        }
+      ],
+      "expected": [
+        {
+          "name": "file_sha",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "parse_status",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "representative_repository",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "representative_path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "name_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "skill_license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "license_state",
+          "type": "VARCHAR"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "contents:rows",
+      "actual": 1877981,
+      "expected": 1877981,
+      "passed": true
+    },
+    {
+      "check": "occurrences.parquet:sha256",
+      "actual": "c67a8fc57e0b909b411c7d8aa900d4655a273bba760574d21b908421a3f5b2d7",
+      "expected": "c67a8fc57e0b909b411c7d8aa900d4655a273bba760574d21b908421a3f5b2d7",
+      "passed": true
+    },
+    {
+      "check": "occurrences.parquet:sha256sums",
+      "actual": "c67a8fc57e0b909b411c7d8aa900d4655a273bba760574d21b908421a3f5b2d7",
+      "expected": "c67a8fc57e0b909b411c7d8aa900d4655a273bba760574d21b908421a3f5b2d7",
+      "passed": true
+    },
+    {
+      "check": "occurrences.parquet:bytes",
+      "actual": 133606014,
+      "expected": 133606014,
+      "passed": true
+    },
+    {
+      "check": "occurrences:schema",
+      "actual": [
+        {
+          "name": "repo_full_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "filename",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "location_class",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "file_sha",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "discovered_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dedup_primary",
+          "type": "BIGINT"
+        },
+        {
+          "name": "content_fetched",
+          "type": "BIGINT"
+        },
+        {
+          "name": "content_sha_ok",
+          "type": "BIGINT"
+        },
+        {
+          "name": "frontmatter_valid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "history_fetched",
+          "type": "BIGINT"
+        },
+        {
+          "name": "first_commit_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "last_commit_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "commit_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "composition_fetched",
+          "type": "BIGINT"
+        },
+        {
+          "name": "composition_truncated",
+          "type": "BIGINT"
+        },
+        {
+          "name": "has_scripts",
+          "type": "BIGINT"
+        },
+        {
+          "name": "has_references",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sibling_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sibling_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "expected": [
+        {
+          "name": "repo_full_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "path",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "filename",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "location_class",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "file_sha",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "discovered_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "dedup_primary",
+          "type": "BIGINT"
+        },
+        {
+          "name": "content_fetched",
+          "type": "BIGINT"
+        },
+        {
+          "name": "content_sha_ok",
+          "type": "BIGINT"
+        },
+        {
+          "name": "frontmatter_valid",
+          "type": "BIGINT"
+        },
+        {
+          "name": "history_fetched",
+          "type": "BIGINT"
+        },
+        {
+          "name": "first_commit_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "last_commit_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "commit_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "composition_fetched",
+          "type": "BIGINT"
+        },
+        {
+          "name": "composition_truncated",
+          "type": "BIGINT"
+        },
+        {
+          "name": "has_scripts",
+          "type": "BIGINT"
+        },
+        {
+          "name": "has_references",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sibling_count",
+          "type": "BIGINT"
+        },
+        {
+          "name": "sibling_bytes",
+          "type": "BIGINT"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "occurrences:rows",
+      "actual": 3797117,
+      "expected": 3797117,
+      "passed": true
+    },
+    {
+      "check": "repositories.parquet:sha256",
+      "actual": "de24f4bd1b437d1bf296681d6452a3ec1598159bb216a904235521132b4612b5",
+      "expected": "de24f4bd1b437d1bf296681d6452a3ec1598159bb216a904235521132b4612b5",
+      "passed": true
+    },
+    {
+      "check": "repositories.parquet:sha256sums",
+      "actual": "de24f4bd1b437d1bf296681d6452a3ec1598159bb216a904235521132b4612b5",
+      "expected": "de24f4bd1b437d1bf296681d6452a3ec1598159bb216a904235521132b4612b5",
+      "passed": true
+    },
+    {
+      "check": "repositories.parquet:bytes",
+      "actual": 16768011,
+      "expected": 16768011,
+      "passed": true
+    },
+    {
+      "check": "repositories:schema",
+      "actual": [
+        {
+          "name": "repo_full_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "owner",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "repository_license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "repository_license_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "metadata_fetched",
+          "type": "BIGINT"
+        },
+        {
+          "name": "stars",
+          "type": "BIGINT"
+        },
+        {
+          "name": "forks",
+          "type": "BIGINT"
+        },
+        {
+          "name": "is_fork",
+          "type": "BIGINT"
+        },
+        {
+          "name": "language",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pushed_at",
+          "type": "VARCHAR"
+        }
+      ],
+      "expected": [
+        {
+          "name": "repo_full_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "owner",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "repository_license",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "repository_license_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "metadata_fetched",
+          "type": "BIGINT"
+        },
+        {
+          "name": "stars",
+          "type": "BIGINT"
+        },
+        {
+          "name": "forks",
+          "type": "BIGINT"
+        },
+        {
+          "name": "is_fork",
+          "type": "BIGINT"
+        },
+        {
+          "name": "language",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "created_at",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "pushed_at",
+          "type": "VARCHAR"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "repositories:rows",
+      "actual": 282200,
+      "expected": 282200,
+      "passed": true
+    },
+    {
+      "check": "metadata_fields.parquet:sha256",
+      "actual": "df5d4c2eca51aa2661dfe4dbd90f3cd5a846d1d372e58fdf4cdcd45fb26bf935",
+      "expected": "df5d4c2eca51aa2661dfe4dbd90f3cd5a846d1d372e58fdf4cdcd45fb26bf935",
+      "passed": true
+    },
+    {
+      "check": "metadata_fields.parquet:sha256sums",
+      "actual": "df5d4c2eca51aa2661dfe4dbd90f3cd5a846d1d372e58fdf4cdcd45fb26bf935",
+      "expected": "df5d4c2eca51aa2661dfe4dbd90f3cd5a846d1d372e58fdf4cdcd45fb26bf935",
+      "passed": true
+    },
+    {
+      "check": "metadata_fields.parquet:bytes",
+      "actual": 281358980,
+      "expected": 281358980,
+      "passed": true
+    },
+    {
+      "check": "metadata_fields:schema",
+      "actual": [
+        {
+          "name": "file_sha",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "scope",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "field",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_encoding",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_json",
+          "type": "VARCHAR"
+        }
+      ],
+      "expected": [
+        {
+          "name": "file_sha",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "scope",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "field",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_state",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_encoding",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "value_json",
+          "type": "VARCHAR"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "metadata_fields:rows",
+      "actual": 6663894,
+      "expected": 6663894,
+      "passed": true
+    },
+    {
+      "check": "duplicate_content_keys",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "duplicate_repository_keys",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "orphan_occurrence_contents",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "orphan_occurrence_repositories",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "orphan_fields",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "duplicate_field_keys",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "invalid_json_values",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "null_field_keys",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "unsupported_tag_scope",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "transformation_keys_unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "link_keys_unique",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "transformation_orphans",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "declarations_without_evidence",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "link_content_orphans",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "per_link_evidence_mismatch",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "frequency_missing_keywords",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "frequency_extra_keywords",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "frequency_duplicate_keywords",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "per_scope_frequency_mismatch",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "empty_keywords",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "unsupported_types_emitting_keywords",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "missing_links",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "extra_links",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "missing_scopes",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "extra_scopes",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "per_keyword_count_mismatch",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "frequency_sum",
+      "actual": 748264,
+      "expected": 748264,
+      "passed": true
+    },
+    {
+      "check": "evidence_sum",
+      "actual": 756350,
+      "expected": 756350,
+      "passed": true
+    }
+  ]
+}
