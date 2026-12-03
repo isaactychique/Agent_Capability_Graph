@@ -1,0 +1,61 @@
+{
+  "strict_list_policy": {
+    "top": {
+      "contents": 119087,
+      "distinct_labels": 68661,
+      "content_tag_pairs": 616068
+    },
+    "metadata": {
+      "contents": 12651,
+      "distinct_labels": 17814,
+      "content_tag_pairs": 68729
+    },
+    "union": {
+      "contents": 131585,
+      "distinct_labels": 75689,
+      "content_tag_pairs": 684363
+    }
+  },
+  "old_report_differences": [
+    [
+      "metadata",
+      "empty",
+      "59",
+      null
+    ],
+    [
+      "metadata",
+      "non_string_or_empty_items",
+      "9",
+      null
+    ],
+    [
+      "top",
+      "empty",
+      "514",
+      "2"
+    ],
+    [
+      "top",
+      "non_string_or_empty_items",
+      "440",
+      null
+    ]
+  ],
+  "registry_extra_counts": {
+    "repository_without_nonempty_url": 30051,
+    "remote_literal_url": 56267,
+    "publishedAt:parseable": 80165,
+    "updatedAt:parseable": 80165,
+    "statusChangedAt:parseable": 80165,
+    "repository_with_nonempty_url": 50114,
+    "remote_url_template": 529
+  },
+  "registry_nested_paths": 11459,
+  "source_spotcheck_requested_contents": 93,
+  "source_spotcheck_found_contents": 93,
+  "source_spotcheck_field_rows": 93,
+  "source_spotcheck_passed": 93,
+  "source_spotcheck_policy": "5 deterministic examples per anomaly kind, true empty labels, plus 30 md5-ordered content IDs; not random quality evaluation",
+  "note": "The lexical label empty is real source data in addition to the prior report using empty as a missing-value group."
+}

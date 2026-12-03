@@ -1,0 +1,5 @@
+scope,label,old_count,new_count
+metadata,empty,59,
+metadata,non_string_or_empty_items,9,
+top,empty,514,2
+top,non_string_or_empty_items,440,

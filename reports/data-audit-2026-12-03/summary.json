@@ -1,0 +1,505 @@
+{
+  "analysis_date": "2026-12-03",
+  "gitskills_revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "gitskills_source_hashes": {
+    "contents.parquet": "21f9769629d5ef67929a8e130da9c999751faf4952a80bd7559c4defef13af58",
+    "occurrences.parquet": "c67a8fc57e0b909b411c7d8aa900d4655a273bba760574d21b908421a3f5b2d7",
+    "repositories.parquet": "de24f4bd1b437d1bf296681d6452a3ec1598159bb216a904235521132b4612b5",
+    "metadata_fields.parquet": "df5d4c2eca51aa2661dfe4dbd90f3cd5a846d1d372e58fdf4cdcd45fb26bf935"
+  },
+  "gitskills_counts": {
+    "contents": 1877981,
+    "occurrences": 3797117,
+    "repositories": 282200,
+    "metadata_fields": 6663894,
+    "duplicate_content_keys": 0,
+    "duplicate_repository_keys": 0,
+    "orphan_occurrence_contents": 0,
+    "orphan_occurrence_repositories": 0,
+    "orphan_fields": 0,
+    "invalid_json_values": 0,
+    "duplicate_field_keys": 0
+  },
+  "gitskills_parse_status": {
+    "no_frontmatter": 164884,
+    "parsed": 1665672,
+    "unclosed_frontmatter": 843,
+    "invalid_yaml": 44760,
+    "malformed_opening": 1337,
+    "non_mapping_yaml": 213,
+    "duplicate_yaml_keys": 226,
+    "hash_mismatch": 42,
+    "non_string_keys": 4
+  },
+  "tags": {
+    "top": {
+      "declarations": 121798,
+      "contents_with_usable_tags": 120846,
+      "distinct_raw_strings": 72637,
+      "distinct_normalized_tags": 70030,
+      "content_tag_pairs": 617827,
+      "singleton_tags": 39271,
+      "top20": [
+        [
+          "saas",
+          6859
+        ],
+        [
+          "ai",
+          4198
+        ],
+        [
+          "security",
+          4068
+        ],
+        [
+          "cis",
+          3966
+        ],
+        [
+          "api",
+          3934
+        ],
+        [
+          "automation",
+          3890
+        ],
+        [
+          "specialized",
+          3382
+        ],
+        [
+          "workflow",
+          2788
+        ],
+        [
+          "expert",
+          2735
+        ],
+        [
+          "skill",
+          2341
+        ],
+        [
+          "testing",
+          2318
+        ],
+        [
+          "design",
+          2314
+        ],
+        [
+          "artifact/skill",
+          2292
+        ],
+        [
+          "kubernetes",
+          2198
+        ],
+        [
+          "database",
+          2092
+        ],
+        [
+          "mcp",
+          2074
+        ],
+        [
+          "linux",
+          1969
+        ],
+        [
+          "python",
+          1905
+        ],
+        [
+          "backend",
+          1855
+        ],
+        [
+          "analysis",
+          1811
+        ]
+      ]
+    },
+    "metadata": {
+      "declarations": 24076,
+      "contents_with_usable_tags": 24008,
+      "distinct_raw_strings": 24055,
+      "distinct_normalized_tags": 23543,
+      "content_tag_pairs": 80086,
+      "singleton_tags": 14849,
+      "top20": [
+        [
+          "security",
+          413
+        ],
+        [
+          "testing",
+          330
+        ],
+        [
+          "seo",
+          329
+        ],
+        [
+          "automation",
+          305
+        ],
+        [
+          "workflow",
+          284
+        ],
+        [
+          "ui",
+          258
+        ],
+        [
+          "python",
+          247
+        ],
+        [
+          "documentation",
+          229
+        ],
+        [
+          "mcp",
+          229
+        ],
+        [
+          "performance",
+          228
+        ],
+        [
+          "architecture",
+          225
+        ],
+        [
+          "community",
+          223
+        ],
+        [
+          "api",
+          216
+        ],
+        [
+          "design-system",
+          213
+        ],
+        [
+          "typescript",
+          207
+        ],
+        [
+          "research",
+          202
+        ],
+        [
+          "react",
+          193
+        ],
+        [
+          "cli",
+          191
+        ],
+        [
+          "audit",
+          175
+        ],
+        [
+          "planning",
+          170
+        ]
+      ]
+    },
+    "union": {
+      "declarations": 145718,
+      "contents_with_usable_tags": 144698,
+      "distinct_raw_strings": 85669,
+      "distinct_normalized_tags": 82761,
+      "content_tag_pairs": 697479,
+      "singleton_tags": 47741,
+      "top20": [
+        [
+          "saas",
+          6908
+        ],
+        [
+          "security",
+          4481
+        ],
+        [
+          "ai",
+          4323
+        ],
+        [
+          "automation",
+          4189
+        ],
+        [
+          "api",
+          4150
+        ],
+        [
+          "cis",
+          3966
+        ],
+        [
+          "specialized",
+          3384
+        ],
+        [
+          "workflow",
+          3071
+        ],
+        [
+          "expert",
+          2736
+        ],
+        [
+          "testing",
+          2647
+        ],
+        [
+          "design",
+          2453
+        ],
+        [
+          "skill",
+          2367
+        ],
+        [
+          "mcp",
+          2301
+        ],
+        [
+          "kubernetes",
+          2300
+        ],
+        [
+          "artifact/skill",
+          2292
+        ],
+        [
+          "database",
+          2244
+        ],
+        [
+          "python",
+          2152
+        ],
+        [
+          "linux",
+          1994
+        ],
+        [
+          "analysis",
+          1922
+        ],
+        [
+          "backend",
+          1914
+        ]
+      ]
+    },
+    "scope_overlap_contents": 156,
+    "scope_overlap_labels": 10812,
+    "anomaly_counts": {
+      "scalar_string_preserved_whole": 13116,
+      "scalar_delimiter_not_split": 9857,
+      "empty_list": 493,
+      "duplicate_normalized_members": 7641,
+      "long_label_over_80_chars": 2293,
+      "non_string_member:int": 397,
+      "non_string_member:dict": 1232,
+      "non_string_member:float": 202,
+      "non_tag_declaration:null": 72,
+      "non_string_member:boolean": 5,
+      "non_string_member:list": 31,
+      "non_tag_declaration:mapping": 17,
+      "non_string_member:null": 4,
+      "empty_string": 6,
+      "non_string_member:date": 1
+    },
+    "theme_matched_contents": 69355,
+    "theme_matched_labels": 73,
+    "theme_unmatched_contents": 75343
+  },
+  "registry": {
+    "collection": {
+      "started_at": "2026-12-02T12:34:37.669908+00:00",
+      "finished_at": "2026-12-02T12:45:21.273268+00:00",
+      "filter": "version=latest",
+      "pages": 802,
+      "rows": 80165,
+      "distinct_names": 80165,
+      "distinct_name_version": 80165,
+      "statuses": {
+        "active": 78967,
+        "deprecated": 1198
+      },
+      "with_remotes": 55020,
+      "with_packages": 29653
+    },
+    "recomputed_records": 80165,
+    "statuses": {
+      "active": 78967,
+      "deprecated": 1198
+    },
+    "field_states": {
+      "name": {
+        "absent": 0,
+        "null": 0,
+        "empty": 0,
+        "nonempty": 80165
+      },
+      "description": {
+        "absent": 0,
+        "null": 0,
+        "empty": 0,
+        "nonempty": 80165
+      },
+      "version": {
+        "absent": 0,
+        "null": 0,
+        "empty": 0,
+        "nonempty": 80165
+      },
+      "title": {
+        "absent": 17795,
+        "null": 0,
+        "empty": 0,
+        "nonempty": 62370
+      },
+      "repository": {
+        "absent": 29872,
+        "null": 0,
+        "empty": 179,
+        "nonempty": 50114
+      },
+      "websiteUrl": {
+        "absent": 26204,
+        "null": 0,
+        "empty": 0,
+        "nonempty": 53961
+      },
+      "packages": {
+        "absent": 50512,
+        "null": 0,
+        "empty": 0,
+        "nonempty": 29653
+      },
+      "remotes": {
+        "absent": 25145,
+        "null": 0,
+        "empty": 0,
+        "nonempty": 55020
+      },
+      "icons": {
+        "absent": 62779,
+        "null": 0,
+        "empty": 0,
+        "nonempty": 17386
+      },
+      "$schema": {
+        "absent": 0,
+        "null": 0,
+        "empty": 0,
+        "nonempty": 80165
+      }
+    },
+    "package_rows": 32337,
+    "remote_rows": 56796,
+    "both_packages_and_remotes": 5256,
+    "neither_packages_nor_remotes": 748,
+    "schemas": {
+      "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json": 76427,
+      "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json": 1992,
+      "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json": 953,
+      "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json": 625,
+      "https://static.modelcontextprotocol.io/schemas/2025-09-16/server.schema.json": 157,
+      "https://static.modelcontextprotocol.io/mcp/registry/schemas/2025-09-29/server.schema.json": 1,
+      "https://static.modelcontextprotocol.org/schemas/2025-12-11/server.schema.json": 5,
+      "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json#/definitions/ServerDetail": 2,
+      "https://registry.modelcontextprotocol.io/schemas/2025-12-11/server-bundle.json": 1,
+      "https://registry.modelcontextprotocol.io/schemas/server/2025-12-11.json": 1,
+      "https://registry.modelcontextprotocol.io/v0/schema/2025-12-11": 1
+    },
+    "distinct_lexical_repository_keys": 37018,
+    "repository_groups_multiple_names": 1217,
+    "names_in_shared_repository_groups": 14313,
+    "identical_description_groups": 1237,
+    "names_in_identical_description_groups": 3456,
+    "shared_endpoint_groups": 492,
+    "namespace_count": 48804,
+    "top_namespaces": [
+      [
+        "io.github.mrfentmen",
+        4295
+      ],
+      [
+        "io.github.sadri-dridi",
+        2366
+      ],
+      [
+        "io.github.pipeworx-io",
+        1936
+      ],
+      [
+        "io.usefulapi",
+        1767
+      ],
+      [
+        "io.github.mcp-dir",
+        1120
+      ],
+      [
+        "io.github.CloudCorpRecords",
+        607
+      ],
+      [
+        "dev.cotlet",
+        493
+      ],
+      [
+        "io.github.theluckystrike",
+        442
+      ],
+      [
+        "io.github.Evozim",
+        375
+      ],
+      [
+        "io.github.CSOAI-ORG",
+        354
+      ]
+    ],
+    "issue_counts": {
+      "no_package_or_remote": 748,
+      "short_description_lt30": 1060,
+      "description_review_keyword": 52
+    },
+    "package_registry_types": {
+      "npm": 20862,
+      "pypi": 6065,
+      "mcpb": 2801,
+      "oci": 2226,
+      "cargo": 185,
+      "nuget": 198
+    },
+    "remote_transport_types": {
+      "streamable-http": 55625,
+      "sse": 1171
+    },
+    "no_server_runtime_requests": true
+  },
+  "checks_passed": 4036,
+  "checks_total": 4036,
+  "limitations": [
+    "Registry is the saved 2026-12-02 latest-only traversal, not all history or a live 2026-12-03 count.",
+    "Registry crawl is not an atomic snapshot. Page continuity does not rule out concurrent updates.",
+    "GitSkills release file hashes and table integrity rechecked; original upstream Markdown was not all reparsed in this run.",
+    "Tag labels are source declarations, not capabilities; thematic mappings are limited exact-label proposals.",
+    "No endpoints or packages executed; active status is a registry label, not a test result."
+  ]
+}

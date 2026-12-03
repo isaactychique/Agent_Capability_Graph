@@ -1,0 +1,12 @@
+field,json_type,server_records
+$schema,str,80165
+_meta,dict,3220
+description,str,80165
+icons,list,17386
+name,str,80165
+packages,list,29653
+remotes,list,55020
+repository,dict,50293
+title,str,62370
+version,str,80165
+websiteUrl,str,53961

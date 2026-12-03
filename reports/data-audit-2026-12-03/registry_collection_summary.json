@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-12-02T12:34:37.669908+00:00",
+  "finished_at": "2026-12-02T12:45:21.273268+00:00",
+  "filter": "version=latest",
+  "pages": 802,
+  "rows": 80165,
+  "distinct_names": 80165,
+  "distinct_name_version": 80165,
+  "statuses": {
+    "active": 78967,
+    "deprecated": 1198
+  },
+  "with_remotes": 55020,
+  "with_packages": 29653
+}

@@ -1,0 +1,13 @@
+scope,value_type,encoding,state,declarations
+metadata,list,json,empty,14
+metadata,list,json,present,12652
+metadata,mapping,json,present,8
+metadata,null,json,empty,45
+metadata,string,json,present,11357
+top,list,json,empty,479
+top,list,json,present,119517
+top,list,typed_json,present,1
+top,mapping,json,present,9
+top,null,json,empty,27
+top,string,json,empty,6
+top,string,json,present,1759

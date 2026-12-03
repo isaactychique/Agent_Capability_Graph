@@ -1,0 +1,43 @@
+{
+  "base_commit": "7c81c560a4a76973d398616e867f25da44f19bd5",
+  "verification_date": "2026-12-03",
+  "method": "Full offline re-execution of the published scripts; JSON structure and CSV row multisets compared with archived reports.",
+  "reproduction_matches": {
+    "summary.json": true,
+    "tag_cooccurrence_method.json": true,
+    "tag_previous_report_differences.csv": true,
+    "registry_field_states.csv": true,
+    "tag_theme_rules.csv": true,
+    "registry_source_pages.csv": true,
+    "supplement.json": true,
+    "tag_types.csv": true,
+    "tag_theme_coverage.csv": true,
+    "registry_field_types.csv": true,
+    "validation.json": true,
+    "tag_cooccurrence_top100.csv": true,
+    "tag_cooccurrence_clusters.csv": true
+  },
+  "scripts_sha256": {
+    "cooccurrence.py": "3da9be5a473bdcbd1f460ca9929269e90e74032d9076d1ce1f863b06cbefbe5d",
+    "deepen.py": "58ece9d113991a41c94013422cb337950afaff9a46fc020dd90fec11baddc922",
+    "analyze.py": "0603be00fb68d9802f7e6bc908de507635d01ad1da7f11fdd59f5defe100e8fb"
+  },
+  "report_sha256": {
+    "summary.json": "910465784ec82bb06b965d52b44a1b81bec69252ba5ab150011402baeb95f5bf",
+    "tag_cooccurrence_method.json": "10711c7f491411fdd83d42cda09f745c16d2a2ef548749006b97f70437cf93a7",
+    "tag_previous_report_differences.csv": "cd6bb6c01153d5e2a1be5e25dc9dafe686fa8f4ec0cc7d97ddfb51d672a925a2",
+    "registry_field_states.csv": "f3fff5ae3a689c46f8fbd3faac38ad145abf5b3f6ce0008def1b6c4b2192ae12",
+    "tag_theme_rules.csv": "ad95980c592eb2e4dea91443e16ce44042ff405381e12745de1139f72e075ffb",
+    "registry_source_pages.csv": "84595195b0d887925b6bb8a019b7aaf31831bae89b254d839e243ccd575b4c09",
+    "supplement.json": "7478afc9685678ff683d24c5ba069b16309a0c7fef4bd3a6b2ef3f6b414e7444",
+    "tag_types.csv": "d099a5bf98ea57d09155e062d868825b6b189598c5478da7af654733f64dc15c",
+    "README.md": "1405f1c581e458932ff820f47a4f22aa26bc41867615fbd28ad55b2e5c442fbd",
+    "tag_theme_coverage.csv": "a2ecf32450cfa7ba90a2d8980de0a6b9dfb04034c4d325030143e0085cc02e43",
+    "registry_collection_summary.json": "2f27cca564d8550da0e5fb774cf77d0e1b3ace946fdcde59ee1ab40a7604b216",
+    "registry_field_types.csv": "529743076ea33e2fd09b0c1183bc532b8e7ff2e9f1868456a1999da8cee27e37",
+    "gitskills_release_manifest.json": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+    "validation.json": "929138b914db9bcdde73412f37c0f596f827c1a2d530bf35c255b90a6a410f22",
+    "tag_cooccurrence_top100.csv": "4dbd53752c3b7e58b8db87b6046b7fd01eb8fe259d4935471716e024abc176a2",
+    "tag_cooccurrence_clusters.csv": "7d1f41e2e6e89e2f9b1aa3be1d2ab0ead8a5abe96199601e609f39bc9b282c3a"
+  }
+}
