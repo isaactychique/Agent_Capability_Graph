@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T11:35:22.194734+00:00",
+  "checked_at": "2026-12-03T13:57:24.817323+00:00",
   "endpoint": "https://llm.tools.eurecom.fr/v1/models",
   "configured_model": "glm-5.3-flash",
   "models_http_status": 200,
