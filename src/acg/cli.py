@@ -25,6 +25,7 @@ def main():
     mode = extraction.add_mutually_exclusive_group(required=True)
     mode.add_argument('--prepare', action='store_true')
     mode.add_argument('--run', action='store_true')
+    mode.add_argument('--check', action='store_true', help='Check accessible models without generating text')
     extraction.add_argument('--api-format', choices=['openai-chat'])
     extraction.add_argument('--limit', type=int)
     commands.add_parser('competency-questions', help='Record execution coverage for the atomic competency catalogue')
@@ -52,7 +53,9 @@ def main():
         else: getattr(history,args.operation)()
         return
     if args.action == 'extract-capabilities':
-        from .llm_extraction import prepare, extract
+        from .llm_extraction import prepare, extract, check_connection
+        if args.check:
+            raise SystemExit(0 if check_connection() else 1)
         if args.prepare:
             prepare(args.limit)
         else:

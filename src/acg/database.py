@@ -191,7 +191,9 @@ def synchronize(refresh=False):
             from .skill_documents import DOCUMENT_SCHEMA, import_documents
             db.execute(DOCUMENT_SCHEMA)
             import_documents(db)
-            metadata={'schema_version':2,'collected_at':imported.get('collected_at'),'manifest':manifest,'selection':selection,'curated_collection_metadata':imported.get('collection_metadata',imported.get('repositories',{}))}
+            from .skill_metadata import import_metadata
+            import_metadata(db)
+            metadata={'schema_version':3,'collected_at':imported.get('collected_at'),'manifest':manifest,'selection':selection,'curated_collection_metadata':imported.get('collection_metadata',imported.get('repositories',{}))}
             db.executemany('INSERT INTO metadata VALUES(?,?)',[(k,encode(v)) for k,v in metadata.items()])
             if db.execute('PRAGMA foreign_key_check').fetchall():raise ValueError('Broken canonical foreign keys')
             if db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('SQLite integrity check failed')

@@ -1,0 +1,16 @@
+PREFIX acg: <urn:acg:ontology:>
+PREFIX schema: <https://schema.org/>
+# Explanation helper: source-level declarations, including explicit empty values.
+SELECT DISTINCT ?entity ?name ?field ?value ?status ?scope ?basis ?source ?url ?revision ?rawJson ?hash WHERE {
+ VALUES ?requestedField { __FIELD__ }
+ ?observation a acg:MetadataObservation ; acg:observesEntity ?entity ; acg:observedFieldName ?field .
+ FILTER(?field = ?requestedField || ?field = CONCAT("metadata.", ?requestedField))
+ OPTIONAL { ?entity schema:name ?name }
+ OPTIONAL { ?observation acg:hasObservedValue ?value }
+ OPTIONAL { ?observation acg:observationStatus ?status }
+ OPTIONAL { ?observation acg:metadataScope ?scope }
+ OPTIONAL { ?observation acg:metadataBasis ?basis }
+ OPTIONAL { ?observation acg:rawValueJson ?rawJson }
+ OPTIONAL { ?observation acg:sourceContentSha256 ?hash }
+ OPTIONAL { ?observation acg:reviewedSource ?source . OPTIONAL { ?source schema:url ?url } OPTIONAL { ?source acg:revision ?revision } }
+} ORDER BY ?entity ?field ?source

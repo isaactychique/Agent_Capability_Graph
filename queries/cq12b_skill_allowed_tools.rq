@@ -1,7 +1,20 @@
-# CQ12B — See competency_questions.md for the atomic question.
+# CQ12b — source declarations; unbound values mean unknown.
 PREFIX acg: <urn:acg:ontology:>
 PREFIX schema: <https://schema.org/>
 
-SELECT DISTINCT ?skill ?skillName ?allowedTool WHERE {
- ?skill a acg:AgentSkill ; schema:name ?skillName ; acg:allowedTool ?allowedTool .
-} ORDER BY ?skillName ?allowedTool
+SELECT DISTINCT ?skill ?name ?field ?value WHERE {
+?skill a acg:AgentSkill ; schema:name ?name .
+ {
+ ?observation a acg:MetadataObservation ; acg:observesEntity ?skill ;
+ acg:observedFieldName ?field .
+ VALUES ?field { "allowed_tools" "allowed-tools" "metadata.allowed-tools" "metadata.allowed_tools" }
+ ?observation acg:hasObservedValue ?value .
+ FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
+ }
+ UNION {
+ VALUES (?property ?field) { (acg:allowedTool "allowed-tools") }
+ ?skill ?property ?value .
+ # No invented field-level source for direct projections.
+ }
+}
+ORDER BY ?skill ?field ?value

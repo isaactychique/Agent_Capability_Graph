@@ -1,0 +1,11 @@
+PREFIX acg: <urn:acg:ontology:>
+PREFIX schema: <https://schema.org/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+# Diagnostic helper: fixed-vocabulary LLM candidates for a named resource.
+SELECT DISTINCT ?entity ?name ?claim ?capabilityLabel ?model ?quote ?start ?end ?reviewStatus WHERE {
+ VALUES ?name { __NAME__ }
+ ?entity schema:name ?name ; acg:hasCapabilityAssertion ?claim .
+ ?claim acg:llmModel ?model ; acg:assertedCapability ?capability ;
+        acg:evidenceText ?quote ; acg:evidenceStart ?start ; acg:evidenceEnd ?end ; acg:reviewStatus ?reviewStatus .
+ ?capability skos:prefLabel ?capabilityLabel .
+} ORDER BY ?capabilityLabel ?start

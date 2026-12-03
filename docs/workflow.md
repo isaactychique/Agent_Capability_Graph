@@ -9,7 +9,7 @@ from the LLM adapter that has not yet been exercised against EURECOM.
 - Solid arrows: implemented data/control flow; they do not mean every optional
   step has already been executed.
 - The LLM subgraph is implemented preparation/adapter code; its remote execution
-  and resulting fixed-v1 assertions are pending.
+  has now succeeded for one Skill; six fixed-v1 candidate assertions are integrated.
 - Public URI migration and baseline comparison are future work.
 - Snapshots are source evidence; SQLite is the canonical store; Turtle is the
   selected query artifact. These are different roles, not multiple active KGs.
@@ -46,9 +46,9 @@ flowchart TB
         SKOS["capabilities_v1.ttl<br/>20 fixed SKOS concepts - draft"]
         PROMPT["Versioned extraction prompt"]
         JOBS["Prepared LLM requests<br/>selected Skills + chunks + provenance"]
-        REMOTE["EURECOM endpoint<br/>NOT CALLED YET"]
+        REMOTE["EURECOM endpoint<br/>one-Skill pilot completed"]
         VALID["Validate allowed IDs, JSON and quote offsets"]
-        SAVED["Saved validated responses<br/>not present yet"]
+        SAVED["Saved validated responses<br/>two pilot responses present"]
         DB --> MAP
         RULES --> MAP
         DB --> JOBS
@@ -64,6 +64,8 @@ flowchart TB
         ENRICH["Apply task mappings and body candidates<br/>recheck saved LLM evidence if present"]
         DERIVE["Derive server capabilities from exposed tools"]
         TTL["data/processed/agent_capability_graph.ttl"]
+        DECLARED["skill_metadata.py<br/>declared fields + provenance + typed projections"]
+        DB --> DECLARED --> ENRICH
         DB --> BUILD
         BUILD --> ENRICH
         MAP --> ENRICH
@@ -74,7 +76,7 @@ flowchart TB
     subgraph Consumers["Reports and discovery"]
         INVENTORY["Inventory and review reports"]
         SHACL["SHACL structure and coverage<br/>separate outcomes"]
-        CQ["22 atomic competency questions<br/>SPARQL execution"]
+        CQ["27 atomic competency questions<br/>SPARQL execution"]
         TTL --> INVENTORY
         TTL --> SHACL
         TTL --> CQ
@@ -120,13 +122,14 @@ flowchart LR
 | Initial metadata collection | `ingestion/curated.py` | Maintained source manifest, upstream files | Curated snapshot and downloaded evidence |
 | Registry/Skill normalization | `ingestion/registry/` | Registry cache and Skill metadata | Accepted/quarantined normalized records and source statistics |
 | Pinned body collection | `skill_documents.collect_documents` | Registered direct URLs, commit revisions, expected hashes | Verified cache files and collection statuses |
+| Declared Skill metadata | `skill_metadata.py` | SQLite documents and source observations | Canonical metadata table, RDF declarations and metadata summary |
 | Canonical import | `database.synchronize` | Both import snapshots, selection, body caches | SQLite, database reports, refreshed mappings |
 | Skill subset selection | `selection.py` | Metadata quality, source evidence, frozen configuration | Stored selection and fingerprints |
 | Existing task extraction | `capabilities.generate_mappings` | SQLite descriptions/bodies, patterns and overrides | Generated mappings and body-document reports |
 | Fixed vocabulary preparation | `vocabulary.py` | Draft SKOS scheme, grouping rules, current RDF | Legacy-to-v1 proposal CSV and summary |
 | Explicit-rule provenance | `override_history.py` | Event history, evidence snapshots, proposals | Audited/materialized overrides and new declared decisions |
 | Description-only prompt contract | `capability_prompt.py` | Lin's separate prompt, description, HTTPS vocabulary | Rendered prompt and response validation; not the pipeline adapter |
-| Lin's query audit | `ingestion/gitskills/query_audit.py` | `docs/lin_docs /lin_queries.json`, queries in `queries/lin_compentency_queries/`, RDF | Independent snapshot CSVs and hash audit in `reports/nov26/` |
+| Lin's query audit | `ingestion/gitskills/query_audit.py` | `docs/lin_docs /lin_queries.json`, queries in `queries/`, RDF | Independent snapshot CSVs and hash audit in `reports/nov26/` |
 | LLM extraction | `llm_extraction.py` | Selected Skill evidence, fixed vocabulary, prompt | Offline jobs or saved model responses after explicit live execution |
 | RDF assembly | `build.py`, `rdf/` | Canonical selected inputs and annotation artifacts | One Turtle graph, corpus reports and review queue |
 | Inventory | `inventory.py` | RDF | Candidate/reviewed/unclassified counts |
@@ -300,7 +303,7 @@ sequenceDiagram
     CLI->>Files: Read versioned prompt and 20 concepts
     CLI->>Jobs: Save source-backed chunks and hashed jobs
     Note over CLI,Jobs: Offline preparation has been executed
-    Note over API: No EURECOM call has occurred yet
+    Note over API: One-Skill pilot succeeded; broader evaluation pending
 
     opt Explicit live run after endpoint/model/API confirmation
         User->>CLI: extract-capabilities --run --api-format openai-chat
@@ -326,8 +329,7 @@ sequenceDiagram
 
 Preparation uses full documents where available and descriptions as fallback.
 Documents are split into non-overlapping 8,000-character chunks, with absolute
-Unicode character offsets. Each job ID hashes its full messages. The current
-sample has eight prepared requests for five selected Skills.
+Unicode character offsets. Each job ID hashes its full messages. The latest pilot has two prepared requests for one selected Skill.
 
 Only the explicit OpenAI-chat adapter is implemented. Live execution requires
 `ACG_LLM_ENDPOINT`, `ACG_LLM_MODEL` and optionally `ACG_LLM_API_KEY` in the local
@@ -389,7 +391,7 @@ corpus-selection and identity reports.
 
 `ontology/acg.ttl` defines the model. Its triples are not automatically all copied
 into the data graph. The fixed SKOS graph is merged by saved-LLM application when
-that artifact exists; no live extraction result exists in the recorded snapshot.
+that artifact exists; six pilot candidate assertions are now integrated.
 
 Current identifiers remain provisional URNs. The proposed w3id.org namespace is
 not registered or deployed. See [URI design](uri_design.md) for the coordinated
@@ -411,6 +413,7 @@ All commands below start with `.venv/bin/python pipeline.py` from the project ro
 | `overrides propose --section skills --key pdf` | Existing rules and source evidence | Editable proposal; no approval | No |
 | `mappings` | SQLite, patterns and checked overrides | Generated mappings, document/fact reports and retained review worksheet | No |
 | `vocabulary` | Existing RDF, SKOS scheme, grouping rules | Legacy grouping proposals and summary | No |
+| `extract-capabilities --check` | Private configuration | GET model listing and availability report; no text generation | Yes |
 | `extract-capabilities --prepare` | Selected Skill evidence, prompt and fixed scheme | Latest offline request set | No |
 | `extract-capabilities --run --api-format openai-chat` | Prepared requests and endpoint environment | Explicit model calls, saved responses, errors and run artifacts | Yes |
 | `build` | Selected canonical inputs, config and optional saved LLM results | RDF, corpus reports and task review queue | No |
@@ -472,29 +475,21 @@ approval input to all extractors. New LLM assertions currently remain candidates
 a complete LLM-specific human decision workflow is still future work.
 
 [Competency questions](../queries/competency_questions.md) defines 22 proposed atomic questions.
-The current report contains 25 executions because CQ02 and CQ16 are instantiated separately
-for two formats and three bundle kinds. Some questions express ontology structure that the
+The current report contains 32 executions because CQ02 and CQ16 are instantiated separately
+for two formats, three bundle kinds, two source-label fields and two invocation settings. Some questions express ontology structure that the
 collectors do not yet populate. In particular, MCP resource/prompt inventories
 and risk signals may yield no results. Optional answer fields may remain unbound.
 
-### Lin's independent question proposal
+### Integrated contribution from Lin
 
-The root numbered queries implement the maintained 22-question atomic catalogue.
-Lin's queries are preserved in `queries/lin_compentency_queries/`, with an independent
-proposal in `docs/lin_docs /competency_questions.md`. Identical CQ numbers can refer
-to different questions; the two proposals still require joint reconciliation.
-`docs/lin_docs /lin_queries.json` supplies the paths for the standalone audit:
-
-```bash
-.venv/bin/python -m src.acg.ingestion.gitskills.query_audit
-```
-
-This regenerates `reports/nov26/` against the current graph. The committed audit
-currently describes an older graph snapshot identified by its hash; it must not
-be confused with `reports/queries/competency_coverage.csv`. Lin's additional
-metadata-field analysis under `reports/gitskills/values-2026-11-26/` informs future
-ontology/import changes; the presence of a field in the full dataset does not
-mean it is already populated in the selected graph.
+All numbered files are directly in `queries/`. Overlapping metadata questions
+were merged, and CQ21–CQ25 add source labels, author, invocation, argument hints
+and shared names. Original Lin identifiers map to canonical files in
+`docs/lin_docs /lin_queries.json`; no parallel query implementations remain.
+The current report covers 27 questions and 32 parameterized executions.
+Historical `reports/nov26/` remains tied to its recorded graph hash. Additional
+full-corpus metadata analysis does not automatically populate selected entities;
+see [metadata provenance](metadata_provenance.md).
 
 ## 9. Current recorded snapshot
 
@@ -503,13 +498,13 @@ mean it is already populated in the selected graph.
 | Canonical corpus | 510 servers, 55 tools, 275 Skills |
 | Complete imported Skill documents | 243 across the full store; 105 in the selected subset |
 | Selected RDF | 10 servers, 55 tools, 110 Skills |
-| RDF size and detailed tasks | 7,751 triples; 154 detailed capability concepts; 221 assertions |
+| RDF size and tasks | 12,720 triples; 154 detailed + 3 selected fixed-v1 capability concepts; 227 assertions |
 | Task coverage | 10/10 servers, 55/55 tools, 109/110 Skills; no reviewed annotations |
 | Body fact proposals | 182 across the store, not all present in the selected RDF |
 | Fixed vocabulary | 20 draft SKOS concepts; detailed tasks have not been replaced |
 | Legacy clustering | 113 single matches, 23 ambiguous and 18 unresolved |
-| Competency formulations | 22 atomic questions, 25 executions without query errors |
-| LLM | Eight offline requests for five Skills; no EURECOM execution |
+| Competency formulations | 27 atomic questions, 32 executions without query errors |
+| LLM | Two validated live responses for one Skill, three fixed categories and six candidate assertions |
 | Validation | Structure passes; one unclassified placeholder Skill |
 
 `template-skill` contains a description to be replaced. It remains unclassified
@@ -550,11 +545,11 @@ configuration first when intentionally enlarging the Skill subset.
 
 After confirming the API contract and setting endpoint/model credentials locally,
 use the explicit live extraction command and then rebuild. The current endpoint
-is still unconfigured. Do not interpret prepared jobs as completed extractions.
+is configured locally but now exposes the configured model; the first pilot succeeded. Do not interpret prepared jobs as completed extractions.
 
 ### Review and evaluate
 
-1. Review the 22 atomic questions and fixed vocabulary with Lin.
+1. Review the 27 atomic questions and fixed vocabulary with Lin.
 2. Inspect ambiguous/unresolved grouping proposals.
 3. Inspect evidence and label the retained small evaluation worksheet.
 4. Run configured extraction, inspect model errors and abstentions, then review
@@ -573,3 +568,36 @@ is still unconfigured. Do not interpret prepared jobs as completed extractions.
 - [Supervisor demo commands](demo_commands.md)
 - [Meeting deliverables and pending work](5th_Report.md)
 - [Reports and their producers](../reports/README.md)
+
+## Declared metadata extension
+
+The canonical import now populates `skill_metadata` from stored frontmatter and
+normalized source declarations. The RDF builder emits source-linked observations
+and supported typed properties. The first selected import found 384 observations,
+including versions, authors, categories and argument hints. Tags and invocation
+flags remain absent when not declared in the selected sources. The ontology and
+SHACL shapes cover this extension. See [metadata provenance](metadata_provenance.md).
+
+## December 2: query semantics and EURECOM preparation
+
+The canonical queries now separate minimal discovery answers from explanation
+helpers. CQ01 no longer requires server or source bindings; metadata questions
+return populated declarations and `metadata_evidence.rq` exposes provenance and
+empty observations. See [the review matrix](query_semantics_review.md), covering
+all 27 questions. Synthetic checks are reproducible through
+`tests/check_query_contracts.py` and are distinct from human relevance judgments.
+
+EURECOM supplied `https://llm.tools.eurecom.fr/v1` and model `glm-5.3-flash`.
+The adapter accepts that base URL or the full chat-completions URL, records a run
+manifest, and reads the key only from the environment. No live call is recorded;
+a previously hardcoded key was removed and must be replaced. The fixed SKOS
+vocabulary still requires joint approval before a full extraction campaign.
+
+## First completed EURECOM pilot
+
+See [llm_pilot.md](llm_pilot.md): two chunks from azure-cosmos-db-py produced six
+candidate assertions over database management, software development and testing.
+Python resolves exact, unambiguous quotes; the original model output and any
+location corrections remain saved and are replayed by the builder. Earlier
+timeouts and offset rejections are archived. Technical validation and SHACL do
+not approve the semantic classification.

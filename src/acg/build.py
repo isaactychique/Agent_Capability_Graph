@@ -65,6 +65,10 @@ def build(refresh=False):
     for prefix, namespace in supplemental.namespaces():
         if prefix in ('acg', 'schema', 'skos'):
             graph.bind(prefix, namespace)
+    from .skill_metadata import project
+    from .database import connect
+    with connect() as db:
+        project(graph, db)
     generate_mappings()
     enrich_capabilities(graph, records, chosen, mapping)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

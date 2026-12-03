@@ -1,4 +1,6 @@
-# Supervisor demo commands — November 26, 2026
+# Supervisor demo commands — current workflow
+
+For today's short walkthrough, use [meeting_brief.md](meeting_brief.md).
 
 Run from the project root. These commands use the existing `.venv` and local data.
 
@@ -19,7 +21,7 @@ python pipeline.py run
 
 `run` builds the selected RDF, prints its inventory and runs SHACL. It does not
 collect new sources or call a remote LLM. Current recorded graph: 10 servers,
-55 tools, 110 Skills, 7,751 triples and 221 assertions. Counts may change after
+55 tools, 110 Skills, 12,720 triples and 227 assertions. Counts may change after
 source updates. Structural validation passes; coverage retains `template-skill`.
 
 Individual stages, if explaining the pipeline step by step:
@@ -64,10 +66,17 @@ python pipeline.py query cq17_repositories.rq
 python pipeline.py query cq18_compatibility.rq
 python pipeline.py query cq19_unclassified.rq
 python pipeline.py query cq20_review_status.rq
+python pipeline.py query cq21_skill_tags.rq --field tags
+python pipeline.py query cq21_skill_tags.rq --field category
+python pipeline.py query cq22_skill_authors.rq
+python pipeline.py query cq23_skill_invocation.rq --field user-invocable
+python pipeline.py query cq23_skill_invocation.rq --field disable-model-invocation
+python pipeline.py query cq24_skill_argument_hints.rq
+python pipeline.py query cq25_shared_skill_names.rq
 ```
 
 Catalogue: [competency_questions.md](../queries/competency_questions.md).
-Execute all 25 examples for the 22 atomic questions and export counts:
+Execute all 32 examples for the 27 atomic questions and export counts:
 
 ```bash
 python pipeline.py competency-questions
@@ -168,3 +177,24 @@ latexmk -pdf -cd docs/fifth_progress_report.tex
 
 For a short demo, run sections 1–2, CQ01–CQ06, the body requirements helper,
 then sections 5–7. Use the complete catalogue when discussing ontology coverage.
+
+## EURECOM availability diagnostic
+
+```bash
+python pipeline.py extract-capabilities --check
+```
+
+This only lists accessible models and writes `reports/llm/connection_check.json`.
+Exit 1 means the configured model is not available in that listing. The configured model is now accessible; the one-Skill extraction pilot succeeded.
+Earlier empty listings and HTTP 503 are historical diagnostics.
+The private `.env` is loaded automatically for this check and live extraction.
+
+## First live extraction result (already integrated)
+
+```bash
+python pipeline.py query llm_capability_evidence.rq --name azure-cosmos-db-py
+cat reports/llm/pilot_summary.json
+```
+
+This queries saved candidate assertions; it does not call the model again.
+See [pilot report](llm_pilot.md).

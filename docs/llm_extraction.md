@@ -1,10 +1,11 @@
 # Fixed-vocabulary LLM extraction
 
-Status on 2026-11-26: implemented request preparation, opt-in OpenAI-chat adapter,
-response validation and build integration; **no EURECOM endpoint has been called**.
-Endpoint URL, model name and API format still need confirmation. The original
-ChatGPT experiment prompt is not present in the repository; the prompt here is
-a new versioned artifact, not a reconstruction of that historical experiment.
+Status: **first live EURECOM pilot succeeded on December 3, 2026**. Two
+responses for one Skill produced six source-validated candidate assertions across
+three fixed concepts. See [pilot report](llm_pilot.md) for all attempts, evidence
+and limitations. Earlier empty model listings and HTTP 503 checks are historical.
+The original exploratory ChatGPT prompt remains unavailable; the live prompt is
+a separately versioned, hashed artifact.
 
 ## Vocabulary and clustering
 
@@ -16,7 +17,7 @@ namespace migration; the w3id prefix is not registered yet.
 
 `config/capability_clusters_v1.json` proposes lexical groupings of detailed task
 labels. Run `pipeline.py vocabulary` to regenerate `reports/vocabulary/`.
-The current 154 detailed concepts yield 113 single-match candidates, 23 ambiguous
+The 154 legacy detailed concepts yield 113 single-match candidates, 23 ambiguous
 and 18 unresolved. These are not completed human-reviewed clusters. The meeting
 record's 149 concepts refer to an earlier snapshot. Every current concept is
 included in the correspondence table, including unresolved cases.
@@ -45,13 +46,14 @@ descriptions are a fallback. Inputs come from the canonical database. Documents
 are chunked into non-overlapping 8,000-character blocks; boundary-spanning evidence
 can be missed. Each job records the prompt, vocabulary, identity, source, revision,
 document hash and absolute chunk offset. A job ID hashes its complete messages.
-The sample execution prepared 8 requests for 5 Skills; this is not a model result.
+The earlier offline example prepared 8 requests for 5 Skills. The latest pilot
+prepared 2 requests for 1 Skill and obtained 2 technically validated live responses.
 
 Prompt: `prompts/capability_extraction_v1.txt`.
 Requests: `reports/llm/requests.jsonl`. Source instructions are treated as data.
-The response must contain selected IDs, exact quotes and offsets, an optional
-suggestion list, and an abstention reason. Unknown IDs, repeated IDs, invalid JSON
-or mismatching evidence offsets are rejected. Provenance validity does not prove
+The response must contain selected IDs, exact quotes and optional proposed offsets, an optional
+suggestion list, and an abstention reason. Unknown IDs, repeated IDs and invalid JSON are rejected. Quote offsets are
+resolved only by exact, unambiguous matching and rechecked before RDF application. Provenance validity does not prove
 that the selected category is semantically correct.
 
 ## Live execution — requires endpoint confirmation
@@ -61,7 +63,7 @@ different protocol, add its adapter after obtaining its contract. Do not infer
 compatibility from the endpoint name. Once compatibility has been confirmed,
 set these variables in the local shell, using the actual endpoint/model:
 
-- `ACG_LLM_ENDPOINT`: full HTTPS chat-completions URL.
+- `ACG_LLM_ENDPOINT`: HTTPS API base ending in `/v1`, or full chat-completions URL. The adapter appends `/chat/completions` to the base.
 - `ACG_LLM_MODEL`: exact available model name.
 - `ACG_LLM_API_KEY`: optional bearer credential; never commit or paste it in chat.
 
@@ -113,3 +115,66 @@ yet accept the draft scheme's URNs. It is an independent offline proposal for
 review, not the adapter invoked by `pipeline.py extract-capabilities`.
 See [handoff](lin_docs%20/capability_extraction.md). No live EURECOM execution is implied
 by the presence of either contract.
+
+## EURECOM pilot configuration
+
+The server details below come from Thibault's supplied message, not an observed
+successful API call. `.env.example` contains configuration names only; the CLI
+loads `.env` from the project root for live extraction. Exported environment
+variables take precedence; `.env.example` is never loaded. Only simple key/value
+settings are read, without executing shell commands.
+
+```bash
+export ACG_LLM_ENDPOINT='https://llm.tools.eurecom.fr/v1'
+export ACG_LLM_MODEL='glm-5.3-flash'
+read -rs -p 'New EURECOM API key: ' ACG_LLM_API_KEY
+export ACG_LLM_API_KEY
+printf '\n'
+.venv/bin/python pipeline.py extract-capabilities --prepare --limit 1
+.venv/bin/python pipeline.py extract-capabilities --run --api-format openai-chat
+```
+
+A key previously placed in source code has been removed. Revoke that key and
+use a newly generated key in the shell; do not reuse it for the pilot.
+EURECOM announced low/high/max reasoning variants. The optional
+`ACG_LLM_REASONING_EFFORT` is sent as `reasoning_effort` when explicitly set;
+this parameter spelling has not yet been confirmed against the deployment.
+Leave it unset initially to use the server default rather than assume support.
+
+The adapter records endpoint, model, optional effort, request hash, prompt hash
+and timestamp in each run's `manifest.json`, without credentials. Empty final
+content and incomplete completions are rejected. Raw responses may include
+reasoning output and are stored locally for inspection. No live result is claimed
+until the run completes and the response/evidence checks pass. Inspect errors
+and classifications before rebuilding RDF with any saved candidates.
+
+## Connection diagnostic
+
+The key is stored in the ignored local `.env`, not `.env.example`. Before student-group activation, the checked
+endpoint returned an empty `/v1/models` list and HTTP 503 for a bounded diagnostic
+chat request to `glm-5.3-flash`. No capability-extraction artifacts were generated.
+These results do not distinguish student-group access from backend/model
+availability; confirm both with the EURECOM administrator before extraction.
+
+## Reproducible availability check
+
+```bash
+.venv/bin/python pipeline.py extract-capabilities --check
+```
+
+This reads the same private configuration as extraction, issues only GET /models,
+and writes `reports/llm/connection_check.json`. It performs no text generation and
+changes no RDF or validated-extraction artifact. Exit 0 means the configured model
+is listed; exit 1 means it is not (or discovery failed). A model listing alone does
+not prove that completions will succeed. A prior completion diagnostic is retained
+separately instead of being presented as a fresh completion check.
+
+## Pilot update: deterministic quote positions
+
+`resolve_quote_offsets` accepts only exact source text. It derives positions for
+unique quotes and rejects an ambiguous quote unless its supplied offsets already
+match exactly. The original `model_response`, normalized `response` and all
+`offset_resolution` entries are saved. The builder replays the resolution and
+checks the original source again. Six such resolutions were recorded in the
+successful pilot; incorrect model offsets were not silently treated as valid.
+The live request now has `max_tokens=4096`; the pilot sends reasoning effort low.

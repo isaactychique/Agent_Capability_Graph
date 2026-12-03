@@ -1,6 +1,20 @@
+# CQ18 — source declarations; unbound values mean unknown.
 PREFIX acg: <urn:acg:ontology:>
 PREFIX schema: <https://schema.org/>
 
-SELECT ?skillName ?compatibility WHERE {
- ?skill a acg:AgentSkill ; schema:name ?skillName ; acg:compatibility ?compatibility .
-} ORDER BY ?skillName
+SELECT DISTINCT ?skill ?name ?field ?value WHERE {
+?skill a acg:AgentSkill ; schema:name ?name .
+ {
+ ?observation a acg:MetadataObservation ; acg:observesEntity ?skill ;
+ acg:observedFieldName ?field .
+ VALUES ?field { "compatibility" "metadata.compatibility" }
+ ?observation acg:hasObservedValue ?value .
+ FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
+ }
+ UNION {
+ VALUES (?property ?field) { (acg:compatibility "compatibility") }
+ ?skill ?property ?value .
+ # No invented field-level source for direct projections.
+ }
+}
+ORDER BY ?skill ?field ?value

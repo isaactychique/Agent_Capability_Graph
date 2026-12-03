@@ -9,10 +9,12 @@ other agents, hypothetical use cases or negated/unsupported operations. Preserve
 scope: searching documentation is not unrestricted Web search, and a file-format
 mention alone does not establish processing support. Abstain on placeholders.
 Choose only capabilities directly supported by an exact quote in this chunk.
-For every selection give the shortest sufficient quote and absolute Unicode
-character offsets start (inclusive) and end (exclusive) into the original text.
-If chunk_offset is N, positions in the chunk must be shifted by N. Offsets must
-select exactly the quote, including its original spelling and whitespace.
+For every selection give the shortest sufficient exact quote. You may omit start
+and end: Python resolves the quote to absolute Unicode character offsets when it
+occurs exactly once in this chunk. Do not spend reasoning tokens counting characters.
+For a repeated quote, supply verified absolute start/end offsets or choose a longer
+unique quote. No fuzzy matching is allowed. The original model output and any
+deterministic location resolution are retained separately.
 A quotation establishes provenance; classification correctness still needs review.
 
 Return exactly one JSON object, without Markdown or commentary:

@@ -1,0 +1,16 @@
+{
+  "selected_observations": 384,
+  "selected_fields": {
+    "allowed_tools": 3,
+    "compatibility": 9,
+    "context": 1,
+    "dependencies": 1,
+    "license": 196,
+    "metadata.argument-hint": 3,
+    "metadata.author": 82,
+    "metadata.category": 3,
+    "metadata.version": 86
+  },
+  "import_errors": [],
+  "meaning": "Source declarations; direct projections require supported types; no capability inference."
+}

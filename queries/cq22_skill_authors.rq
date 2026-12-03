@@ -1,0 +1,15 @@
+# CQ22 — source declarations; unbound values mean unknown.
+PREFIX acg: <urn:acg:ontology:>
+PREFIX schema: <https://schema.org/>
+
+SELECT DISTINCT ?skill ?name ?field ?value WHERE {
+?skill a acg:AgentSkill ; schema:name ?name .
+ {
+ ?observation a acg:MetadataObservation ; acg:observesEntity ?skill ;
+ acg:observedFieldName ?field .
+ VALUES ?field { "author" "metadata.author" }
+ ?observation acg:hasObservedValue ?value .
+ FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
+ }
+}
+ORDER BY ?skill ?field ?value

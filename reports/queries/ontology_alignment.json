@@ -1,0 +1,110 @@
+[
+  {
+    "query": "cq01_web_search.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq02_skill_formats.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq03_skill_dependencies.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq04_resource_capabilities.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq05_tools_by_action.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq06_assertion_evidence.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq07_tool_inputs.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq07b_tool_required_parameters.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq08_tool_outputs.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq09_server_resources.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq10_server_prompts.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq11_licenses.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq12_permissions.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq12b_skill_allowed_tools.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq13_security_signals.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq14_server_transports.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq15_versions.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq16_skill_bundles.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq17_repositories.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq18_compatibility.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq19_unclassified.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq20_review_status.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq21_skill_tags.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq22_skill_authors.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq23_skill_invocation.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq24_skill_argument_hints.rq",
+    "undeclared_acg_terms": []
+  },
+  {
+    "query": "cq25_shared_skill_names.rq",
+    "undeclared_acg_terms": []
+  }
+]

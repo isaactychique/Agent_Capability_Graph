@@ -4,10 +4,10 @@ EURECOM project for representing, discovering and comparing MCP servers, MCP too
 and Agent Skills through source-backed RDF assertions and SPARQL queries.
 
 The project maintains **one canonical SQLite database** and **one selected RDF
-graph**. Current work follows the meeting decisions: **22 atomic competency
-questions under the 20 original topic identifiers**, a draft fixed 20-concept
+graph**. Current work follows the meeting decisions: **27 atomic competency
+questions, retaining the original topic identifiers and adding CQ21–CQ25**, a draft fixed 20-concept
 SKOS vocabulary, and an implemented LLM extraction path that selects from this
-vocabulary. Offline requests are prepared; live EURECOM execution is pending.
+vocabulary. The first EURECOM pilot has succeeded; broader extraction and semantic evaluation are pending.
 
 ## 1. Current state — November 26, 2026
 
@@ -18,8 +18,7 @@ vocabulary. Offline requests are prepared; live EURECOM execution is pending.
 | Canonical Agent Skills | 275 | 110 |
 | Skills with a complete imported SKILL.md | 243 | 105 |
 
-The latest recorded RDF build contains **7,751 triples, 154 detailed capability
-concepts and 221 capability assertions**. Assertions cover 10 servers, 55 tools
+The latest recorded RDF build contains **12,720 triples, 154 detailed task concepts plus 3 selected fixed-v1 concepts and 227 capability assertions**. Assertions cover 10 servers, 55 tools
 and 109 Skills. The remaining `template-skill` has a placeholder description.
 The latest structural SHACL report passes; annotation coverage reports that one
 unclassified Skill. No current assertion is marked as human-reviewed.
@@ -27,12 +26,13 @@ unclassified Skill. No current assertion is marked as human-reviewed.
 | Deliverable | Status |
 | --- | --- |
 | Canonical database, selected RDF, deterministic extraction, SPARQL and SHACL | Implemented and executed locally |
-| 22 atomic competency questions and their formulations | Proposed for joint review; 25 query executions recorded without errors |
+| Declared Skill metadata | Ontology, SQLite ingestion, RDF provenance and SHACL implemented; 384 selected observations |
+| 27 atomic competency questions and their formulations | Proposed for joint review; 32 query executions recorded without errors |
 | Fixed SKOS vocabulary v1 | Draft of 20 concepts; requires joint review |
 | Legacy-to-v1 grouping | 154 concepts analyzed: 113 single matches, 23 ambiguous, 18 unresolved; all proposals await review |
-| Lin's metadata analysis and additional query proposal | Merged; queries in `queries/lin_compentency_queries/`; numbering requires reconciliation with the main catalogue |
-| Versioned LLM prompt and request preparation | Implemented; eight offline requests prepared for five selected Skills |
-| EURECOM model execution | Not run; endpoint, model and API compatibility need confirmation |
+| Lin's metadata analysis and additional query proposal | Integrated into the single catalogue; original identifiers mapped to canonical queries |
+| Versioned LLM prompt and request preparation | Implemented; latest pilot: two requests for one Skill; previous preparation artifacts remain historical |
+| EURECOM model execution | First live pilot succeeded on azure-cosmos-db-py: 2 responses, 3 fixed concepts, 6 candidate assertions |
 | Keyword, tag and embedding baseline comparison | Evaluation protocol outlined; no benchmark scores measured |
 | Public HTTPS identifiers | w3id.org selected; prefix request, hosting and migration pending |
 
@@ -152,7 +152,7 @@ automatically. Accepted technical validation still produces **human-review
 candidates**, not approved classifications.
 
 The 20-concept scheme has **not replaced the 154 detailed concepts**. Its grouping
-is a draft, and no EURECOM results exist yet. When saved valid results are present,
+is a draft; the first EURECOM pilot added six candidate assertions. When saved valid results are present,
 the builder checks current vocabulary, prompt identity and SQLite evidence again
 before emitting fixed-v1 assertions alongside legacy tasks. The full KG is not
 claimed to contain only 20 capability nodes during this transition.
@@ -211,16 +211,38 @@ register tracks declared decisions and integrity, not authenticated signatures
 or proof that every classification is semantically correct. See the linked guide
 for evidence refresh, recording and recovery commands.
 
+### Declared Skill metadata in the ontology and graph
+
+`skill_metadata.py` imports YAML frontmatter and source-backed normalized values
+into the canonical `skill_metadata` table. `build` emits source-linked
+`SkillMetadataObservation` nodes and optional typed direct properties for
+licenses, versions, tags/categories, authors, invocation settings and argument
+hints. Raw JSON, top-level versus `metadata.*` scope, source revision and document
+hash are retained. This extracts declarations; it does not infer capabilities.
+
+The first import found 384 observations in the selected sources, including
+86 nested version declarations, 82 author declarations and three argument hints.
+No selected tags or invocation flags were found; those remain supported but absent.
+See [metadata provenance](docs/metadata_provenance.md) and
+`reports/metadata/summary.json`. After source updates:
+
+```bash
+.venv/bin/python pipeline.py import
+.venv/bin/python pipeline.py run
+.venv/bin/python pipeline.py competency-questions
+```
+
 ## 5. Competency questions and demonstrations
 
 The [grouped competency-question catalogue](queries/competency_questions.md) links each question to
 its queries, expected examples, counterexamples and limits. All CQ01–CQ20
 entry points are numbered files; CQ07b separates required parameters from input
 schemas, and CQ12b separates allowed tools from authentication requirements.
-The root catalogue's CQ01–CQ10 are Isaac's review batch; CQ11–CQ20 are discussion
-drafts for the second batch. Lin's independently implemented proposal lives in
-`queries/lin_compentency_queries/` and uses different meanings for several CQ identifiers.
-Neither catalogue is presented as the jointly approved final list.
+Lin's contribution is integrated into the same catalogue: overlapping questions
+reuse enriched queries; CQ21–CQ25 add metadata labels, author, invocation,
+argument hints and shared names. Original identifiers are mapped in the catalogue.
+See [metadata provenance](docs/metadata_provenance.md) for where these values
+come from and how fields retain source provenance and why undeclared fields remain absent.
 
 ```bash
 .venv/bin/python pipeline.py competency-questions
@@ -235,8 +257,8 @@ Neither catalogue is presented as the jointly approved final list.
 ```
 
 The execution report is `reports/queries/competency_coverage.csv`. There are 25
-instantiations for 22 atomic questions: two formats for CQ02 and three bundle
-kinds for CQ16. Zero rows
+instantiations for 27 atomic questions: two formats for CQ02, three bundle
+kinds for CQ16, and two metadata fields each for CQ21 and CQ23. Zero rows
 for output schemas, resources, prompts, authentication requirements or risk signals are currently collection gaps. Rows from
 OPTIONAL queries do not prove their optional values are populated. Query
 executability, ontology expressibility, data coverage and answer correctness
@@ -341,6 +363,8 @@ work follows the agreed vocabulary and extraction deliverables.
 
 ## Documentation
 
+- [Meeting briefing and five-minute demo](docs/meeting_brief.md)
+
 - [Supervisor demo commands, including all numbered queries](docs/demo_commands.md)
 - [Fifth progress report (LaTeX)](docs/fifth_progress_report.tex)
 
@@ -373,17 +397,30 @@ The joint question list and production SKOS vocabulary still require coordinatio
 query execution does not imply retrieval accuracy or completed LLM integration.
 
 The maintained [atomic competency catalogue](queries/competency_questions.md)
-uses different CQ identifiers from Lin's original proposal under `docs/lin_docs /`.
-Those identifiers are local to each catalogue and require joint reconciliation.
-The query files now live in `queries/lin_compentency_queries/`; `docs/lin_docs /lin_queries.json`
-contains the paths used by Lin's standalone audit command:
+contains the integrated questions and maps Lin's old identifiers to canonical
+files. `docs/lin_docs /lin_queries.json` preserves attribution and paths used by
+the standalone audit. Historical `reports/nov26/` results retain their original
+graph hashes. The current unified report is
+`reports/queries/competency_coverage.csv` (27 questions, 32 executions).
+
+## December 2 review
+
+The [query semantics matrix](docs/query_semantics_review.md) covers all 27 atomic
+questions. CQ01 now returns tools independently of server/source availability;
+explanation helpers expose provenance separately. Metadata answers exclude empty
+values while retaining field scope. See [EURECOM pilot configuration](docs/llm_extraction.md)
+for the supplied endpoint/model and the remaining live integration step. A hardcoded
+API key was removed; it must be revoked and replaced before a live run.
+
+## First live EURECOM pilot
+
+The [pilot report](docs/llm_pilot.md) records two successful responses for
+`azure-cosmos-db-py`, three selected categories and six candidate assertions.
+Early attempts exposed timeouts and incorrect model-computed offsets. Exact
+quotes are now located deterministically, with original outputs and corrections
+retained. Structural SHACL passes on the integrated graph. This is a technical
+pilot, not human approval or a retrieval benchmark.
 
 ```bash
-.venv/bin/python pipeline.py query queries/lin_compentency_queries/cq15_allowed_tools.rq
-.venv/bin/python -m src.acg.ingestion.gitskills.query_audit
+.venv/bin/python pipeline.py query llm_capability_evidence.rq --name azure-cosmos-db-py
 ```
-
-The audit command regenerates `reports/nov26/` against the current graph. Until
-rerun, those committed results describe the older graph identified by their
-recorded hash, not the current 7,751-triple build. It is separate from the main
-`pipeline.py competency-questions` report.

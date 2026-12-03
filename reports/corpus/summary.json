@@ -1,12 +1,12 @@
 {
   "graph": "data/processed/agent_capability_graph.ttl",
   "database": "data/acg.sqlite3",
-  "triples": 7751,
+  "triples": 12720,
   "counts": {
     "MCPServer": 10,
     "MCPTool": 55,
     "AgentSkill": 110,
-    "CapabilityAssertion": 221
+    "CapabilityAssertion": 227
   },
   "additional_skills": 100,
   "initial_skill_enrichments": 7,
@@ -21,5 +21,5 @@
     "overrides_sha256": "abb999d3643d05c6c3cc6dde5264288de5b3929e24c52a13db775f9dc5fe5eeb",
     "historical_authorship": "unknown_unless_explicitly_recorded"
   },
-  "graph_sha256": "a0e6251de18905cc5e15bb63033f0e694fa9aaa315c5154749a7fcbca4ad069a"
+  "graph_sha256": "f0f156dca5534bdb1f076ee1621d06c1a01ade2d7c7def7316d81d09e0f8a456"
 }

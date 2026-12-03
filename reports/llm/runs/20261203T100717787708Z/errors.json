@@ -1,0 +1,14 @@
+[
+  {
+    "job_id": "01a163bb18c3fde0461d2af9cdf6783fe20c8b363c553fe628ef560c48bec220",
+    "error_type": "ValueError",
+    "elapsed_seconds": 6.645,
+    "validation_error": "Quote does not match source chunk offsets"
+  },
+  {
+    "job_id": "6c39e81ea094af86e9d6ebae18eb66b5c68d70bab2ddbb97c533b73dcb7cd771",
+    "error_type": "ValueError",
+    "elapsed_seconds": 60.923,
+    "validation_error": "Quote does not match source chunk offsets"
+  }
+]

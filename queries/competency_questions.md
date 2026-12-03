@@ -3,12 +3,14 @@
 This is the canonical catalogue for joint review with Lin. Questions are grouped
 by their target resource and linked to executable SPARQL formulations in this folder.
 The 20 original topic identifiers are retained for traceability. Splitting two
-compound questions adds **CQ07b and CQ12b: 22 atomic questions in total**.
+compound questions adds **CQ07b and CQ12b**. After integrating five new parameterized questions from Lin,
+the catalogue contains **27 atomic questions in total**.
 This follows the meeting target of approximately 20, rather than preserving
 compound questions merely to keep an exact count.
 
-Each question asks for one relation or one aggregate. Returned names, identifiers,
-sources and review metadata provide context; they do not add a second question.
+Each question asks for one relation or one aggregate. Canonical discovery queries return the requested relation and identity labels.
+Explanation helpers return sources, review metadata and explicit missing fields.
+CQ06 explicitly asks for provenance, so evidence is part of that answer.
 Format F, action A, resource R, Skill S and bundle kind B are parameters, not
 conjunctions of separate requests. PDF and spreadsheets are separate executions.
 
@@ -32,10 +34,15 @@ source coverage. Zero rows mean no matching facts were recorded in this graph.
 
 | ID | Atomic competency question | SPARQL | Parameters / example | Interpretation and limitations |
 | --- | --- | --- | --- | --- |
-| CQ02 | Which Skills are candidates for working with format F? | [cq02_skill_formats.rq](cq02_skill_formats.rq) | `--format PDF` | Lexical description matching; a format mention does not prove support. |
-| CQ03 | Which dependencies are declared for Skill S? | [cq03_skill_dependencies.rq](cq03_skill_dependencies.rq) | `--name phoenix-observability` | Declared dependency facts only; compatibility and setup examples are separate. |
+| CQ02 | Which Skill descriptions mention format F? | [cq02_skill_formats.rq](cq02_skill_formats.rq) | `--format PDF` | Literal case-insensitive description mention; not verified support, including exclusions or examples. |
+| CQ03 | Which dependencies are declared for Skill S? | [cq03_skill_dependencies.rq](cq03_skill_dependencies.rq) | `--name phoenix-observability` | Declared dependency observations and direct values only; compatibility and setup examples are separate. |
 | CQ12b | Which tools are declared as allowed for Skills? | [cq12b_skill_allowed_tools.rq](cq12b_skill_allowed_tools.rq) | — | Recorded allowed-tools metadata; not enforcement verification. |
 | CQ16 | Which Skills bundle files of kind B? | [cq16_skill_bundles.rq](cq16_skill_bundles.rq) | `--bundle scripts` | B is scripts, references or assets; run each value separately. Availability flags or recorded paths are evidence. |
+| CQ21 | Which Skills have a declaration for source label field F? | [cq21_skill_tags.rq](cq21_skill_tags.rq) | `--field tags` or `--field category` | Raw source labels, not inferred capabilities. |
+| CQ22 | Who is the declared author of each Skill? | [cq22_skill_authors.rq](cq22_skill_authors.rq) | — | Self-declared attribution, not repository ownership. |
+| CQ23 | What value is recorded for invocation setting F of each Skill? | [cq23_skill_invocation.rq](cq23_skill_invocation.rq) | `--field user-invocable` or `--field disable-model-invocation` | Query each setting separately; absence is unknown. |
+| CQ24 | What argument hints are recorded for Skills? | [cq24_skill_argument_hints.rq](cq24_skill_argument_hints.rq) | — | Hints are not typed schemas. |
+| CQ25 | Which distinct Skill identities share the same recorded name? | [cq25_shared_skill_names.rq](cq25_shared_skill_names.rq) | — | Equal names do not establish duplicate content. |
 | CQ18 | What compatibility constraints are recorded for Skills? | [cq18_compatibility.rq](cq18_compatibility.rq) | — | Source statements, not a compatibility test. |
 
 ## MCP servers
@@ -50,7 +57,7 @@ source coverage. Zero rows mean no matching facts were recorded in this graph.
 
 | ID | Atomic competency question | SPARQL | Parameters / example | Interpretation and limitations |
 | --- | --- | --- | --- | --- |
-| CQ04 | Which capabilities are associated with resource R? | [cq04_resource_capabilities.rq](cq04_resource_capabilities.rq) | `--name pdf` | Assertions include method and review status as context; server assertions are derived from tools. |
+| CQ04 | Which capabilities are associated with resource R? | [cq04_resource_capabilities.rq](cq04_resource_capabilities.rq) | `--name pdf` | Distinct resource/capability pairs; provenance is inspected separately with CQ06. |
 | CQ06 | What source evidence supports capability assertions for resource R? | [cq06_assertion_evidence.rq](cq06_assertion_evidence.rq) | `--name pdf` | Assertion/source identifiers, URLs and quotes when present; review counts belong to CQ20. |
 | CQ11 | Which licenses are documented for graph resources? | [cq11_licenses.rq](cq11_licenses.rq) | — | Source context must be reviewed to distinguish file and repository licenses. |
 | CQ12 | Which authentication requirements are recorded for graph resources? | [cq12_permissions.rq](cq12_permissions.rq) | — | Authentication only; allowed tools are CQ12b. |
@@ -80,9 +87,11 @@ From the repository root:
 .venv/bin/python pipeline.py query cq16_skill_bundles.rq --bundle assets
 ```
 
-All other numbered queries need only their filename. `--graph path.ttl` selects
-another RDF file. The coverage command runs 25 examples for the 22 questions:
-two formats for CQ02 and three bundle kinds for CQ16. Results and execution
+Queries using format, name, action, bundle or field parameters need the
+arguments documented in the tables. Unparameterized queries need only a filename. `--graph path.ttl` selects
+another RDF file. The coverage command runs 32 examples for the 27 questions:
+two formats for CQ02, three bundle kinds for CQ16, two metadata fields for
+CQ21 and two separate invocation flags for CQ23. Results and execution
 errors are recorded in `reports/queries/competency_coverage.csv`. Row counts
 are query bindings, not necessarily distinct entity counts. An executable query
 with zero rows is still a formulation; its data collection remains incomplete.
@@ -90,12 +99,14 @@ with zero rows is still a formulation; its data collection remains incomplete.
 ## Examples and counterexamples for review
 
 - **CQ01:** `brave_web_search` is an expected candidate. Fetching a URL or
-  searching only AWS documentation is not general Web search. Legacy object
-  labels `web page` and `web content` accepted by the query require review.
+  searching only AWS documentation is not general Web search. The filter matches the substring `web` in a recorded object and keeps action
+  `search`; this is a lexical operationalization, not a proof of open-Web scope.
+  Tools need no server or source binding to qualify. Restricted Web collections
+  or unrelated words containing that substring remain semantic boundary cases.
 - **CQ02:** `pdf` and `xlsx` are expected candidates for their respective formats.
   A prohibition, example or intermediate file can mention a format without
-  establishing support. Description matching uses a regular expression and a
-  limited exclusion heuristic. It does not establish operation-by-format support.
+  establishing support. The question now explicitly asks for a literal description mention. A mention
+  inside an exclusion still answers that question; it does not establish support.
 - **CQ03:** `arize-phoenix>=12.0.0` is a recorded dependency for
   `phoenix-observability`. An optional installation example in a Skill body is
   not automatically a mandatory dependency.
@@ -136,11 +147,47 @@ numbered competency questions.
 - CQ16 takes one bundle kind per execution, avoiding a scripts/references/assets
   compound question.
 
-The original CQ01–CQ10 review batch belongs to Isaac; CQ11–CQ20 remain draft
-formulations for joint review with Lin. Added subquestions follow the parent
-batch. Neither batch is presented as an approved review or submitted PR.
-Collaborators still need to review wording, expected answers, counterexamples
-and source semantics. Add those details whenever introducing a new question.
+The original review batches are retained in project history. Lin's implemented
+contribution is now integrated as mapped below; joint wording review and source
+semantics remain pending.
 
 See [ontology](../ontology/acg.ttl), [capabilities](../docs/capabilities.md)
 and [URI design](../docs/uri_design.md).
+
+## Integration of Lin's contribution
+
+All active numbered query files now live directly in `queries/`. No separate
+Lin query folder or duplicate license/version/permission implementations remain.
+Observation provenance has been integrated into the existing queries.
+
+| Lin's original ID | Canonical question | Integration |
+| --- | --- | --- |
+| CQ11 licenses | CQ11 | Merge observation fields and direct projections; retain all resource types. |
+| CQ12 versions | CQ15 | Merge scoped version observations with direct software versions. |
+| CQ13 tags/categories | CQ21 | New field-parameterized question. |
+| CQ14 author | CQ22 | New question. |
+| CQ15 allowed tools | CQ12b | Merge provenance with the existing question. |
+| CQ16 requirements | CQ18 and CQ03 | Keep compatibility and dependencies atomic. |
+| CQ17 invocation | CQ23 | New question; one setting per execution. |
+| CQ18 argument hints | CQ24 | New question. |
+| CQ19 assertion provenance | CQ06 | Add capability, method, review and source revision to existing evidence query. |
+| CQ20 names | CQ25 | New question; equal names do not imply duplicate identities. |
+
+`docs/lin_docs /lin_queries.json` retains original identifiers and attribution,
+pointing to canonical files. Old snapshot reports remain historical.
+See [metadata provenance](../docs/metadata_provenance.md) for the source of
+licenses, tags, versions and invocation settings, and current collection gaps.
+
+## December 2 query review
+
+CQ01, CQ04 and CQ05 no longer require server/source metadata to return the
+requested capability relation. CQ02 explicitly asks for description mentions
+and uses literal matching. Metadata queries return distinct populated field
+values; explicit empty declarations remain inspectable through
+`metadata_evidence.rq --field F`. `tools_for_web_search.rq` explains CQ01 with
+optional server/source/status bindings. `entity_capabilities.rq` and
+`tools_by_action.rq` remain diagnostic helpers with their documented constraints.
+
+The review matrix, answer columns, predicates and remaining limitations are in
+[query_semantics_review.md](../docs/query_semantics_review.md). Execution counts
+and synthetic contract checks are not a completed human relevance assessment.

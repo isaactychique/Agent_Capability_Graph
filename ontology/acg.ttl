@@ -316,3 +316,28 @@ acg:contentSha256 a owl:DatatypeProperty ; rdfs:range xsd:string ;
 
 acg:llmModel a owl:DatatypeProperty ; rdfs:range xsd:string ;
     rdfs:comment "Model name recorded for a saved, evidence-validated LLM extraction response; not a guarantee of semantic correctness."@en .
+
+# Declared Skill metadata: preserve source observations before optional projections.
+acg:SkillMetadataObservation a owl:Class ; rdfs:subClassOf acg:MetadataObservation ;
+    rdfs:label "Declared Skill metadata observation"@en ;
+    rdfs:comment "A source-backed frontmatter or normalized-record declaration, preserving original field scope and JSON value. This is not an inferred capability or an effective permission."@en .
+acg:metadataScope a owl:DatatypeProperty ; rdfs:domain acg:SkillMetadataObservation ; rdfs:range xsd:string .
+acg:metadataBasis a owl:DatatypeProperty ; rdfs:domain acg:SkillMetadataObservation ; rdfs:range xsd:string .
+acg:rawValueJson a owl:DatatypeProperty ; rdfs:domain acg:SkillMetadataObservation ;
+    rdfs:comment "JSON serialization retaining scalar types, arrays and objects; the original YAML remains in the source document."@en .
+acg:sourceContentSha256 a owl:DatatypeProperty ; rdfs:domain acg:SkillMetadataObservation ; rdfs:range xsd:string ;
+    rdfs:comment "Hash of the stored source document, distinct from a source-located text-span assertion."@en .
+acg:declaredTag a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string ;
+    rdfs:comment "Source-supplied tag, not a capability assignment."@en .
+acg:declaredCategory a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string .
+acg:declaredAuthor a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string ;
+    rdfs:comment "Self-declared attribution text, not a resolved Person or repository-owner identity."@en .
+acg:userInvocable a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:boolean ;
+    rdfs:comment "Explicit host-specific user-invocable declaration; missing values imply no default."@en .
+acg:disableModelInvocation a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:boolean ;
+    rdfs:comment "Explicit host-specific disable-model-invocation declaration, independent of user-invocable."@en .
+acg:argumentHint a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string ;
+    rdfs:comment "Invocation help text; not a typed parameter schema."@en .
+acg:modelPreference a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string .
+acg:contextPreference a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string .
+acg:emptyValue a acg:ObservationStatus ; rdfs:label "explicit empty declaration"@en .

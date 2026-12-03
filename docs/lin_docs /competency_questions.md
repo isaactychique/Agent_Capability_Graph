@@ -1,3 +1,9 @@
+> **Historical proposal, now integrated.** The maintained catalogue is
+> [queries/competency_questions.md](../../queries/competency_questions.md).
+> Original IDs below are preserved for attribution. All active queries are in
+> `queries/`; use the canonical ID mapping and parameters in the maintained
+> catalogue. Old commands below have been superseded by that catalogue.
+
 # Competency questions v1 — Lin's proposal for joint review (26 November 2026)
 
 This is a concrete 20-question proposal, **not a record of Isaac's agreement**.
@@ -43,11 +49,11 @@ observations below refer to the original audit, not a rerun after the merge.
 
 ## Lin's implemented half
 
-Queries: `queries/lin_compentency_queries/cq11_*.rq` through `cq20_*.rq`.
+Canonical file mapping: `docs/lin_docs /lin_queries.json`.
 Run from the repository root:
 
 ```sh
-python pipeline.py query queries/lin_compentency_queries/cq15_allowed_tools.rq
+python pipeline.py query cq12b_skill_allowed_tools.rq
 python -m src.acg.ingestion.gitskills.query_audit
 python -m unittest discover -s tests -v
 ```

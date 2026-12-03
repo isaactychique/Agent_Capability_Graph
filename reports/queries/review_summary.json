@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "graph_sha256": "f0f156dca5534bdb1f076ee1621d06c1a01ade2d7c7def7316d81d09e0f8a456",
+  "questions": 27,
+  "example_executions": 32,
+  "execution_errors": 0,
+  "targeted_synthetic_contract_checks": 8,
+  "existing_targeted_regression_tests": 3,
+  "undeclared_acg_terms": 0,
+  "joint_semantic_approval": false,
+  "retrieval_benchmark": false,
+  "live_blocker": null,
+  "remaining": [
+    "Human review of the successful one-Skill pilot",
+    "Joint vocabulary scope and ambiguous cluster review",
+    "Varied extraction sample and relevance judgments",
+    "Commit and publish the local adjustments"
+  ],
+  "live_capability_extraction": true,
+  "connection_diagnostics_performed": true
+}

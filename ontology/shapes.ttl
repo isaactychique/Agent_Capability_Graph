@@ -87,3 +87,21 @@ shape:FixedVocabularyLLM a sh:NodeShape ; sh:targetSubjectsOf acg:llmModel ;
     sh:property [ sh:path acg:reviewStatus ; sh:hasValue "candidate_for_human_review" ] ;
     sh:property [ sh:path acg:evidenceType ; sh:hasValue "llm_fixed_vocabulary" ] ;
     sh:property [ sh:path acg:contentSha256 ; sh:minCount 1 ] .
+
+shape:SkillMetadata a sh:NodeShape ; sh:targetClass acg:SkillMetadataObservation ;
+    sh:property [ sh:path acg:observesEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class acg:AgentSkill ] ;
+    sh:property [ sh:path acg:observedFieldName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path acg:reviewedSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class acg:SourceDocument ] ;
+    sh:property [ sh:path acg:metadataScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("top_level" "metadata") ] ;
+    sh:property [ sh:path acg:metadataBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("yaml_frontmatter" "normalized_record") ] ;
+    sh:property [ sh:path acg:rawValueJson ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON> ] ;
+    sh:property [ sh:path acg:observationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (acg:present acg:emptyValue) ] ;
+    sh:property [ sh:path acg:sourceContentSha256 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+shape:SkillInvocation a sh:NodeShape ; sh:targetClass acg:AgentSkill ;
+    sh:property [ sh:path acg:userInvocable ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path acg:disableModelInvocation ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path acg:declaredTag ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path acg:declaredCategory ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path acg:declaredAuthor ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path acg:argumentHint ; sh:datatype xsd:string ] .

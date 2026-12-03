@@ -1,13 +1,21 @@
+# CQ11 — source declarations; unbound values mean unknown.
 PREFIX acg: <urn:acg:ontology:>
 PREFIX schema: <https://schema.org/>
 
-# License observations preserve their own source; entity-level values also appear separately.
-SELECT DISTINCT ?entityName ?license ?source WHERE {
- { ?entity schema:name ?entityName ; schema:license ?license }
- UNION {
-  ?observation a acg:MetadataObservation ; acg:observesEntity ?entity ;
-    acg:observedFieldName "license" ; acg:hasObservedValue ?license .
-  ?entity schema:name ?entityName .
-  OPTIONAL { ?observation acg:reviewedSource ?source }
+SELECT DISTINCT ?skill ?name ?field ?value WHERE {
+?skill a ?entityType ; schema:name ?name .
+ VALUES ?entityType { acg:AgentSkill acg:MCPServer acg:MCPTool }
+ {
+ ?observation a acg:MetadataObservation ; acg:observesEntity ?skill ;
+ acg:observedFieldName ?field .
+ VALUES ?field { "license" "licence" "skill_license" "metadata.license" "metadata.licence" "metadata.skill_license" }
+ ?observation acg:hasObservedValue ?value .
+ FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
  }
-} ORDER BY ?entityName
+ UNION {
+ VALUES (?property ?field) { (schema:license "license") }
+ ?skill ?property ?value .
+ # No invented field-level source for direct projections.
+ }
+}
+ORDER BY ?skill ?field ?value

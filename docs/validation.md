@@ -49,3 +49,11 @@ Full-document candidates additionally use `shape:SkillFact` and
 SHA-256 format, nonnegative character offsets and positive line numbers are
 checked. Quote equality to stored source text is enforced by the Python builder;
 SHACL does not have access to the document text in SQLite.
+
+## Declared Skill metadata
+
+`shape:SkillMetadata` checks metadata observation provenance, field name, scope,
+basis, raw JSON datatype and optional source hash. `shape:SkillInvocation` checks
+boolean invocation projections and literal tag/category/author/hint properties.
+Missing optional metadata does not fail validation. A declaration is not verified
+host behavior or a capability assertion.

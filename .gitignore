@@ -13,3 +13,8 @@ data/raw/downloads/
 *.parquet.part
 *.duckdb
 *.duckdb.wal
+
+# Local API credentials
+.env
+.env.*
+!.env.example

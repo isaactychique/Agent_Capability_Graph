@@ -1,0 +1,13 @@
+{
+  "endpoint": "https://llm.tools.eurecom.fr/v1/chat/completions",
+  "model": "glm-5.3-flash",
+  "reasoning_effort": "low",
+  "reasoning_parameter": "reasoning_effort",
+  "api_format": "openai-chat",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "request_timeout_seconds": 90,
+  "requests_sha256": "f40864c3cfaea5f328a9135c83f890e5c6712897e2db04c47f5d7706d4a53441",
+  "prompt_sha256": "b124e3683364061761ca7d4e68792950e1c67092a7935f40dc519f56c5cbdc8e",
+  "created_at": "2026-12-03T10:07:17.789223+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "Synthetic query contracts; not corpus relevance judgments or complete semantic validation",
+  "checks": [
+    {
+      "check": "CQ01 includes a tool without a server or source",
+      "passed": true
+    },
+    {
+      "check": "CQ01 explanation preserves tool membership",
+      "passed": true
+    },
+    {
+      "check": "CQ05 searches tools independently of server or source",
+      "passed": true
+    },
+    {
+      "check": "CQ02 treats C++ as a literal format without source requirement",
+      "passed": true
+    },
+    {
+      "check": "CQ16 accepts a path-only bundle record",
+      "passed": true
+    },
+    {
+      "check": "CQ16 rejects a different requested bundle",
+      "passed": true
+    },
+    {
+      "check": "CQ23 retains explicit false without source requirement",
+      "passed": true
+    },
+    {
+      "check": "CQ21 excludes empty declarations from answers",
+      "passed": true
+    }
+  ]
+}

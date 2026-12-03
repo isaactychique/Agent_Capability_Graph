@@ -1,0 +1,59 @@
+{
+  "skill": "azure-cosmos-db-py",
+  "entity": "urn:acg:data:entity/azure-cosmos-db-py",
+  "latest_run": "20261203T100936542517Z",
+  "model": "glm-5.3-flash",
+  "reasoning_effort_sent": "low",
+  "validated_responses": 2,
+  "chunks": 2,
+  "selected_assertions": 6,
+  "distinct_concepts": [
+    "database-management",
+    "software-development",
+    "software-testing"
+  ],
+  "offset_resolutions": 6,
+  "review_status": "candidate_for_human_review",
+  "human_semantic_review": false,
+  "benchmark": false,
+  "attempts": [
+    {
+      "run_id": "20261203T100403741447Z",
+      "reasoning_effort_sent": null,
+      "errors": [
+        {
+          "job_id": "01a163bb18c3fde0461d2af9cdf6783fe20c8b363c553fe628ef560c48bec220",
+          "error_type": "TimeoutError"
+        },
+        {
+          "job_id": "6c39e81ea094af86e9d6ebae18eb66b5c68d70bab2ddbb97c533b73dcb7cd771",
+          "error_type": "TimeoutError"
+        }
+      ]
+    },
+    {
+      "run_id": "20261203T100717787708Z",
+      "reasoning_effort_sent": "low",
+      "errors": [
+        {
+          "job_id": "01a163bb18c3fde0461d2af9cdf6783fe20c8b363c553fe628ef560c48bec220",
+          "error_type": "ValueError",
+          "elapsed_seconds": 6.645,
+          "validation_error": "Quote does not match source chunk offsets"
+        },
+        {
+          "job_id": "6c39e81ea094af86e9d6ebae18eb66b5c68d70bab2ddbb97c533b73dcb7cd771",
+          "error_type": "ValueError",
+          "elapsed_seconds": 60.923,
+          "validation_error": "Quote does not match source chunk offsets"
+        }
+      ]
+    },
+    {
+      "run_id": "20261203T100936542517Z",
+      "reasoning_effort_sent": "low",
+      "errors": []
+    }
+  ],
+  "note": "Exact source quotes are located deterministically; original model output and all corrections are retained. Technical validity is not semantic approval."
+}

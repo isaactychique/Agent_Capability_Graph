@@ -1,6 +1,21 @@
+# CQ15 — source declarations; unbound values mean unknown.
 PREFIX acg: <urn:acg:ontology:>
 PREFIX schema: <https://schema.org/>
 
-SELECT ?entityName ?version WHERE {
- ?entity schema:name ?entityName ; schema:softwareVersion ?version .
-} ORDER BY ?entityName
+SELECT DISTINCT ?skill ?name ?field ?value WHERE {
+?skill a ?entityType ; schema:name ?name .
+ VALUES ?entityType { acg:AgentSkill acg:MCPServer acg:MCPTool }
+ {
+ ?observation a acg:MetadataObservation ; acg:observesEntity ?skill ;
+ acg:observedFieldName ?field .
+ VALUES ?field { "version" "metadata.version" }
+ ?observation acg:hasObservedValue ?value .
+ FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
+ }
+ UNION {
+ VALUES (?property ?field) { (schema:softwareVersion "version") }
+ ?skill ?property ?value .
+ # No invented field-level source for direct projections.
+ }
+}
+ORDER BY ?skill ?field ?value

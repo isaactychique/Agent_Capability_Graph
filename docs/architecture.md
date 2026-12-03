@@ -72,6 +72,7 @@ replace another source's tool list.
 | `observation` | Source-backed values, revisions and evidence statuses |
 | `tool_annotation` | Imported static-registration assertions linked to canonical tools |
 | `imported_observation` | Complete registry observations, including version/disposition information |
+| `skill_metadata` | Source-backed declared fields from stored frontmatter and normalized records, preserving scope and JSON types |
 | `skill_document` | Full Skill snapshots, source URLs, revision, hash and explicit availability states |
 | `content_inventory` | Source content fingerprints and locations |
 | `metadata` | Selection, manifest, collection metadata and schema version |
@@ -187,3 +188,12 @@ limitations. [URI design](uri_design.md) specifies proposed persistent HTTPS
 identifiers and coordinated migration requirements. The proposed base is `https://w3id.org/agent-capability-graph`; w3id.org
 registration and target hosting are pending. The active graph retains its
 provisional URN namespace.
+
+## Declared metadata enrichment
+
+`skill_metadata.py` imports frontmatter declarations from full stored documents
+and normalized source-backed values into `skill_metadata`. The builder projects
+selected observations into RDF as `SkillMetadataObservation` nodes and emits
+simple typed properties where supported. No new network collection or sample
+refresh is required for already cached documents. See
+[metadata provenance](metadata_provenance.md) for field semantics and limitations.

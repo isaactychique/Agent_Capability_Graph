@@ -103,7 +103,7 @@ verification. The public HTTPS URI migration is documented in
 ## Numbered competency catalogue
 
 All original identifiers CQ01–CQ20 now have numbered `.rq` files. Two compound
-questions were split into CQ07b and CQ12b, giving **22 atomic questions** grouped
+questions were split into CQ07b and CQ12b, giving **27 atomic questions** grouped
 by tools, Skills, MCP servers and transversal concerns in
 [competency_questions.md](competency_questions.md).
 
@@ -115,21 +115,55 @@ by tools, Skills, MCP servers and transversal concerns in
 .venv/bin/python pipeline.py query cq16_skill_bundles.rq --bundle scripts
 ```
 
-The coverage report records 25 executions (two CQ02 formats and three CQ16
-bundle kinds). Descriptive query filenames above remain exploration helpers;
+The coverage report records 32 executions (two CQ02 formats, three CQ16 bundle kinds, and two fields each for CQ21/CQ23). Descriptive query filenames above remain exploration helpers;
 numbered files are the catalogue entry points. The catalogue documents all input
 parameters and answer limitations. Empty results describe missing matching facts.
 
-## Lin's additional review proposal (November 26)
+## Lin's contribution is integrated
 
-The [20-question proposal](../docs/lin_docs%20/competency_questions.md) preserves existing
-questions and proposes the first-half/second-half split. Lin's CQ11–20 are in
-`lin_compentency_queries/`; use `python pipeline.py query queries/lin_compentency_queries/cq15_allowed_tools.rq`.
-All ten execute against the fixed graph and have isolated positive/negative fixtures.
-See `reports/nov26/` for row counts, bound-value counts, evidence and gaps.
+The maintained catalogue now contains 27 atomic questions and 32 example
+executions. All numbered queries are directly in this directory. Existing
+license, version, allowed-tool, compatibility and provenance queries incorporate
+Lin's observation-aware approach. New CQ21–CQ25 cover source labels, author,
+invocation settings, argument hints and shared names. The catalogue documents
+old-to-new identifiers; the old subdirectory has been removed.
 
-The IDs under `lin_compentency_queries/` belong to Lin's original proposal and differ from the
-maintained [atomic catalogue](competency_questions.md). They are preserved as
-review contributions, not silently substituted for the root numbered queries.
-Snapshot results in `reports/nov26/` refer to the earlier graph recorded by their
-audit hashes; they are not a fresh execution against the merged graph.
+```bash
+.venv/bin/python pipeline.py query cq21_skill_tags.rq --field tags
+.venv/bin/python pipeline.py query cq23_skill_invocation.rq --field user-invocable
+.venv/bin/python pipeline.py query cq25_shared_skill_names.rq
+```
+
+See [metadata provenance](../docs/metadata_provenance.md) for sources and current
+missing-field limitations. Metadata query columns distinguish source observations
+from direct projections and preserve missing values as unknown. Old results in
+`reports/nov26/` remain historical; they are not current catalogue results.
+
+## Declared metadata now imported into RDF
+
+The canonical import parses frontmatter already stored in SQLite, and the build
+emits `SkillMetadataObservation` nodes with scope, raw JSON, source and document
+hash. CQ15, CQ21–CQ24 now inspect those declarations: the recorded graph yields
+82 author observations, 3 category observations and 3 argument hints. Source
+versions are also available; tags and invocation flags remain absent in the
+selected sources. See [metadata provenance](../docs/metadata_provenance.md).
+
+## December 2 answer/provenance separation
+
+Canonical discovery queries now return minimal answers. CQ01 does not require
+a server or source; `tools_for_web_search.rq` explains those same tool answers
+with optional context. CQ02 explicitly finds description mentions, not format
+support. Metadata queries return populated declarations; use
+`metadata_evidence.rq --field version` (or author, tags, category, etc.) to inspect
+source observations, statuses and empty fields. The complete review is in
+[query_semantics_review.md](../docs/query_semantics_review.md).
+
+## First fixed-vocabulary LLM candidates
+
+```bash
+.venv/bin/python pipeline.py query llm_capability_evidence.rq --name azure-cosmos-db-py
+```
+
+This diagnostic helper returns the six source-located assertions from the live
+pilot, including model, concept label, quote, offsets and candidate review status.
+It does not run inference. See [pilot report](../docs/llm_pilot.md).

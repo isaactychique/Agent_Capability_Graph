@@ -1,8 +1,21 @@
-# CQ03 — See competency_questions.md for the atomic question.
+# CQ03 — source declarations; unbound values mean unknown.
 PREFIX acg: <urn:acg:ontology:>
 PREFIX schema: <https://schema.org/>
 
-SELECT DISTINCT ?skill ?skillName ?dependency WHERE {
- VALUES ?skillName { __NAME__ }
- ?skill a acg:AgentSkill ; schema:name ?skillName ; acg:dependency ?dependency .
-} ORDER BY ?skillName ?dependency
+SELECT DISTINCT ?skill ?name ?field ?value WHERE {
+?skill a acg:AgentSkill ; schema:name ?name .
+ VALUES ?name { __NAME__ }
+ {
+ ?observation a acg:MetadataObservation ; acg:observesEntity ?skill ;
+ acg:observedFieldName ?field .
+ VALUES ?field { "dependency" "dependencies" "metadata.dependencies" "metadata.dependency" }
+ ?observation acg:hasObservedValue ?value .
+ FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
+ }
+ UNION {
+ VALUES (?property ?field) { (acg:dependency "dependency") }
+ ?skill ?property ?value .
+ # No invented field-level source for direct projections.
+ }
+}
+ORDER BY ?skill ?field ?value

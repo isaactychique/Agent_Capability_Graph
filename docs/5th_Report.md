@@ -5,9 +5,9 @@
 | Meeting action | Current local deliverable | Remaining work |
 | --- | --- | --- |
 | Source names, links, ontology and questions for Mattermost | `data_sources.md`, including a message draft | Publish files and post after authorization |
-| Approximately 20 competency questions | `../queries/competency_questions.md`, 22 atomic proposals retaining the 20 original topic IDs | Joint wording/model review with Lin |
+| Approximately 20 competency questions | `../queries/competency_questions.md`, 27 atomic proposals retaining the 20 original topic IDs | Joint wording/model review with Lin |
 | First-half SPARQL review batch | CQ01–CQ10 executable formulations; query coverage report | GitHub PR and Lin review |
-| Second-half batch | Root CQ11–CQ20 discussion drafts plus Lin's independently implemented queries in `queries/lin_compentency_queries/` | Reconcile numbering and scope, then reciprocal review |
+| Second-half batch | Integrated canonical queries and old-to-new identifier mapping | Joint wording and semantic review |
 | Fixed vocabulary v1, 15–25 concepts | `ontology/capabilities_v1.ttl`, 20 concepts and auditable grouping CSV | Resolve 23 ambiguous and 18 unmatched detailed concepts; joint vocabulary approval |
 | Unclassified Skill investigation | `template-skill` confirmed to contain placeholder text | Retain abstention; decide whether templates belong in later evaluation corpus |
 | Versioned extraction prompt | `prompts/capability_extraction_v1.txt`, examples and allowed vocabulary injected per request | Joint prompt review; historical ChatGPT prompt is unavailable |
@@ -17,14 +17,14 @@
 
 ## Recorded local executions
 
-- 22 atomic competency questions, 25 instantiations (two formats and three bundle kinds):
+- 27 atomic competency questions, 32 instantiations (formats, bundle kinds, source-label fields and invocation settings):
   all executed without query errors. See `reports/queries/competency_coverage.csv`.
 - Empty resource, prompt and risk-signal results are expected collection gaps.
 - 20 SKOS concepts; grouping proposals cover all 154 detailed concepts currently
   in the graph, not a reconstructed historical 149-node list.
 - Five selected Skills produced eight offline LLM request packets. No EURECOM
   model was contacted and there are no model-derived benchmark scores.
-- The normal pipeline still builds 7,751 triples and 221 capability assertions;
+- The normal pipeline still builds 12,464 triples and 221 capability assertions;
   structural SHACL passes and the placeholder Skill remains a coverage warning.
 
 ## Placeholder investigation

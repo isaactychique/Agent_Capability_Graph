@@ -3,110 +3,144 @@
     "id": "CQ11",
     "owner": "Lin",
     "question": "Which Skills have a recorded license declaration, and what source supports it?",
-    "query": "queries/lin_compentency_queries/cq11_license.rq",
+    "query": "queries/cq11_licenses.rq",
     "fields": [
       "license",
       "skill_license",
       "metadata.license"
     ],
-    "answer_unit": "skill-field-source-value observation (including missing-value observations)"
+    "answer_unit": "skill-field-source-value observation (including missing-value observations)",
+    "original_id": "CQ11",
+    "parameters": {},
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   },
   {
-    "id": "CQ12",
+    "id": "CQ15",
     "owner": "Lin",
     "question": "Which Skills have a recorded version, preserving top-level versus metadata scope?",
-    "query": "queries/lin_compentency_queries/cq12_version.rq",
+    "query": "queries/cq15_versions.rq",
     "fields": [
       "version",
       "metadata.version"
     ],
-    "answer_unit": "skill-field-source-value observation (including missing-value observations)"
+    "answer_unit": "skill-field-source-value observation (including missing-value observations)",
+    "original_id": "CQ12",
+    "parameters": {},
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   },
   {
-    "id": "CQ13",
+    "id": "CQ21",
     "owner": "Lin",
     "question": "Which Skills have declared tags or categories that I can inspect before choosing?",
-    "query": "queries/lin_compentency_queries/cq13_tags.rq",
+    "query": "queries/cq21_skill_tags.rq",
     "fields": [
       "tags",
       "metadata.tags",
       "category",
       "metadata.category"
     ],
-    "answer_unit": "skill-field-source-value observation (including missing-value observations)"
+    "answer_unit": "skill-field-source-value observation (including missing-value observations)",
+    "original_id": "CQ13",
+    "parameters": {
+      "__FIELD__": "tags"
+    },
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   },
   {
-    "id": "CQ14",
+    "id": "CQ22",
     "owner": "Lin",
     "question": "Who is the declared author of each Skill, and where was that attribution found?",
-    "query": "queries/lin_compentency_queries/cq14_author.rq",
+    "query": "queries/cq22_skill_authors.rq",
     "fields": [
       "author",
       "metadata.author"
     ],
-    "answer_unit": "skill-field-source-value observation (including missing-value observations)"
+    "answer_unit": "skill-field-source-value observation (including missing-value observations)",
+    "original_id": "CQ14",
+    "parameters": {},
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   },
   {
-    "id": "CQ15",
+    "id": "CQ12b",
     "owner": "Lin",
     "question": "Which tool permissions are declared for each Skill?",
-    "query": "queries/lin_compentency_queries/cq15_allowed_tools.rq",
+    "query": "queries/cq12b_skill_allowed_tools.rq",
     "fields": [
       "allowed_tools",
       "allowed-tools",
       "metadata.allowed-tools"
     ],
-    "answer_unit": "skill-field-source-value observation (including missing-value observations)"
+    "answer_unit": "skill-field-source-value observation (including missing-value observations)",
+    "original_id": "CQ15",
+    "parameters": {},
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   },
   {
-    "id": "CQ16",
+    "id": "CQ18",
     "owner": "Lin",
-    "question": "What environment or dependency requirements are recorded for each Skill?",
-    "query": "queries/lin_compentency_queries/cq16_compatibility.rq",
+    "question": "What compatibility constraints are recorded for Skills? Dependencies are covered by CQ03.",
+    "query": "queries/cq18_compatibility.rq",
     "fields": [
       "compatibility",
-      "dependencies",
-      "dependency",
       "metadata.compatibility"
     ],
-    "answer_unit": "skill-field-source-value observation (including missing-value observations)"
+    "answer_unit": "skill-field-source-value observation (including missing-value observations)",
+    "original_id": "CQ16",
+    "parameters": {},
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   },
   {
-    "id": "CQ17",
+    "id": "CQ23",
     "owner": "Lin",
     "question": "What explicit user/model invocation settings are recorded for Skills?",
-    "query": "queries/lin_compentency_queries/cq17_invocation.rq",
+    "query": "queries/cq23_skill_invocation.rq",
     "fields": [
       "user-invocable",
       "disable-model-invocation",
       "metadata.user-invocable",
       "metadata.disable-model-invocation"
     ],
-    "answer_unit": "skill-field-source-value observation (including missing-value observations)"
+    "answer_unit": "skill-field-source-value observation (including missing-value observations)",
+    "original_id": "CQ17",
+    "parameters": {
+      "__FIELD__": "user-invocable"
+    },
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   },
   {
-    "id": "CQ18",
+    "id": "CQ24",
     "owner": "Lin",
     "question": "What argument hints are available to guide invocation of a Skill?",
-    "query": "queries/lin_compentency_queries/cq18_argument_hint.rq",
+    "query": "queries/cq24_skill_argument_hints.rq",
     "fields": [
       "argument-hint",
       "metadata.argument-hint"
     ],
-    "answer_unit": "skill-field-source-value observation (including missing-value observations)"
+    "answer_unit": "skill-field-source-value observation (including missing-value observations)",
+    "original_id": "CQ18",
+    "parameters": {},
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   },
   {
-    "id": "CQ19",
+    "id": "CQ06",
     "owner": "Lin",
     "question": "Which source and revision support a Skill's proposed capability?",
-    "query": "queries/lin_compentency_queries/cq19_provenance.rq",
-    "answer_unit": "skill-capability-source assertion evidence"
+    "query": "queries/cq06_assertion_evidence.rq",
+    "answer_unit": "skill-capability-source assertion evidence",
+    "original_id": "CQ19",
+    "parameters": {
+      "__NAME__": "pdf"
+    },
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   },
   {
-    "id": "CQ20",
+    "id": "CQ25",
     "owner": "Lin",
     "question": "Which distinct Skill identities share exactly the same recorded name?",
-    "query": "queries/lin_compentency_queries/cq20_names.rq",
-    "answer_unit": "unordered pair of distinct skill identities with equal RDF name literal"
+    "query": "queries/cq25_shared_skill_names.rq",
+    "answer_unit": "unordered pair of distinct skill identities with equal RDF name literal",
+    "original_id": "CQ20",
+    "parameters": {},
+    "integration_note": "Canonical query; original Lin identifier retained for attribution. Historical report is not rewritten."
   }
 ]

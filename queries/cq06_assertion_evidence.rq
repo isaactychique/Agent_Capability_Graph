@@ -2,10 +2,14 @@
 PREFIX acg: <urn:acg:ontology:>
 PREFIX schema: <https://schema.org/>
 
-SELECT DISTINCT ?entity ?entityName ?claim ?source ?evidence ?quote WHERE {
+SELECT DISTINCT ?entity ?entityName ?claim ?source ?evidence ?quote ?revision ?capability ?method ?review WHERE {
  VALUES ?entityName { __NAME__ }
  ?entity schema:name ?entityName ; acg:hasCapabilityAssertion ?claim .
  ?claim acg:basedOnSource ?source .
+ OPTIONAL { ?source acg:revision ?revision }
+ OPTIONAL { ?claim acg:assertedCapability ?capability }
+ OPTIONAL { ?claim acg:assertionMethod ?method }
+ OPTIONAL { ?claim acg:reviewStatus ?review }
  OPTIONAL { ?source schema:url ?evidence }
  OPTIONAL { ?claim acg:evidenceText ?quote }
 } ORDER BY ?entity ?claim ?source

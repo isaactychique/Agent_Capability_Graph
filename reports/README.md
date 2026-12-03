@@ -13,7 +13,7 @@ Counts describe the current stored artifacts and may change on the next import.
 | Agent Skills | 275 | 110 | 109 |
 
 The database records 854 source records and 20,229 field observations.
-The RDF has 7,751 triples, 154 capability concepts and 221 assertions.
+The RDF has 12,720 triples, 154 capability concepts and 227 assertions.
 Multiple assertions can describe a single resource. Server assertions derive
 from tool assertions. No resource currently has a human-reviewed assertion.
 The remaining unclassified Skill is `template-skill`, a placeholder description.
@@ -107,8 +107,8 @@ These counts summarize existing candidate annotations, not runtime verification.
 
 ## November 26 follow-up artifacts
 
-- `queries/competency_coverage.csv`: execution status/counts for 22 atomic questions,
-  25 instantiations. Executability is not retrieval accuracy.
+- `queries/competency_coverage.csv`: execution status/counts for 27 atomic questions,
+  32 instantiations. Executability is not retrieval accuracy.
 - `vocabulary/legacy_clusters.csv` and `summary.json`: 154 current detailed concepts
   proposed against 20 SKOS concepts; 113 single matches, 23 ambiguous, 18 unresolved.
 - `llm/requests.jsonl`: eight offline prompt packets for five selected Skills.
@@ -132,7 +132,22 @@ missing historical rationale. See [the revision workflow](../docs/override_curat
 `gitskills/values-2026-11-26/` contains additional-field distributions and evidence
 examples from the full dataset. `nov26/` preserves a separate query audit whose
 graph hash identifies an older snapshot; its counts are not the current root
-catalogue's counts. Queries now reside in `queries/lin_compentency_queries/`, with paths in
-`docs/lin_docs /lin_queries.json`. The standalone audit command regenerates that
-report; normal `pipeline.py run` does not refresh it. Question numbering is local
-to each proposal until joint reconciliation.
+catalogue's counts. Queries now reside in `queries/`, with paths in
+`docs/lin_docs /lin_queries.json`. The standalone audit command now writes `queries/lin_contribution/` by default,
+preserving the old snapshot; normal `pipeline.py run` does not refresh it. The contribution is now integrated into the main catalogue, with original
+identifiers mapped in the manifest. Old snapshot CSVs keep their historical IDs.
+
+## Declared Skill metadata
+
+`metadata/summary.json` is written during RDF build. It counts selected declared
+metadata observations by original field path and records frontmatter parse errors
+from import. Counts can include normalized-record and full-document observations
+of the same value. It is not a capability-review or accuracy report.
+
+## First EURECOM pilot
+
+`llm/pilot_summary.json` records the successful one-Skill pilot and earlier
+failed attempts. Two validated responses produced six candidate assertions for
+three fixed-v1 concepts. Timestamped run folders preserve raw output and location
+corrections. Current graph: 12,720 triples and 227 assertions; structural SHACL
+passes. These results are not human review or benchmark scores.

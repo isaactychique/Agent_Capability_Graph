@@ -32,16 +32,20 @@ class QueryTests(unittest.TestCase):
                 if 'fields' in rec:
                     for obs,subject,field in [(E.obs,E.one,rec['fields'][0]),(E.noise,E.tool,rec['fields'][0]),(E.wrong,E.two,'unrelated')]:
                         for p,o in [(RDF.type,A.MetadataObservation),(A.observesEntity,subject),(A.observedFieldName,Literal(field)),(A.reviewedSource,E.source),(A.hasObservedValue,Literal('fixture value')),(A.observationStatus,A.present)]: g.add((obs,p,o))
-                query=(ROOT/rec['query']).read_text(); rows=list(g.query(query))
-                self.assertEqual(len(rows),1)
+                query=(ROOT/rec['query']).read_text()
+                for key,value in rec.get('parameters',{}).items():
+                    query=query.replace(key,Literal('same' if key=='__NAME__' else value).n3())
+                rows=list(g.query(query))
+                self.assertEqual(len(rows),2 if rec['id'] in ('CQ11','CQ15') else 1)
                 if 'fields' in rec:
-                    self.assertEqual(rows[0].asdict()['skill'],E.one)
-                    # A checked but undocumented field remains visible, unbound value.
-                    g.remove((E.obs,A.hasObservedValue,None)); g.set((E.obs,A.observationStatus,A.notDocumented))
-                    rows=list(g.query(query)); self.assertEqual(len(rows),1)
-                    self.assertNotIn('value',rows[0].asdict())
-                    g.remove((E.obs,A.reviewedSource,None)); self.assertEqual(len(list(g.query(query))),0)
-                elif rec['id']=='CQ19':
+                    self.assertIn(E.one,{row.asdict()['skill'] for row in rows})
+                    # Minimal answers retain populated values without requiring provenance.
+                    g.remove((E.obs,A.reviewedSource,None))
+                    self.assertEqual(len(list(g.query(query))),2 if rec['id'] in ('CQ11','CQ15') else 1)
+                    g.remove((E.obs,A.hasObservedValue,None))
+                    rows=list(g.query(query))
+                    self.assertEqual(len(rows),1 if rec['id'] in ('CQ11','CQ15') else 0)
+                elif rec['id']=='CQ06':
                     g.remove((E.claim,A.basedOnSource,None)); self.assertEqual(len(list(g.query(query))),0)
                 else:
                     g.set((E.two,Namespace('https://schema.org/').name,Literal('different')))
@@ -63,9 +67,9 @@ class PromptTests(unittest.TestCase):
     def test_direct_projection_is_not_lost_or_given_false_provenance(self):
         g=Graph().parse(ROOT/'tests/fixtures/nov26/query_fixture.ttl')
         g.add((E.one,A.allowedTool,Literal('Read')))
-        rows=list(g.query((ROOT/'queries/lin_compentency_queries/cq15_allowed_tools.rq').read_text()))
+        rows=list(g.query((ROOT/'queries/cq12b_skill_allowed_tools.rq').read_text()))
         self.assertEqual(len(rows),1)
-        self.assertEqual(str(rows[0].asdict()['representation']),'direct_projection')
+        self.assertEqual(str(rows[0].asdict()['value']),'Read')
         self.assertNotIn('source',rows[0].asdict())
 
 class AggregateEvidenceTests(unittest.TestCase):
@@ -131,13 +135,13 @@ class ReviewRegressionTests(unittest.TestCase):
         self.assertEqual(parse_content(content + '\n', sha, True)[0], 'hash_mismatch')
         self.assertEqual(parse_content(content.replace('\n', '\r\n'), sha, True)[0], 'hash_mismatch')
 
-    def test_projection_queries_exclude_tools_and_untyped_resources(self):
+    def test_projection_queries_respect_resource_scope(self):
         for number, predicate in [(11, Namespace('https://schema.org/').license),
                                   (15, A.allowedTool), (16, A.compatibility)]:
             g = Graph().parse(ROOT / 'tests/fixtures/nov26/query_fixture.ttl')
             for entity in [E.one, E.tool, E.untyped]:
                 g.add((entity, predicate, Literal('recorded value')))
-            query = next((ROOT / 'queries/lin_compentency_queries').glob(f'cq{number}_*.rq'))
+            query = ROOT / 'queries' / {11:'cq11_licenses.rq',15:'cq12b_skill_allowed_tools.rq',16:'cq18_compatibility.rq'}[number]
             rows = list(g.query(query.read_text()))
-            self.assertEqual(len(rows), 1)
-            self.assertEqual(rows[0].asdict()['skill'], E.one)
+            self.assertEqual(len(rows), 2 if number==11 else 1)
+            self.assertIn(E.one, {row.asdict()['skill'] for row in rows})

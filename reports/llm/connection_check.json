@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-03T11:35:22.194734+00:00",
+  "endpoint": "https://llm.tools.eurecom.fr/v1/models",
+  "configured_model": "glm-5.3-flash",
+  "models_http_status": 200,
+  "available_models": [
+    "glm-5.3-flash"
+  ],
+  "configured_model_available": true,
+  "check_kind": "model_discovery_only",
+  "successful_completion": false,
+  "capability_extraction_run": false,
+  "interpretation": "Model listing is not a successful completion. Empty lists require account/backend confirmation.",
+  "previous_chat_check": {
+    "chat_http_status": 503,
+    "configured_model": "glm-5.3-flash",
+    "checked_at": null,
+    "timing_note": "Earlier diagnostic; timestamp may be unavailable"
+  }
+}
