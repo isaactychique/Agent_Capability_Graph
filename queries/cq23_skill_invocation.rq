@@ -11,6 +11,7 @@ SELECT DISTINCT ?skill ?name ?field ?value WHERE {
  VALUES ?field { "user-invocable" "metadata.user-invocable" "disable-model-invocation" "metadata.disable-model-invocation" }
  FILTER(?field = ?requestedField || ?field = CONCAT("metadata.", ?requestedField))
  ?observation acg:hasObservedValue ?value .
+ FILTER NOT EXISTS { ?observation acg:observationStatus acg:emptyValue }
  FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
  }
 }

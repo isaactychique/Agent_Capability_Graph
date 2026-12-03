@@ -1,0 +1,22 @@
+PREFIX acg: <urn:acg:ontology:>
+PREFIX schema: <https://schema.org/>
+# CQ11 explanation: release Skill declaration versus repository declaration.
+# Repository values never fill the Skill column. No legal inference is made.
+SELECT DISTINCT ?skill ?name ?fileSha ?parseStatus ?skillLicense ?skillLicenseState
+                ?repository ?repositoryLicense ?repositoryLicenseState WHERE {
+ ?occurrence a acg:SkillSourceOccurrence ; acg:observesEntity ?skill ;
+             acg:gitBlobSha ?fileSha ; acg:parseStatus ?parseStatus ; acg:inRepository ?repository .
+ ?skill schema:name ?name .
+ ?repoObservation a acg:RepositoryLicenseObservation ; acg:observesEntity ?repository ;
+                  acg:sourceValueState ?repositoryLicenseState .
+ OPTIONAL { ?repository schema:license ?repositoryLicense }
+ OPTIONAL {
+  ?declaration a acg:SkillMetadataObservation ; acg:observesEntity ?skill ;
+               acg:gitBlobSha ?fileSha ; acg:metadataBasis "gitskills_release" ;
+               acg:observedFieldName ?field ; acg:sourceValueState ?sourceState .
+  VALUES ?field { "license" "licence" "skill_license" "metadata.license" "metadata.licence" "metadata.skill_license" }
+  OPTIONAL { ?declaration acg:hasObservedValue ?skillLicense }
+ }
+ BIND(IF(BOUND(?declaration), ?sourceState,
+         IF(?parseStatus="parsed", "not_declared_in_parsed_content", "unknown_due_to_parse_status")) AS ?skillLicenseState)
+} ORDER BY ?name ?fileSha

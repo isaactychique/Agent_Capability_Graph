@@ -143,6 +143,17 @@ def reconcile(curated, servers, tools, skills, manifest, selection):
         canonical = register('registry', t['tool_id'], match or iri('tool', t['tool_id']), 'MCPTool', t['name'], parent,
                              entities[parent]['in_sample'], 'same_parent_and_tool_name' if match else 'distinct_tool')
         tool_keys[key] = canonical
+    if selection.get('server_scope') == 'with_tools':
+        parents = {r['parent_id'] for r in entities.values() if r['kind'] == 'MCPTool'}
+        for r in entities.values():
+            if r['kind'] == 'MCPServer':
+                r['in_sample'] = int(r['canonical_id'] in parents)
+            elif r['kind'] == 'MCPTool':
+                r['in_sample'] = int(r['parent_id'] in parents)
+    if selection.get('skill_scope') == 'all':
+        for r in entities.values():
+            if r['kind'] == 'AgentSkill':
+                r['in_sample'] = 1
     return entities, mapping, bases
 
 
@@ -160,7 +171,9 @@ def synchronize(refresh=False):
     servers=accepted('mcp_servers.jsonl'); tools=accepted('mcp_tools.jsonl'); skills=accepted('agent_skills.jsonl')
     selection = load_selection(skills, manifest['agent_skills'], refresh)
     entities, mapping, bases = reconcile(curated, servers, tools, skills, manifest, selection)
-    expected_skills = len(manifest['agent_skills']) + selection['additional_skill_count']
+    expected_skills = (sum(r['kind']=='AgentSkill' for r in entities.values())
+                       if selection.get('skill_scope') == 'all' else
+                       len(manifest['agent_skills']) + selection['additional_skill_count'])
     if sum(r['kind']=='AgentSkill' and r['in_sample'] for r in entities.values()) != expected_skills:
         raise ValueError('Sample Skill count differs from configured selection')
     DATABASE.parent.mkdir(parents=True, exist_ok=True)
@@ -193,7 +206,9 @@ def synchronize(refresh=False):
             import_documents(db)
             from .skill_metadata import import_metadata
             import_metadata(db)
-            metadata={'schema_version':3,'collected_at':imported.get('collected_at'),'manifest':manifest,'selection':selection,'curated_collection_metadata':imported.get('collection_metadata',imported.get('repositories',{}))}
+            from .gitskills_release import import_release
+            import_release(db)
+            metadata={'schema_version':4,'collected_at':imported.get('collected_at'),'manifest':manifest,'selection':selection,'curated_collection_metadata':imported.get('collection_metadata',imported.get('repositories',{}))}
             db.executemany('INSERT INTO metadata VALUES(?,?)',[(k,encode(v)) for k,v in metadata.items()])
             if db.execute('PRAGMA foreign_key_check').fetchall():raise ValueError('Broken canonical foreign keys')
             if db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('SQLite integrity check failed')
@@ -244,6 +259,9 @@ def export_store_report():
         for kind in ('MCPServer','MCPTool','AgentSkill'):
             summary['all_entities'][kind]=db.execute('SELECT COUNT(*) FROM entity WHERE kind=?',(kind,)).fetchone()[0]
             summary['sample'][kind]=db.execute('SELECT COUNT(*) FROM entity WHERE kind=? AND in_sample=1',(kind,)).fetchone()[0]
+        release=db.execute("SELECT value_json FROM metadata WHERE key='gitskills_release'").fetchone()
+        if release:
+            info=json.loads(release[0]);summary['release_enrichment']={k:v for k,v in info.items() if k not in ('decisions','release_manifest')}
         with (folder/'entities.csv').open('w',newline='',encoding='utf-8') as output:
             writer=csv.writer(output,lineterminator='\n');writer.writerow(['canonical_id','kind','name','parent_id','in_sample'])
             writer.writerows(db.execute('SELECT * FROM entity ORDER BY kind,canonical_id'))

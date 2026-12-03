@@ -1,16 +1,19 @@
 {
-  "selected_observations": 384,
+  "selected_observations": 866,
   "selected_fields": {
     "allowed_tools": 3,
+    "argument-hint": 1,
     "compatibility": 9,
     "context": 1,
     "dependencies": 1,
-    "license": 196,
+    "license": 443,
     "metadata.argument-hint": 3,
-    "metadata.author": 82,
+    "metadata.author": 203,
     "metadata.category": 3,
-    "metadata.version": 86
+    "metadata.version": 199
   },
   "import_errors": [],
-  "meaning": "Source declarations; direct projections require supported types; no capability inference."
+  "meaning": "Source declarations; direct projections require supported types; no capability inference.",
+  "release_field_rows": 885,
+  "note": "Document/normalized observations and release observations can describe the same field; do not treat them as independent Skills."
 }

@@ -16,6 +16,13 @@ FIELDS = {'license','licence','skill_license','version','tags','category','autho
 ACG = Namespace('urn:acg:ontology:')
 SCHEMA = Namespace('https://schema.org/')
 PROV = Namespace('http://www.w3.org/ns/prov#')
+PROPERTIES = {'license':SCHEMA.license,'licence':SCHEMA.license,'skill_license':SCHEMA.license,
+    'version':SCHEMA.softwareVersion,'tags':ACG.declaredTag,'category':ACG.declaredCategory,
+    'author':ACG.declaredAuthor,'allowed-tools':ACG.allowedTool,'allowed_tools':ACG.allowedTool,
+    'compatibility':ACG.compatibility,'dependencies':ACG.dependency,'dependency':ACG.dependency,
+    'user-invocable':ACG.userInvocable,'disable-model-invocation':ACG.disableModelInvocation,
+    'argument-hint':ACG.argumentHint,'model':ACG.modelPreference,'context':ACG.contextPreference}
+
 TABLE = '''CREATE TABLE skill_metadata (
  entity_id TEXT NOT NULL REFERENCES entity(canonical_id), field TEXT NOT NULL,
  value_json TEXT NOT NULL, source_url TEXT NOT NULL, revision TEXT,
@@ -79,12 +86,6 @@ def project(graph, db):
     if not db.execute("SELECT 1 FROM sqlite_master WHERE name='skill_metadata'").fetchone():
         raise ValueError('Skill metadata table missing; run pipeline.py import before building')
     from .rdf.registry import add_source
-    properties = {'license':SCHEMA.license,'licence':SCHEMA.license,'skill_license':SCHEMA.license,
-        'version':SCHEMA.softwareVersion,'tags':ACG.declaredTag,'category':ACG.declaredCategory,
-        'author':ACG.declaredAuthor,'allowed-tools':ACG.allowedTool,'allowed_tools':ACG.allowedTool,
-        'compatibility':ACG.compatibility,'dependencies':ACG.dependency,'dependency':ACG.dependency,
-        'user-invocable':ACG.userInvocable,'disable-model-invocation':ACG.disableModelInvocation,
-        'argument-hint':ACG.argumentHint,'model':ACG.modelPreference,'context':ACG.contextPreference}
     count=0
     for entity,field,encoded,url,revision,digest,basis in db.execute('''SELECT m.* FROM
             skill_metadata m JOIN entity e ON e.canonical_id=m.entity_id WHERE e.in_sample=1'''):
@@ -105,7 +106,7 @@ def project(graph, db):
         if value is not None:
             literal=Literal(encoded,datatype=RDF.JSON) if isinstance(value,(dict,list)) else Literal(value)
             graph.add((node,ACG.hasObservedValue,literal))
-        prop=properties[bare]; graph.add((node,ACG.observedProperty,prop))
+        prop=PROPERTIES[bare]; graph.add((node,ACG.observedProperty,prop))
         values=value if isinstance(value,list) else [value]
         for item in values:
             if bare in ('user-invocable','disable-model-invocation'):
@@ -121,5 +122,8 @@ def project(graph, db):
     summary={'selected_observations':count,'selected_fields':fields,
              'import_errors':json.loads(errors[0]) if errors else [],
              'meaning':'Source declarations; direct projections require supported types; no capability inference.'}
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='release_field'").fetchone():
+        summary['release_field_rows']=db.execute('SELECT count(*) FROM release_field').fetchone()[0]
+        summary['note']='Document/normalized observations and release observations can describe the same field; do not treat them as independent Skills.'
     (folder/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     return count

@@ -10,7 +10,7 @@ def run(root,output):
     graph_path=root/'data/processed/agent_capability_graph.ttl'; g=Graph().parse(graph_path)
     output.mkdir(parents=True,exist_ok=True); a=Namespace('urn:acg:ontology:')
     report={'graph_sha256':hashlib.sha256(graph_path.read_bytes()).hexdigest(),'triples':len(g),'entities':{t:len(set(g.subjects(RDF.type,a[t]))) for t in ['MCPServer','MCPTool','AgentSkill','Capability','CapabilityAssertion']},'queries':[], 'catalogue_note':'Canonical queries after consolidation; original Lin IDs are in the manifest.'}
-    for rec in json.loads((root/'docs/lin_docs /lin_queries.json').read_text()):
+    for rec in json.loads((root/'docs/lin/lin_queries.json').read_text()):
         path=root/rec['query']; query=path.read_text()
         for key,value in rec.get('parameters',{}).items(): query=query.replace(key,Literal(value).n3())
         result=g.query(query); columns=[str(v) for v in result.vars]; rows=list(result)

@@ -1,7 +1,7 @@
 {
   "vocabulary_concepts": 20,
   "observed_legacy_concepts": 154,
-  "graph_sha256": "f0f156dca5534bdb1f076ee1621d06c1a01ade2d7c7def7316d81d09e0f8a456",
+  "graph_sha256": "808b31e1ba672f2e88ed36d689d51654f61c055153c9eb895b94c4efe448ebdb",
   "selected_fixed_concepts": 3,
   "statuses": {
     "candidate": 113,

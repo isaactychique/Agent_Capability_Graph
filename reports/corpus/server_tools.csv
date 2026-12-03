@@ -1,0 +1,56 @@
+server_id,server_name,tool_id,tool_name
+urn:acg:data:entity/aws-documentation,AWS Documentation MCP Server,urn:acg:data:entity/aws-documentation%3Aget_available_services,get_available_services
+urn:acg:data:entity/aws-documentation,AWS Documentation MCP Server,urn:acg:data:entity/aws-documentation%3Aread_documentation,read_documentation
+urn:acg:data:entity/aws-documentation,AWS Documentation MCP Server,urn:acg:data:entity/aws-documentation%3Aread_sections,read_sections
+urn:acg:data:entity/aws-documentation,AWS Documentation MCP Server,urn:acg:data:entity/aws-documentation%3Arecommend,recommend
+urn:acg:data:entity/aws-documentation,AWS Documentation MCP Server,urn:acg:data:entity/aws-documentation%3Asearch_documentation,search_documentation
+urn:acg:data:entity/aws-documentation,AWS Documentation MCP Server,urn:acg:data:entity/aws-documentation%3Asearch_table,search_table
+urn:acg:data:entity/brave-search,Brave Search MCP Server,urn:acg:data:entity/brave-search%3Abrave_image_search,brave_image_search
+urn:acg:data:entity/brave-search,Brave Search MCP Server,urn:acg:data:entity/brave-search%3Abrave_local_search,brave_local_search
+urn:acg:data:entity/brave-search,Brave Search MCP Server,urn:acg:data:entity/brave-search%3Abrave_news_search,brave_news_search
+urn:acg:data:entity/brave-search,Brave Search MCP Server,urn:acg:data:entity/brave-search%3Abrave_video_search,brave_video_search
+urn:acg:data:entity/brave-search,Brave Search MCP Server,urn:acg:data:entity/brave-search%3Abrave_web_search,brave_web_search
+urn:acg:data:entity/cloudflare-api,Cloudflare API MCP Server,urn:acg:data:entity/cloudflare-api%3Adocs,docs
+urn:acg:data:entity/cloudflare-api,Cloudflare API MCP Server,urn:acg:data:entity/cloudflare-api%3Aexecute,execute
+urn:acg:data:entity/cloudflare-api,Cloudflare API MCP Server,urn:acg:data:entity/cloudflare-api%3Asearch,search
+urn:acg:data:entity/cloudflare-api,Cloudflare API MCP Server,urn:acg:data:entity/cloudflare-api%3Awhoami,whoami
+urn:acg:data:entity/fetch,Fetch MCP Server,urn:acg:data:entity/fetch%3Afetch,fetch
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_17d1387e08fdb516f8ae9ea4,append_file
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_b272d8f5a87dd532b55d7eb9,copy_file
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_7ac9a3d7ab03c83851ae7dd2,create_directory
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_227a22914b6b80aecf236e37,directory_tree
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_12b29b22ce9f3a10a75e3b44,edit_file
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_888ed052cecd843c39ee7d63,get_file_info
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:data:entity/filesystem%3Alist_allowed_directories,list_allowed_directories
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_39708785a11e937f811b0318,list_directory
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_a45f242b10cf1d48472f6001,list_directory_with_sizes
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_14cdd492bc35caea7c42ed95,move_file
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_e9bf440a996899c1be8481d5,read_file
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_dd2d903d3540ea7e7ba10dd8,read_media_file
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:metadata:tool/tool_0a2d9042a1d8e05a5e4bfc90,read_multiple_files
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:data:entity/filesystem%3Aread_text_file,read_text_file
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:data:entity/filesystem%3Asearch_files,search_files
+urn:acg:data:entity/filesystem,Filesystem MCP Server,urn:acg:data:entity/filesystem%3Awrite_file,write_file
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_add,git_add
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_branch,git_branch
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_checkout,git_checkout
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_commit,git_commit
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_diff,git_diff
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_diff_staged,git_diff_staged
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_diff_unstaged,git_diff_unstaged
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_log,git_log
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_show,git_show
+urn:acg:data:entity/git,Git MCP Server,urn:acg:data:entity/git%3Agit_status,git_status
+urn:acg:data:entity/github,GitHub MCP Server,urn:acg:data:entity/github%3Acreate_pull_request,create_pull_request
+urn:acg:data:entity/github,GitHub MCP Server,urn:acg:data:entity/github%3Aget_file_contents,get_file_contents
+urn:acg:data:entity/github,GitHub MCP Server,urn:acg:data:entity/github%3Aissue_read,issue_read
+urn:acg:data:entity/memory,Memory MCP Server,urn:acg:data:entity/memory%3Aadd_observations,add_observations
+urn:acg:data:entity/memory,Memory MCP Server,urn:acg:data:entity/memory%3Acreate_entities,create_entities
+urn:acg:data:entity/memory,Memory MCP Server,urn:acg:data:entity/memory%3Acreate_relations,create_relations
+urn:acg:data:entity/memory,Memory MCP Server,urn:acg:data:entity/memory%3Aopen_nodes,open_nodes
+urn:acg:data:entity/memory,Memory MCP Server,urn:acg:data:entity/memory%3Aread_graph,read_graph
+urn:acg:data:entity/memory,Memory MCP Server,urn:acg:data:entity/memory%3Asearch_nodes,search_nodes
+urn:acg:data:entity/sequential-thinking,Sequential Thinking MCP Server,urn:acg:data:entity/sequential-thinking%3Asequentialthinking,sequentialthinking
+urn:acg:data:entity/time,Time MCP Server,urn:acg:data:entity/time%3Aconvert_time,convert_time
+urn:acg:data:entity/time,Time MCP Server,urn:acg:data:entity/time%3Aget_current_time,get_current_time
+urn:acg:data:entity/time,Time MCP Server,urn:acg:data:entity/time%3Aget_time_ago,get_time_ago

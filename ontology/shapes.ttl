@@ -93,7 +93,7 @@ shape:SkillMetadata a sh:NodeShape ; sh:targetClass acg:SkillMetadataObservation
     sh:property [ sh:path acg:observedFieldName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
     sh:property [ sh:path acg:reviewedSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class acg:SourceDocument ] ;
     sh:property [ sh:path acg:metadataScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("top_level" "metadata") ] ;
-    sh:property [ sh:path acg:metadataBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("yaml_frontmatter" "normalized_record") ] ;
+    sh:property [ sh:path acg:metadataBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("yaml_frontmatter" "normalized_record" "gitskills_release") ] ;
     sh:property [ sh:path acg:rawValueJson ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON> ] ;
     sh:property [ sh:path acg:observationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (acg:present acg:emptyValue) ] ;
     sh:property [ sh:path acg:sourceContentSha256 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
@@ -105,3 +105,21 @@ shape:SkillInvocation a sh:NodeShape ; sh:targetClass acg:AgentSkill ;
     sh:property [ sh:path acg:declaredCategory ; sh:datatype xsd:string ] ;
     sh:property [ sh:path acg:declaredAuthor ; sh:datatype xsd:string ] ;
     sh:property [ sh:path acg:argumentHint ; sh:datatype xsd:string ] .
+
+shape:CodeRepository a sh:NodeShape ; sh:targetClass acg:CodeRepository ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:url ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path acg:documentedBy ; sh:minCount 1 ; sh:class acg:SourceDocument ] .
+shape:RepositoryLicense a sh:NodeShape ; sh:targetClass acg:RepositoryLicenseObservation ;
+    sh:property [ sh:path acg:observesEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class acg:CodeRepository ] ;
+    sh:property [ sh:path acg:reviewedSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class acg:SourceDocument ] ;
+    sh:property [ sh:path acg:sourceValueState ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+shape:ReleaseOccurrence a sh:NodeShape ; sh:targetClass acg:SkillSourceOccurrence ;
+    sh:property [ sh:path acg:observesEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class acg:AgentSkill ] ;
+    sh:property [ sh:path acg:inRepository ; sh:minCount 1 ; sh:maxCount 1 ; sh:class acg:CodeRepository ] ;
+    sh:property [ sh:path acg:gitBlobSha ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{40}$" ] ;
+    sh:property [ sh:path acg:matchBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("exact_repository_path_and_content_sha256" "exact_repository_path_and_git_blob") ] .
+
+shape:SourceChecksum a sh:NodeShape ; sh:targetSubjectsOf acg:checksumSha256 ;
+    sh:class acg:SourceDocument ;
+    sh:property [ sh:path acg:checksumSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .

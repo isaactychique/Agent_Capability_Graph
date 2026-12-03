@@ -16,11 +16,11 @@
     "unclassified": 0
   },
   "AgentSkill": {
-    "total": 110,
-    "with_assertion": 109,
-    "candidate": 109,
+    "total": 252,
+    "with_assertion": 252,
+    "candidate": 252,
     "reviewed": 0,
     "derived_from_tools": 0,
-    "unclassified": 1
+    "unclassified": 0
   }
 }

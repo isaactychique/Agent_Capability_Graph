@@ -9,6 +9,7 @@ SELECT DISTINCT ?skill ?name ?field ?value WHERE {
  acg:observedFieldName ?field .
  VALUES ?field { "compatibility" "metadata.compatibility" }
  ?observation acg:hasObservedValue ?value .
+ FILTER NOT EXISTS { ?observation acg:observationStatus acg:emptyValue }
  FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
  }
  UNION {

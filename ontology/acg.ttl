@@ -341,3 +341,23 @@ acg:argumentHint a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:rang
 acg:modelPreference a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string .
 acg:contextPreference a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string .
 acg:emptyValue a acg:ObservationStatus ; rdfs:label "explicit empty declaration"@en .
+
+# GitSkills release identities and separate repository-level declarations.
+acg:CodeRepository a owl:Class ; rdfs:label "Code repository"@en .
+acg:SkillSourceOccurrence a owl:Class ;
+    rdfs:comment "A release occurrence matched to a selected Skill by repository, path and verified content identity. It is not a new Skill identity."@en .
+acg:RepositoryLicenseObservation a owl:Class ; rdfs:subClassOf acg:MetadataObservation ;
+    rdfs:comment "A license declaration from a repository snapshot; never inherited as the Skill's license."@en .
+acg:inRepository a owl:ObjectProperty ; rdfs:range acg:CodeRepository .
+acg:gitBlobSha a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "Git blob content identifier; not a repository commit revision."@en .
+acg:matchBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+acg:parseStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
+acg:yamlValueType a owl:DatatypeProperty ; rdfs:range xsd:string .
+acg:valueEncoding a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "json or typed_json. Tagged YAML trees are preserved, not flattened into domain facts."@en .
+acg:sourceValueState a owl:DatatypeProperty ; rdfs:range xsd:string .
+acg:unknownValue a acg:ObservationStatus ; rdfs:label "unknown source value"@en .
+
+acg:checksumSha256 a owl:DatatypeProperty ; rdfs:domain acg:SourceDocument ; rdfs:range xsd:string ;
+    rdfs:comment "Verified byte-level SHA-256 of a named release asset, not a document-span hash."@en .

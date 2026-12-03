@@ -8,8 +8,21 @@
   "sample": {
     "MCPServer": 10,
     "MCPTool": 55,
-    "AgentSkill": 110
+    "AgentSkill": 275
   },
   "source_records": 854,
-  "observations": 20229
+  "observations": 20229,
+  "release_enrichment": {
+    "status": "imported",
+    "release_tag": "gitskills-metadata-v1",
+    "dataset_revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+    "manifest_sha256": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+    "selected_skills": 275,
+    "matched_skills": 151,
+    "unmatched_skills": 124,
+    "matched_occurrences": 151,
+    "field_rows": 885,
+    "repositories": 30,
+    "policy": "Repository/path plus verified content identity; no name-only or location-only matches."
+  }
 }

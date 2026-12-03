@@ -214,6 +214,10 @@ def enrich_capabilities(graph, records, selected_skills, mapping):
     add_body_facts(graph, rules, docs)
     from .llm_extraction import apply_results
     apply_results(graph)
+    classify_skill_descriptions(graph)
+    selection = json.loads((ROOT / 'config/corpus_selection.json').read_text())
+    if selection.get('require_skill_capability'):
+        exclude_unclassified_skills(graph)
     derive_servers(graph)
     write_review_queue(graph, by_entity, rules)
 
@@ -262,6 +266,8 @@ def write_review_queue(graph, descriptions, rules):
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(['entity','name','reason','description'])
         for entity, row in sorted(descriptions.items(), key=lambda pair: str(pair[0])):
+            if not any(graph.triples((entity, RDF.type, None))):
+                continue
             if any(graph.objects(entity, ACG.hasCapabilityAssertion)):
                 continue
             rule = rules[row['kind']].get(row['key']) or rules.get('entities', {}).get(str(entity))
@@ -270,3 +276,69 @@ def write_review_queue(graph, descriptions, rules):
             if 'Replace with description' in text:
                 reason = 'placeholder_description'
             writer.writerow([entity, graph.value(entity, SCHEMA.name), reason, text])
+
+
+def classify_skill_descriptions(graph):
+    """Apply versioned lexical rules to paired source descriptions, never names/tags."""
+    from .vocabulary import concepts
+    from .llm_extraction import graph_vocabulary
+    config_path = ROOT / 'config/skill_capability_rules.json'
+    config = json.loads(config_path.read_text())
+    allowed = {r['id']: r for r in concepts()}
+    if any(r['concept_id'] not in allowed for r in config['rules']):
+        raise ValueError('Unknown fixed capability in Skill rules')
+    rule_hash = hashlib.sha256(config_path.read_bytes()).hexdigest()
+    graph += graph_vocabulary()
+    for entity_id, origin, text, url in stored_descriptions():
+        entity = URIRef(entity_id)
+        if (entity, RDF.type, ACG.AgentSkill) not in graph:
+            continue
+        for rule in config['rules']:
+            cap = URIRef(allowed[rule['concept_id']]['uri'])
+            if any(graph.value(c, ACG.assertedCapability) == cap
+                   for c in graph.objects(entity, ACG.hasCapabilityAssertion)):
+                continue
+            for match in re.finditer(rule['pattern'], text, re.I):
+                prefix = re.split(r'[.;!?\n]', text[:match.start()])[-1]
+                if re.search(r"\b(?:not|never|cannot|without|unsupported)\b|don't|doesn't", prefix, re.I):
+                    continue
+                source = source_uri(url) if origin == 'curated' else iri('source', url)
+                claim = assertion_id('fixed-description-v1', entity, cap, source, rule_hash)
+                graph.add((source, RDF.type, ACG.SourceDocument))
+                graph.add((source, SCHEMA.url, URIRef(url)))
+                graph.add((cap, RDF.type, ACG.Capability))
+                graph.add((cap, ACG.capabilityAction, Literal('perform')))
+                graph.add((cap, ACG.capabilityObject, Literal(allowed[rule['concept_id']]['label'])))
+                graph.add((entity, ACG.hasCapabilityAssertion, claim))
+                graph.add((claim, RDF.type, ACG.CapabilityAssertion))
+                graph.add((claim, ACG.assertedCapability, cap))
+                graph.add((claim, ACG.basedOnSource, source))
+                graph.add((claim, ACG.assertionMethod, ACG.inferred))
+                for key, value in [('evidenceText',match.group()),('evidenceType','fixed_vocabulary_description_rule'),
+                                   ('reviewStatus','candidate_for_human_review'),
+                                   ('mappingRule',f'skill_capability_rules.json@{rule_hash}:{rule["concept_id"]}')]:
+                    graph.add((claim, ACG[key], Literal(value)))
+                add_location(graph, claim, dict(content_sha256=hashlib.sha256(text.encode()).hexdigest(),
+                             start=match.start(), end=match.end(), line=text[:match.start()].count('\n')+1))
+                break
+
+
+def exclude_unclassified_skills(graph):
+    """Remove unsupported Skills and owned observations from RDF, preserving SQLite."""
+    excluded = sorted((s for s in graph.subjects(RDF.type, ACG.AgentSkill)
+                       if not any(graph.objects(s, ACG.hasCapabilityAssertion))), key=str)
+    folder = REPORTS / 'corpus'; folder.mkdir(parents=True, exist_ok=True)
+    with (folder / 'excluded_skills.csv').open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(['entity','name','reason','descriptions'])
+        for skill in excluded:
+            writer.writerow([skill,graph.value(skill,SCHEMA.name),'no_supported_capability',
+                             ' ; '.join(sorted(map(str,graph.objects(skill,SCHEMA.description))))])
+    removed = set(excluded)
+    for skill in excluded:
+        removed.update(graph.subjects(ACG.observesEntity, skill))
+        removed.update(graph.objects(skill, ACG.hasSkillFactAssertion))
+    for node in removed:
+        graph.remove((node,None,None))
+        graph.remove((None,None,node))
+    return len(excluded)

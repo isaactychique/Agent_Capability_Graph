@@ -90,6 +90,19 @@ def select_skills(skills, originals, count=100):
 def load_selection(skills, originals, refresh=False):
     by_id = {s['skill_id']: s for s in skills}
     previous = json.loads(SELECTION.read_text()) if SELECTION.exists() else {}
+    if previous.get('skill_scope') == 'all':
+        original_keys = {curated_identity(r) for r in originals}
+        overlap = [r for r in skills if identity(r['repository_url'], r['skill_path']) in original_keys]
+        selected = sorted((r for r in skills if r not in overlap),
+                          key=lambda r: (r['repository_url'].casefold(), r['skill_path'], r['skill_id']))
+        data = dict(previous, policy_version=2, additional_skill_count=len(selected),
+                    policy='All canonical Skills; MCP servers only when linked to recorded tools. Source identities and provenance are preserved.',
+                    skills=[{'skill_id': r['skill_id'], 'repository_url': r['repository_url'],
+                             'skill_path': r['skill_path'], 'record_sha256': fingerprint(r)} for r in selected],
+                    enrich_initial_skill_ids=[r['skill_id'] for r in overlap],
+                    decisions={r['skill_id']: ('enrich_initial_skill' if r in overlap else 'selected_all_skills') for r in skills})
+        SELECTION.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        return data
     count = previous.get('additional_skill_count', 100)
     if isinstance(count, bool) or not isinstance(count, int) or count < 0:
         raise ValueError('additional_skill_count must be a nonnegative integer')

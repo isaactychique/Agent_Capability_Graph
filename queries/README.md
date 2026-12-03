@@ -97,7 +97,7 @@ Group counts are distinct canonical tool/server counts. Objects remain explicit,
 so sharing a verb does not imply identical capabilities. These queries inspect
 existing mappings; they do not perform unrestricted linguistic analysis or runtime
 verification. The public HTTPS URI migration is documented in
-[URI design](../docs/uri_design.md); current prefixes remain URNs.
+[URI design](../docs/architecture/uri_design.md); current prefixes remain URNs.
 
 
 ## Numbered competency catalogue
@@ -134,10 +134,10 @@ old-to-new identifiers; the old subdirectory has been removed.
 .venv/bin/python pipeline.py query cq25_shared_skill_names.rq
 ```
 
-See [metadata provenance](../docs/metadata_provenance.md) for sources and current
+See [metadata provenance](../docs/data/metadata_provenance.md) for sources and current
 missing-field limitations. Metadata query columns distinguish source observations
 from direct projections and preserve missing values as unknown. Old results in
-`reports/nov26/` remain historical; they are not current catalogue results.
+`reports/history/nov26/` remain historical; they are not current catalogue results.
 
 ## Declared metadata now imported into RDF
 
@@ -146,7 +146,7 @@ emits `SkillMetadataObservation` nodes with scope, raw JSON, source and document
 hash. CQ15, CQ21–CQ24 now inspect those declarations: the recorded graph yields
 82 author observations, 3 category observations and 3 argument hints. Source
 versions are also available; tags and invocation flags remain absent in the
-selected sources. See [metadata provenance](../docs/metadata_provenance.md).
+selected sources. See [metadata provenance](../docs/data/metadata_provenance.md).
 
 ## December 2 answer/provenance separation
 
@@ -156,7 +156,7 @@ with optional context. CQ02 explicitly finds description mentions, not format
 support. Metadata queries return populated declarations; use
 `metadata_evidence.rq --field version` (or author, tags, category, etc.) to inspect
 source observations, statuses and empty fields. The complete review is in
-[query_semantics_review.md](../docs/query_semantics_review.md).
+[query_semantics_review.md](../docs/validation/query_semantics_review.md).
 
 ## First fixed-vocabulary LLM candidates
 
@@ -166,4 +166,18 @@ source observations, statuses and empty fields. The complete review is in
 
 This diagnostic helper returns the six source-located assertions from the live
 pilot, including model, concept label, quote, offsets and candidate review status.
-It does not run inference. See [pilot report](../docs/llm_pilot.md).
+It does not run inference. See [pilot report](../docs/llm/llm_pilot.md).
+
+## Release license scopes and newly available fields
+
+```bash
+.venv/bin/python pipeline.py query skill_repository_licenses.rq
+.venv/bin/python pipeline.py query cq21_skill_tags.rq --field tags
+.venv/bin/python pipeline.py query cq23_skill_invocation.rq --field user-invocable
+```
+
+The release enrichment adds source-backed declarations for 51 content-matched
+Skills, including tags for `phoenix-observability` and explicit user-invocable
+false for `manage-plan-marshall-config`. CQ11 identifies repository resource types
+separately. The comparison helper leaves missing Skill licenses blank even if a
+repository license is known. See [integration report](../docs/data/gitskills_integration.md).

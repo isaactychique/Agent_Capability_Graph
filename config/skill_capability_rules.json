@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "policy": "Candidate lexical classification from source-paired descriptions only. Fixed SKOS concepts; explicit negation excluded. Human review required. No runtime guarantee.",
+  "rules": [
+    {
+      "concept_id": "information-retrieval",
+      "pattern": "\\b(?:web search|search engine|information retrieval|documentation search|searching the web|search the web|search index|Azure AI Search)\\b"
+    },
+    {
+      "concept_id": "file-management",
+      "pattern": "\\b(?:file management|filesystem|file system|file operations|directory management)\\b"
+    },
+    {
+      "concept_id": "document-processing",
+      "pattern": "\\b(?:PDF|OCR|document intelligence|document translation|document processing|Word documents?|PowerPoint)\\b"
+    },
+    {
+      "concept_id": "spreadsheet-processing",
+      "pattern": "\\b(?:spreadsheets?|workbooks?|Excel|xlsx)\\b"
+    },
+    {
+      "concept_id": "visual-content",
+      "pattern": "\\b(?:visual art|image generation|graphic design|algorithmic art|animations?|animated GIF|canvas design)\\b"
+    },
+    {
+      "concept_id": "software-development",
+      "pattern": "\\b(?:SDK|software development|implement(?:ing)?|build(?:ing)? (?:applications?|APIs?|components?)|React|TypeScript|code generation)\\b"
+    },
+    {
+      "concept_id": "code-quality",
+      "pattern": "\\b(?:code review|code quality|refactor(?:ing)?|lint(?:ing)?|accessibility audit)\\b"
+    },
+    {
+      "concept_id": "software-testing",
+      "pattern": "\\b(?:unit tests?|integration tests?|end.to.end tests?|Playwright|test automation|testing)\\b"
+    },
+    {
+      "concept_id": "version-control",
+      "pattern": "\\b(?:git|GitHub|pull requests?|version control)\\b"
+    },
+    {
+      "concept_id": "cloud-management",
+      "pattern": "\\b(?:Azure Resource Manager|Azure|AWS|cloud resources?|cloud infrastructure|Kubernetes|deploy(?:ing|ment)?|Vercel)\\b"
+    },
+    {
+      "concept_id": "database-management",
+      "pattern": "\\b(?:databases?|Cosmos DB|MySQL|PostgreSQL|Redis|MongoDB|SQL Server|SQL queries)\\b"
+    },
+    {
+      "concept_id": "observability",
+      "pattern": "\\b(?:observability|monitoring|tracing|debugging|diagnostics|telemetry|OpenTelemetry)\\b"
+    },
+    {
+      "concept_id": "cost-management",
+      "pattern": "\\b(?:cost optimization|cost management|cost analysis|billing|budgets?)\\b"
+    },
+    {
+      "concept_id": "security-identity",
+      "pattern": "\\b(?:authentication|authorization|security|cryptograph\\w*|identity management|credentials|vulnerabilities)\\b"
+    },
+    {
+      "concept_id": "knowledge-management",
+      "pattern": "\\b(?:knowledge graphs?|knowledge bases?|persistent memory)\\b"
+    },
+    {
+      "concept_id": "communication",
+      "pattern": "\\b(?:internal communications?|send(?:ing)? messages?|Slack|email|messaging)\\b"
+    },
+    {
+      "concept_id": "writing",
+      "pattern": "\\b(?:technical writing|write documentation|writing documentation|coauthor|prose|draft(?:ing)? documents?)\\b"
+    },
+    {
+      "concept_id": "time-operations",
+      "pattern": "\\b(?:timezones?|time zones?|current time|time conversion)\\b"
+    },
+    {
+      "concept_id": "reasoning-planning",
+      "pattern": "\\b(?:task planning|project planning|sequential thinking|reasoning|implementation plans?)\\b"
+    },
+    {
+      "concept_id": "performance-optimization",
+      "pattern": "\\b(?:performance optimization|optimi[sz](?:e|ing|ation)|performance tuning|benchmark(?:ing)?)\\b"
+    }
+  ]
+}

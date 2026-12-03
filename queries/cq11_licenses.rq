@@ -2,14 +2,15 @@
 PREFIX acg: <urn:acg:ontology:>
 PREFIX schema: <https://schema.org/>
 
-SELECT DISTINCT ?skill ?name ?field ?value WHERE {
+SELECT DISTINCT ?skill ?name ?entityType ?field ?value WHERE {
 ?skill a ?entityType ; schema:name ?name .
- VALUES ?entityType { acg:AgentSkill acg:MCPServer acg:MCPTool }
+ VALUES ?entityType { acg:AgentSkill acg:MCPServer acg:MCPTool acg:CodeRepository }
  {
  ?observation a acg:MetadataObservation ; acg:observesEntity ?skill ;
  acg:observedFieldName ?field .
  VALUES ?field { "license" "licence" "skill_license" "metadata.license" "metadata.licence" "metadata.skill_license" }
  ?observation acg:hasObservedValue ?value .
+ FILTER NOT EXISTS { ?observation acg:observationStatus acg:emptyValue }
  FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
  }
  UNION {

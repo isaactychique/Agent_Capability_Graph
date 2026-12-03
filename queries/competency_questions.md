@@ -59,7 +59,7 @@ source coverage. Zero rows mean no matching facts were recorded in this graph.
 | --- | --- | --- | --- | --- |
 | CQ04 | Which capabilities are associated with resource R? | [cq04_resource_capabilities.rq](cq04_resource_capabilities.rq) | `--name pdf` | Distinct resource/capability pairs; provenance is inspected separately with CQ06. |
 | CQ06 | What source evidence supports capability assertions for resource R? | [cq06_assertion_evidence.rq](cq06_assertion_evidence.rq) | `--name pdf` | Assertion/source identifiers, URLs and quotes when present; review counts belong to CQ20. |
-| CQ11 | Which licenses are documented for graph resources? | [cq11_licenses.rq](cq11_licenses.rq) | — | Source context must be reviewed to distinguish file and repository licenses. |
+| CQ11 | Which licenses are documented for graph resources (Skills, tools, servers and repositories)? | [cq11_licenses.rq](cq11_licenses.rq) | — | Source context must be reviewed to distinguish file and repository licenses. |
 | CQ12 | Which authentication requirements are recorded for graph resources? | [cq12_permissions.rq](cq12_permissions.rq) | — | Authentication only; allowed tools are CQ12b. |
 | CQ13 | Which security risk signals are documented? | [cq13_security_signals.rq](cq13_security_signals.rq) | — | No automatic risk score is inferred. |
 | CQ15 | Which software versions are documented? | [cq15_versions.rq](cq15_versions.rq) | — | Several snapshots may yield different versions. |
@@ -151,8 +151,8 @@ The original review batches are retained in project history. Lin's implemented
 contribution is now integrated as mapped below; joint wording review and source
 semantics remain pending.
 
-See [ontology](../ontology/acg.ttl), [capabilities](../docs/capabilities.md)
-and [URI design](../docs/uri_design.md).
+See [ontology](../ontology/acg.ttl), [capabilities](../docs/capabilities/capabilities.md)
+and [URI design](../docs/architecture/uri_design.md).
 
 ## Integration of Lin's contribution
 
@@ -173,9 +173,9 @@ Observation provenance has been integrated into the existing queries.
 | CQ19 assertion provenance | CQ06 | Add capability, method, review and source revision to existing evidence query. |
 | CQ20 names | CQ25 | New question; equal names do not imply duplicate identities. |
 
-`docs/lin_docs /lin_queries.json` retains original identifiers and attribution,
+`docs/lin/lin_queries.json` retains original identifiers and attribution,
 pointing to canonical files. Old snapshot reports remain historical.
-See [metadata provenance](../docs/metadata_provenance.md) for the source of
+See [metadata provenance](../docs/data/metadata_provenance.md) for the source of
 licenses, tags, versions and invocation settings, and current collection gaps.
 
 ## December 2 query review
@@ -189,5 +189,13 @@ optional server/source/status bindings. `entity_capabilities.rq` and
 `tools_by_action.rq` remain diagnostic helpers with their documented constraints.
 
 The review matrix, answer columns, predicates and remaining limitations are in
-[query_semantics_review.md](../docs/query_semantics_review.md). Execution counts
+[query_semantics_review.md](../docs/validation/query_semantics_review.md). Execution counts
 and synthetic contract checks are not a completed human relevance assessment.
+
+## Complete-release enrichment
+
+CQ11 now includes typed repository resources as well as Skills/tools/servers,
+with the resource type in each answer. `skill_repository_licenses.rq` explains
+the two source scopes side by side and retains missing/unknown states. Repository
+licenses never fill the Skill column. See
+[release integration](../docs/data/gitskills_integration.md) and its matching report.

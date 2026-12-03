@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{nosep,leftmargin=*}
+\title{Agent Capability Graph\\\large Sixth Progress Report}
+\author{Isaac Tychique}
+\date{Reporting period: November 27--December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Objective}
+Following my fifth report, I focused on integrating richer Skill metadata,
+expanding the graph beyond the initial sample, and clarifying what the current
+validation actually establishes. I also completed the first live capability
+extraction pilot using the EURECOM endpoint.
+
+\section*{Work completed}
+\begin{itemize}
+\item \textbf{Single database and expanded corpus.}
+I extended the extraction scope from 110 selected Skills to all 275 canonical
+Skills in the existing SQLite database. I kept MCP servers only when associated
+with recorded tools. All available tools remain attached to their canonical
+server, with identity reconciliation and a sorted server/tool inventory.
+The current sources still yield 10 retained servers and 55 tools; the other
+server entries do not contribute recorded tools to the query graph.
+
+\item \textbf{Integration of Lin's GitSkills release.}
+I integrated the four Parquet tables through checksum verification and joins
+based on file hashes and repository identities. I matched repository paths and
+verified content rather than merging Skills by name. This enriches 151 candidate
+Skills with 885 metadata field records from 30 repositories before RDF filtering.
+I preserve provenance, typed values and missing-value states. I keep Skill-level
+license declarations separate from repository licenses; a repository license is
+not automatically assigned to its Skills.
+
+\item \textbf{First live LLM pilot.}
+I used the EURECOM OpenAI-compatible endpoint with \texttt{glm-5.3-flash} and
+reasoning effort \texttt{low} on \texttt{azure-cosmos-db-py}. Two chunk responses
+produced six candidate assertions across database management, software development
+and software testing. I retained raw outputs, request identities and source
+hashes. Unique exact-quote corrections resolved offset mismatches while
+preserving the original model output. This is a technical pilot on one Skill,
+not a full-corpus extraction or an accuracy benchmark.
+
+\item \textbf{Capability annotation and explicit exclusions.}
+I added versioned, AI-assisted lexical rules that select existing SKOS concepts
+from source-paired descriptions. Each new assertion retains a quote, source,
+description hash, offsets and rule-file hash. These rules complement legacy task
+mappings and saved LLM results. I exclude Skills without a supported assertion
+from the query RDF, while retaining them in SQLite and an exclusion report.
+Currently, 252 Skills are retained and 23 are excluded. Exclusion means that the
+current extractors found no supported mapping, not that a Skill has no capability.
+
+\item \textbf{Queries, workflow and demonstration material.}
+I clarified the separation between minimal competency-query answers and evidence
+helpers, consolidated the metadata queries, and refreshed the architecture and
+demo instructions. The catalogue contains 27 atomic competency questions with
+32 parameterized executions. The latest execution check completed without errors.
+I also documented the distinction between candidate database scope and filtered
+RDF scope, including the consequences for interpreting coverage.
+\end{itemize}
+
+\section*{Current graph and technical validation}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Measure & Current snapshot \\
+\midrule
+Canonical Skills in SQLite & 275 \\
+Skills retained in query RDF & 252 \\
+Skills excluded without supported mappings & 23 \\
+MCP servers / tools in RDF & 10 / 55 \\
+RDF triples & 43,149 \\
+Capability concepts / assertions & 173 / 693 \\
+Human-reviewed assertions & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+I reran strict SHACL validation: both structural conformance and capability
+presence checks pass for the retained graph. This does not establish semantic
+correctness. The 252 retained Skills represent 91.6\% of the 275 candidates;
+this is extraction coverage, not accuracy. Likewise, successful SPARQL execution
+does not measure relevance or retrieval recall. Broad category annotations do not
+automatically answer every fine-grained action/object query.
+
+\section*{Validation gap and next steps}
+I clarified the origin of the draft vocabulary: its 20 SKOS categories are a
+modelling proposal prepared with AI assistance following the meeting decision,
+not an externally validated standard or a validated statistical clustering.
+The graph currently combines detailed legacy tasks and selected fixed concepts.
+The lexical description rules are also proposals and may confuse topic mentions
+with actual capabilities.
+
+I prepared a semantic-validation protocol and review worksheets for the 20
+concepts and 20 description rules. These contain no fabricated approvals.
+I will review definitions, scope overlaps and source-backed positive and negative
+examples with Lin, then seek supervisor feedback. I will preserve decisions and
+snapshot hashes before freezing a reviewed version.
+
+For evaluation, I will include the excluded Skills, collect independent relevance
+judgments, and separate development examples from held-out cases. I will compare
+RDF discovery with keyword, tag and embedding baselines using a fixed task set,
+reporting precision, recall and top-$k$ measures alongside failure cases.
+This semantic evaluation has not yet been conducted. Public HTTPS identifier
+migration also remains pending; the proposed \texttt{w3id.org} prefix is not yet
+registered.
+
+\end{document}

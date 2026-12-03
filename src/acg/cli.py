@@ -36,7 +36,7 @@ def main():
     import_parser.add_argument('--refresh-selection', action='store_true')
     commands.add_parser('normalize', help='Rebuild registry metadata from the existing cache, offline')
     collect_parser = commands.add_parser('collect', help='Refresh source snapshots over the network')
-    collect_parser.add_argument('--source', choices=['curated', 'registry', 'skill-documents'], required=True)
+    collect_parser.add_argument('--source', choices=['curated', 'registry', 'skill-documents', 'gitskills-release'], required=True)
     collect_parser.add_argument('--registry-pages', type=int, default=5)
     collect_parser.add_argument('--limit', type=int, help='Maximum pinned Skill documents to collect')
     args = parser.parse_args()
@@ -87,7 +87,10 @@ def main():
         query.execute(args, query_parser)
         return
     if args.action in ('normalize', 'collect'):
-        if args.action == 'collect' and args.source == 'skill-documents':
+        if args.action == 'collect' and args.source == 'gitskills-release':
+            from .gitskills_release import download
+            download()
+        elif args.action == 'collect' and args.source == 'skill-documents':
             from .skill_documents import collect_documents
             collect_documents(args.limit)
         elif args.action == 'collect' and args.source == 'curated':

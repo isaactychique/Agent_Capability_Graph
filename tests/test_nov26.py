@@ -25,7 +25,7 @@ class ValueTests(unittest.TestCase):
 
 class QueryTests(unittest.TestCase):
     def test_positive_and_negative_cases(self):
-        records=json.loads((ROOT/'docs/lin_docs /lin_queries.json').read_text())
+        records=json.loads((ROOT/'docs/lin/lin_queries.json').read_text())
         for rec in records:
             with self.subTest(cq=rec['id']):
                 g=Graph().parse(ROOT/'tests/fixtures/nov26/query_fixture.ttl')

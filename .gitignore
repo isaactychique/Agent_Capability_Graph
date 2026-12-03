@@ -18,3 +18,17 @@ data/raw/downloads/
 .env
 .env.*
 !.env.example
+
+# Incomplete full-release downloads
+data/imports/gitskills_metadata_v1/*.part
+
+# Full release source cache; verified manifest is retained in canonical metadata/report
+data/imports/gitskills_metadata_v1/
+
+# LaTeX build intermediates (keep .tex and final .pdf)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

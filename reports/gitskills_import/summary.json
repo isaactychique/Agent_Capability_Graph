@@ -1,0 +1,2069 @@
+{
+  "status": "imported",
+  "release_tag": "gitskills-metadata-v1",
+  "dataset_revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "manifest_sha256": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+  "selected_skills": 275,
+  "matched_skills": 151,
+  "unmatched_skills": 124,
+  "matched_occurrences": 151,
+  "field_rows": 885,
+  "repositories": 30,
+  "policy": "Repository/path plus verified content identity; no name-only or location-only matches.",
+  "decisions": [
+    {
+      "entity": "urn:acg:metadata:skill/skl_abb6649766bd5ea6a8d3e8ce",
+      "repo": "majiayu000/claude-skill-registry",
+      "path": "skills/data/julien-mcp-outlook/SKILL.md",
+      "file_sha": "cc5869c006261918e5620a7e265907e5ec695945",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_4e446f4344c14a6fd0a05af5",
+      "repo": "majiayu000/claude-skill-registry",
+      "path": "skills/development/convex-quickstart/SKILL.md",
+      "file_sha": "ae756417cd4701fb1270bcc4ef894c140681abcd",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e39ef2fce241f11598c1ecfe",
+      "repo": "mturac/everything-openai-codex",
+      "path": "docs/ja-JP/skills/defi-amm-security/SKILL.md",
+      "file_sha": "b5d9cd7dae469d14fefb6d3b757fe5ecd767e1ed",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_32fee7eecbbc35308e2302eb",
+      "repo": "qhjqhj00/research-skills-pool",
+      "path": "skill-factory/output/cubert-fine-tuning-eval/SKILL.md",
+      "file_sha": "26eaaf91fbba3e627c4f9f574c335f2938d88534",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c83dc773e135b3d9e355df94",
+      "repo": "mafiv/adjustable",
+      "path": ".github/skills/adjustable-next-mongodb/SKILL.md",
+      "file_sha": "d7b61f2fa5f4b8dc6158624386cb7a88747b6ea4",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1c24cabeb08df40e1f69d5e4",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/SKILL.md",
+      "file_sha": "a261c21ed056be1958902cf23f6ae4879001b404",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e7334ecd58a0425f4c75242e",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-page-writer/SKILL.md",
+      "file_sha": "bb203da412a56c38cd457612bc0f46b91f046216",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d4db9c23a9ae06306f92cd33",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-rust/skills/azure-eventhub-rust/SKILL.md",
+      "file_sha": "6b728d857b1100fe2f8b43c4c07c6a2d041c7665",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c4357ac1ae09a534f127a29e",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-upgrade/SKILL.md",
+      "file_sha": "6b87a36c181440dd213443b19a2a58d25504a1ba",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_23cdfdaf9719c3b68e091b8b",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-ai-projects-ts/SKILL.md",
+      "file_sha": "baea6df8c76732e7a6ee9268a1de80cd52cb76e1",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_16ea4b913849a6a3739f7988",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-messaging-webpubsubservice-py/SKILL.md",
+      "file_sha": "8cdd7c32a64a02842a322e5a19607bf6c991dfbb",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0bbf41b5657d1a9096f2106a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-ai-voicelive-java/SKILL.md",
+      "file_sha": "584b13e150584b12741a775389b6dab1bdfa82f1",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_22cc2c72a0a56662c261af77",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-ai-contentsafety-ts/SKILL.md",
+      "file_sha": "e038281439bf7d5b738ff6a6c9fd211281582e73",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e76f8198511386dd0fa550ce",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-ai-anomalydetector-java/SKILL.md",
+      "file_sha": "1720bde7863898eca16efd3be18d3e072f57bcf1",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1d0d1cd345dec0bea95c0cf9",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/microsoft-365-agents-toolkit/skills/teams-app-developer/slack-to-teams/SKILL.md",
+      "file_sha": "11dfd2b3b069b8ae77d835c7317c3698d94346f0",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_40625e092c94b4c51c7eff78",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-storage-blob-py/SKILL.md",
+      "file_sha": "31cd68bb85830a918a3115b67796d5f5daf0ef0c",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_55c3ac56994b1308ab93ce79",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-eventgrid-java/SKILL.md",
+      "file_sha": "75586f26f80854bd65a750a06de00ceb6ff3eb38",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_eb8546134201af9eb120a419",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-mgmt-apimanagement-py/SKILL.md",
+      "file_sha": "ddec48967a220cb4016afec36179904d6faf734a",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_4fcb329ced51f546f1f2cd5d",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-eventhub-py/SKILL.md",
+      "file_sha": "289676f5c80a9f4064980ff98283575502fe1d99",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e4df8cf99b9f52803844f285",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-ado-convert/SKILL.md",
+      "file_sha": "9c030896cd815faef45a314774d37480329e1f34",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_137ba30d4b5d1cff8d547756",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-mgmt-apicenter-py/SKILL.md",
+      "file_sha": "97f22bbd3a5c7ca25585dcaeafec6dae05e64cc8",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_818c61f5686179c8dd1353ea",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/entra-agent-id/SKILL.md",
+      "file_sha": "a8653ea1e50451c43e1ab7dc95f5024543d63658",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0c83c34063207f56cc64590b",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-search-documents-dotnet/SKILL.md",
+      "file_sha": "074a1981b319b9c93327188a3dcbd5ca84888b85",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_27c2ed15bf5a9ccaab896dfb",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-translation-text-py/SKILL.md",
+      "file_sha": "e8ed670c9d5e23a5a08bee0684c7ea18f64fa809",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5f3e6640e50a381e3046f632",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-storage-blob-java/SKILL.md",
+      "file_sha": "9202207d800886e1fbe56673a54f7f77b723e114",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a1bae41048e3b1fb0d90c101",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-ai-agents-persistent-dotnet/SKILL.md",
+      "file_sha": "9c9bd87a4bf852157158e2c658218762cfd2130c",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:data:entity/azure-cosmos-db-py",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-cosmos-db-py/SKILL.md",
+      "file_sha": "66973512a33a2ce1cd715d96c39f7ddb7ccc645d",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_bc6f0f4ef231f6ac1d75dd3d",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-cosmos-ts/SKILL.md",
+      "file_sha": "33fcce60f1488fbf7e3d1cef4656adb693f215f2",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_201096e6e06250b09b97276a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-speech-to-text-rest-py/SKILL.md",
+      "file_sha": "48ec00fd7de3775f7a4478c1304623385cf1ce26",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_96897aa709a960fa3de0d87e",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-quotas/SKILL.md",
+      "file_sha": "cbd67b6c336362ee343390e713b91b5662841038",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:data:entity/mcp-builder",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/mcp-builder/SKILL.md",
+      "file_sha": "792635390fff9f4c0032b1f0e06db1d81affe678",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c550893d8cb31b122ae603d4",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/agent-framework-azure-ai-py/SKILL.md",
+      "file_sha": "98b28f5cc1f34e68cf9ed7f0e1bda6dec04dda0c",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6a21f427a6ffc6d8c777d19b",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/m365-agents-py/SKILL.md",
+      "file_sha": "3d583a89a369594b8880921f17ca1f68ef9ef2f8",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a1e164408fedd2a8bfcbbc56",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-appconfiguration-java/SKILL.md",
+      "file_sha": "a27cd0325fe6fba6009923912c5174ee364bd2c5",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_19974f6a03dce6be2833cc2f",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-monitor-query-java/SKILL.md",
+      "file_sha": "4f9d8cfec9d6a166cd5bd18fc91fabc53dc7f343",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5e402b9383a253210abf2c4a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-mysql-dotnet/SKILL.md",
+      "file_sha": "0be21fefd35b57a803ca6ac43ba2a82c062e2454",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0b220593d1ee43f53e7b7650",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/cloud-solution-architect/SKILL.md",
+      "file_sha": "7db4c335fff4c73300a5b17b8d847acc919e72b0",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_32d5a0e8e8d4d495c9050d22",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-search-documents-py/SKILL.md",
+      "file_sha": "41ed03ad443be379d3cd39a3df18ff29634f1940",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e5155428457b20ab3c61ad83",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/microsoft-365-agents-toolkit/skills/ui-widget-developer/SKILL.md",
+      "file_sha": "1240df9af50396f6420e83ea7fad62a920edbbb0",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_b5bab7110a64589cad634dff",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md",
+      "file_sha": "9d50974c314654e631b6c3f1b7afc8cd18d79ad3",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_b1ea8c9dd9c999925941bbb8",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-reliability/SKILL.md",
+      "file_sha": "835bc5e854d9cabfc6021a9bfc6d7fbb8c594abb",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6745ef4c8a7a3699daa4bd5b",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/copilot-sdk/SKILL.md",
+      "file_sha": "79f42cd0aef9a7a660f96668bc547d998e2485b4",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5c25357078c0e2ddc267f9ed",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/zustand-store-ts/SKILL.md",
+      "file_sha": "fe9aca17683b17d3c86c78cb3473f52a10b38f3d",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_23b3fe7528ab6cc37a795013",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/pydantic-models-py/SKILL.md",
+      "file_sha": "56de5e4008552b3db86354a352a2105e26f59394",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_ec8a6c497c3f8f3e57197149",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/fastapi-router-py/SKILL.md",
+      "file_sha": "0d6f32e61e78dc533e0673791c1112e9ecce927e",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d4620371f9f8b72751930775",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/react-flow-node-ts/SKILL.md",
+      "file_sha": "ab4e1a6a5a4c1bf03f4d9b49dee6285e9ce0457d",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_fbbff14c8fbb354e30aa619c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-messaging/SKILL.md",
+      "file_sha": "512147e502149117b33fed6c0a367606f1829e1e",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_42894b0c814e788b18bd6f8c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/microsoft-foundry/models/deploy-model/preset/SKILL.md",
+      "file_sha": "09fcc94cba4c178ec08650b6e6e1da32437c2701",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f44e05c7465ffa6541765375",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md",
+      "file_sha": "693487020cc7c409f4c8387974cef122b5fe692c",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_b30d4105b2567bac75ae0349",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-keyvault-secrets-ts/SKILL.md",
+      "file_sha": "1f236a2b4c8d9ddab0e808d253c029a32193fcdd",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_8607f16b02ed32219326c7af",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/microsoft-foundry/models/deploy-model/capacity/SKILL.md",
+      "file_sha": "46935315ebdf18fbc93771efb72e7f8f9e9980ac",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_ff8423a64669df2b184b7a4c",
+      "repo": "awslabs/awsome-distributed-ai",
+      "path": "1.architectures/7.sagemaker-hyperpod-eks/slinky-slurm/.opencode/skills/deploy-infrastructure/SKILL.md",
+      "file_sha": "0c702621d116d1c8d164f7aa8e7ff29add254a61",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_2e4b4e07b3af1acf5d6e9dbc",
+      "repo": "astronomer/agents",
+      "path": "skills/authoring-language-sdk-tasks/SKILL.md",
+      "file_sha": "c4e83677265ecfe4a1e8095df8b1fe297b0e682e",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6b22daca566ad85b857079a7",
+      "repo": "zczjx/posix-bsp-perf",
+      "path": "skills/aarch64-docker-dev/SKILL.md",
+      "file_sha": "f76eb64dc787cb0e46e11b1b8c1989abcf623a5f",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f311fa66892fe37d57d7dfb7",
+      "repo": "payram/payram-mcp",
+      "path": "skills/payram-stablecoin-payments/SKILL.md",
+      "file_sha": "fceb1d09a3910d29f2f56fa0db69635de678ce75",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_da6218cd415d3328ca98b727",
+      "repo": "dpaola2/rubber-duck",
+      "path": "SKILL.md",
+      "file_sha": "4d4c9b4a3dc007fc570f7e0ef7868710a8d83c35",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f8ad23f8d38b3dbc25ac91d7",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-rust/skills/azure-keyvault-keys-rust/SKILL.md",
+      "file_sha": "c82708f0d858473533f8be28619e1d5bb0e0997c",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f4ca54f4ac359d0824feb6b8",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-servicebus-ts/SKILL.md",
+      "file_sha": "43e5acb47b8db2aee786f02a19f6c0db19556713",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a99311809b8f72316e13d948",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-appconfiguration-py/SKILL.md",
+      "file_sha": "9fe7feb9863c970d079423025959856f70f56e87",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9676e8f78b3acccdbde88e04",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-cosmos-java/SKILL.md",
+      "file_sha": "21a14dce1c668ef29e3267b262be6123533eb92e",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e256acf80d58af8f54027ff4",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-rust/skills/azure-keyvault-certificates-rust/SKILL.md",
+      "file_sha": "04363cf5ad7d2c133ccb0d349db94fe6776118ac",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d2275a0292c1dbf23e79cb60",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-resource-visualizer/SKILL.md",
+      "file_sha": "dc60b612a54d125bca4feb92b2bfead2ee757873",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_611bb0ade98c68c036645ace",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-monitor-opentelemetry-ts/SKILL.md",
+      "file_sha": "538f028b72746103fa2314ba625acad23c934fce",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c0fa0a36fadc33e5d4feb258",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/microsoft-foundry/models/deploy-model/customize/SKILL.md",
+      "file_sha": "7c94d5617bf41dd57289fbd6d7e9cf7ea0d811c2",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f9750fba39f3554cfe52217e",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-contentsafety-py/SKILL.md",
+      "file_sha": "9caadcc9ee73fa54a2336d6ab117a1e2690e530f",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d0992248d381aa4f952ea570",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-data-tables-java/SKILL.md",
+      "file_sha": "0fbad66ba89446a1481d848c0aa2ed8df0efa897",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_cf48079a1a21dc9ede8955c1",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-vision-imageanalysis-py/SKILL.md",
+      "file_sha": "adaaf3c05668d618d8c5a932e37ac78053a255c7",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9daf31580085a5bb48f10ae4",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/m365-agents-dotnet/SKILL.md",
+      "file_sha": "d914cd1443fa3df60bddee1e061870f0dd404917",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9dd7ff589eeeb6cd437b0426",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-identity-java/SKILL.md",
+      "file_sha": "ffe26b990c0cfbbae77a19345024c45d2ed0c608",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_b46da5bad34751377d16620e",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/SKILL.md",
+      "file_sha": "512d0686e39a7be742d99d27a9aac8210abc319d",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_555d8f06354fba8eba2d6b65",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-mgmt-fabric-dotnet/SKILL.md",
+      "file_sha": "19e5a3918fdf9d5c978a5181025a2f6a2c342645",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_30196168ecc77c8974f6d8d9",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/microsoft-365-agents-toolkit/skills/declarative-agent-developer/SKILL.md",
+      "file_sha": "a974c332cdbed595eed80f79285ba12d7946f61e",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_fa2a86f4391c329c30d5a334",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-agents-md/SKILL.md",
+      "file_sha": "45e93b32d3d7f2120cb9b3b7f51e9271e3e0189c",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_be488a23e73679e91b94410b",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-durabletask-dotnet/SKILL.md",
+      "file_sha": "79e685dca8daf9df66c987fbd01525ce34699434",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d34458e2529b49b9ae1245d1",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-storage-blob-ts/SKILL.md",
+      "file_sha": "5f9b967cebe6e1821e5a43749ff6f7f7d626c591",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_eac64b133ac51ff2eb54857e",
+      "repo": "nikolanovoselec/codeflare",
+      "path": "preseed/agents/claude/skills/doc-enforce-truth/SKILL.md",
+      "file_sha": "7c094dfdb7c99044e01d76bf6b07faa6cb141651",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6ec3d82cb46c37ebac58e626",
+      "repo": "majiayu000/claude-skill-registry-data",
+      "path": "data/manage-plan-marshall-config/SKILL.md",
+      "file_sha": "3a4c5a99b356de346e16f3580ee72f93939a803f",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6872ecfb389c97c88d186d71",
+      "repo": "jantoniofc/skillsbank",
+      "path": "skills/scroll-experience/SKILL.md",
+      "file_sha": "8be5aad52d3f1fa81549d6a18f467643db792860",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0a8c3aaa7a2beafd5c3d06d1",
+      "repo": "mushroomfleet/zerobytes-family-skills",
+      "path": "zero-wfc/SKILL.md",
+      "file_sha": "f61f7df30d374cdd3bfbec1994699efc2dbc9354",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_486f3e775c761ba1984d1a3f",
+      "repo": "tannishmango/oodaloop",
+      "path": "skills/act/SKILL.md",
+      "file_sha": "c38d0c2f197d3e29546e8cfbaf30d6eba6834249",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a3dd4be8acf14e69c2a359d0",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-postgres-ts/SKILL.md",
+      "file_sha": "1a2000157b776a125c355b1350f97dac0f11b3b3",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5351692edffe1bf3a5d9e959",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-ai-formrecognizer-java/SKILL.md",
+      "file_sha": "9ebbe26711148505aa6b53738036f058fb523f2c",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_47854b1cf98bf4f65cf0f06a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-mgmt-apicenter-dotnet/SKILL.md",
+      "file_sha": "c67b575cbc92644e4ef78a7cad695a2944f545bc",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_dbcdd0584a99c17a4e5720ac",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-onboarding/SKILL.md",
+      "file_sha": "c708309fd6314cb58788dcacc40216675024b989",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_4f536a7d50bf309b60c4e461",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/entra-agent-id/SKILL.md",
+      "file_sha": "7bbb8076427d592a0dbfcd5e222f0cf305696679",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_b4428f1972d3c33dd561ecd7",
+      "repo": "anthropics/skills",
+      "path": "skills/pptx/SKILL.md",
+      "file_sha": "41cd2306977f269bb1d8169a9643b35053aa66bd",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_03bb35ac65a6e7c8532b7120",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/applicationinsights-web-ts/SKILL.md",
+      "file_sha": "e1bfcc76ab8e76060350426a04115dc33de8bbd4",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a26df768641076575810842a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-resource-lookup/SKILL.md",
+      "file_sha": "d16d74bd6369fd15f8d96ff0b637ac361c7d6e13",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9a1f71d8f4cc4457ee2dcb0c",
+      "repo": "hoangnguyen0403/agent-skills-standard",
+      "path": "skills/specialists/specialist-jira-analyst/SKILL.md",
+      "file_sha": "bce85f0f621bbd201ba30446247db23fffe2e4da",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5e85c27f3a65cccd1011cc3c",
+      "repo": "evolution-foundation/evo-nexus",
+      "path": ".claude/skills/dev-external-context/SKILL.md",
+      "file_sha": "908da32a5d3215f4725b9a62c9eecad5ce93a8c8",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e41a9a646c50bd2c6df784b9",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-qa/SKILL.md",
+      "file_sha": "2568639d0204aff644b86563342487fec78eb332",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c6b4ade64d2415c4264ccdb8",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-ai-translation-ts/SKILL.md",
+      "file_sha": "fa832211c5a8a90e6ca63b241314dd0437c96946",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_10bc51c6e868b1021aab0f52",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-keyvault-keys-ts/SKILL.md",
+      "file_sha": "c995e4c598f385ba4aca948ff8ef2c57dae1bb01",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d3d301e8b76b784d91ac771c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-monitor-opentelemetry-py/SKILL.md",
+      "file_sha": "00f1d7534e6d2b49e3bf0e5b4ec4977fac99df69",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_30ff80f46afad0acf147bfa0",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-security-keyvault-keys-dotnet/SKILL.md",
+      "file_sha": "c9ca1f8736980cf682b5ac1306d327442d3260d0",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a5c03a8a89c3a0dec7ad610f",
+      "repo": "majiayu000/claude-skill-registry",
+      "path": "skills/planning/df-plan-objective/SKILL.md",
+      "file_sha": "cf0db0cfbcb7dee6283c2eb01aedc0ca59416960",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_3875a62f895cd0e2e81e54da",
+      "repo": "klotzkette/claude-fuer-deutsches-recht",
+      "path": "normenkontrolle-bauleitplanung/skills/mandatsperspektive-quellenkarte/SKILL.md",
+      "file_sha": "57139021805aad0c227a96d0aa5ea2f04a025003",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e93fa82336d37dc013c88d4b",
+      "repo": "majiayu000/claude-skill-registry",
+      "path": "skills/development/commit-message-guidelines/SKILL.md",
+      "file_sha": "889cb3dc4f7f6fb92822a52c2f18ce6236d9fbd1",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_80100b4acb01f0dd71bd1ac0",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/python-appservice-deploy/SKILL.md",
+      "file_sha": "ac25db692762945d0e3e9ed2016dcfa29fbfa610",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_57ed9a6b547395cc820513b1",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/microsoft-docs/SKILL.md",
+      "file_sha": "a5129731352a4dcad109b03e6f8e96bbdd00695b",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_367106aa01142802c6b8d93d",
+      "repo": "qhjqhj00/research-skills-pool",
+      "path": "skill-factory/output/wikisql-eval/SKILL.md",
+      "file_sha": "59e39a96d997f571a15c1c640b99af389823887e",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_81a77a82ae30659b0f44c95f",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-cloud-migrate/SKILL.md",
+      "file_sha": "b1634cf629d9358eb70a95c089b309c304f9c42c",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_ad847a975c845179dc76fd95",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-researcher/SKILL.md",
+      "file_sha": "b4ccf2ca851d10c1b7395e49f39534af26ad5bce",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_b5f766d06bc71d88ed9d027d",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-vitepress/SKILL.md",
+      "file_sha": "b29a15e05917cb599592604643827c4fc7b6190e",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c42348e3c38083199a45df27",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-rust/skills/azure-cosmos-rust/SKILL.md",
+      "file_sha": "4464932137813f02b495a56f9db25c3d17125067",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_dae0bddb46a47c244f51e595",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/frontend-design-review/SKILL.md",
+      "file_sha": "6fd8fe378026252e3810eae36844704f3c684fe3",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1d8b17d56b71d0b6c16c56d2",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-deploy/SKILL.md",
+      "file_sha": "23815db4c7c5946913b10ac1cd706ea2bf6727fe",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_458a241152f9f8ccd16cdf73",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-eventhub-ts/SKILL.md",
+      "file_sha": "fe0cc9ab1db48af480d95c11e72de9db5c7c4645",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_b44dcff247933110e7ef58cf",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/microsoft-365-agents-toolkit/skills/teams-app-developer/SKILL.md",
+      "file_sha": "04d194383e9863d8167d8005747cf6a3933ddc26",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_bac134f16edb5511a4a8354c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-storage-file-datalake-py/SKILL.md",
+      "file_sha": "cbf9de12757e9718d6ff120bc4275b27c4118873",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f1b7514f9c40680627c34c2f",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-identity-ts/SKILL.md",
+      "file_sha": "50b8b57d4f064c88ddd3c35976511952bcdeba05",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5f4744a4b1ea006953d9350c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-mgmt-arizeaiobservabilityeval-dotnet/SKILL.md",
+      "file_sha": "7a820d75e857d1140484b0fe93301bf232f19109",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5ec945bfe7663a7bcbd3c969",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-monitor-ingestion-java/SKILL.md",
+      "file_sha": "fdafd0a6c66489ff4096732c092c8e17671527e7",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_fdee9f90a52755e02006da70",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-data-tables-py/SKILL.md",
+      "file_sha": "ef513ce507818533f5bee1477d07dab5c3bf3fdd",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d958b33a59e75ab40f99d432",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/entra-app-registration/SKILL.md",
+      "file_sha": "9253ba09a6f71ea5b2bda0dd128d481bec321e52",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_98b4e7a5dd1a869602a3a499",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-rust/skills/azure-storage-blob-rust/SKILL.md",
+      "file_sha": "94abf8afbad19acbbc27b1367214fad98052381e",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a78c29bd2ab2a5131e6dc57a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-web-pubsub-ts/SKILL.md",
+      "file_sha": "175e519e8d39e7fe5c2eaa34013f73f53641c1b5",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_011f89008856e9afdd14c897",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-monitor-opentelemetry-exporter-py/SKILL.md",
+      "file_sha": "7feaa1cd43cedd1d3b2405776622a89651fa0c38",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a48e83a1e8fc9c7c2037201c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-ai-voicelive-dotnet/SKILL.md",
+      "file_sha": "82e101da3649c7f560fff5ac2f96f7e75268e6e1",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_43deaf38a9b1faa56f298267",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-communication-callautomation-java/SKILL.md",
+      "file_sha": "75b1857c6d21a89385b07a2c39b0643704be00d4",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c7000c7feaeb33230cd04999",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-communication-chat-java/SKILL.md",
+      "file_sha": "22e9dd0e2e8cbcfc5ce26c59d14b4b5c4a8ce0c9",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_64768a0dd693e4d13a2507f1",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-textanalytics-py/SKILL.md",
+      "file_sha": "3f7ec0d3239a968bb2acb0bec5fa6956894365cd",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_880fffa2c1d7fa0f9c6ec447",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-keyvault-py/SKILL.md",
+      "file_sha": "ef10d433723c358031c68c76d5a13715a5abe153",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f2689c01fe617d6a47c17fe6",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-mgmt-botservice-py/SKILL.md",
+      "file_sha": "4ad0b650c8f7c8de546e691be1845f3c7804ed28",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1d285ad1c36ed5acdcf5bf73",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-servicebus-py/SKILL.md",
+      "file_sha": "df06c9281cd34c06b0e8021517019267d9ae3a4c",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c6cca7b237768e27ab2530fd",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-sql-dotnet/SKILL.md",
+      "file_sha": "6eff090401b0b48fb47ecddbdf36554da8fb8ddf",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_977a6831701c6621985c12eb",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-kubernetes/SKILL.md",
+      "file_sha": "3c5a448a679dafed5e0e747d28bd95cead4e8dec",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_98262cf9395457d076c212fb",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-playwright-dotnet/SKILL.md",
+      "file_sha": "f213a2efdca47803023f4ae490c76ef3f671599c",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_8ca563415539ba5adb8a0926",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-eventhub-dotnet/SKILL.md",
+      "file_sha": "11c2a85610791e40b99dec976b422fe326e4fc9c",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_2ec5263f2c71d56ca689db3d",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-mgmt-mongodbatlas-dotnet/SKILL.md",
+      "file_sha": "05bdac1c374bbdd03a2ae6c4c173d5d9b18b4160",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e6d65a18f5087705d0adbf80",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-ai-document-intelligence-dotnet/SKILL.md",
+      "file_sha": "249ebfabf8eef0e94a39079d3968434a56eab4ef",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c0da4b42357bf38ef6fe74f4",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-redis-dotnet/SKILL.md",
+      "file_sha": "339db649fa6bda62a6960a585ce334b1617b82f0",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0bfc2b4883214f3814acab0b",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-security-keyvault-secrets-java/SKILL.md",
+      "file_sha": "a2a9f62f50111cc5aa13556b20cc29b2aa37be06",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c8ee9ae7812bd0a055173f25",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-ai-voicelive-ts/SKILL.md",
+      "file_sha": "64ca766cb56c16b7d2b015cd3684834e25f076db",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0dffb5007b5d6510009e984c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-storage-queue-ts/SKILL.md",
+      "file_sha": "130dd9277b2d87f7095f959d4d5fa93f41af6310",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0cf1447fe5e1bc0cb7dd359f",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-eventgrid-dotnet/SKILL.md",
+      "file_sha": "3156848ee9bf82dc7f0aabd71934e19574113601",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_cae368c9b9ff5f23ab6de3a5",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/frontend-ui-dark-ts/SKILL.md",
+      "file_sha": "4ff865e3c1cc60d8e5999cf950a016d7c9f019d2",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_eab4f9ad85b194b016ac003a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-identity-py/SKILL.md",
+      "file_sha": "f187f844b717be8d522ff19699e3a12974098a09",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_08fb4372607041681f201264",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-mgmt-applicationinsights-dotnet/SKILL.md",
+      "file_sha": "97279bfcc7736acd9e3d3772e118bdf9a52fb0b5",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_3edb4ee0d50407a338c342a5",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-ai-projects-java/SKILL.md",
+      "file_sha": "a28cc004322d021cafc17518c27755a28c1141cc",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a816eed43d7c3afd5c108d73",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/writing-guidelines/SKILL.md",
+      "file_sha": "63facf310252a990d154bed12b3dcdd295ba771a",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5666deb47aacadee84d4995d",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-changelog/SKILL.md",
+      "file_sha": "cd5c1cd2825da88b0d370d33a329b0d74f727855",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_cf845aafea01b73914612029",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/continual-learning/SKILL.md",
+      "file_sha": "1de328f9abe0c345c002a80385619aef277c431e",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0629b8533ef1033f913c8873",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/microsoft-365-agents-toolkit/skills/install-atk/SKILL.md",
+      "file_sha": "44afbcbbd76801317776563a96d034574716e949",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_4f8d9719fbbdd3f29b5497a8",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-architect/SKILL.md",
+      "file_sha": "53bcf7016efbba50e4f634a7a4b4a40cddcb2234",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_b73cf146db622b3970da9fef",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/airunway-aks-setup/SKILL.md",
+      "file_sha": "26bbd92815116826696fb6380d37446a285496b9",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_56da9e8cccd42205a9fa4529",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-storage/SKILL.md",
+      "file_sha": "21bdc643b63e040a9b1efe7422474cfb393ddc85",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_2cacbce7cd9373eb4fa8d996",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-aigateway/SKILL.md",
+      "file_sha": "a8df9f45fae25501acf7fee988047f808d191fa5",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_608789529467a5a5963bd827",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-language-conversations-py/SKILL.md",
+      "file_sha": "74a373cb7fbf503416d1b3769c2e7d50a569f963",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6659ef4f0bf9fa3f0bafbe8c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-eventgrid-py/SKILL.md",
+      "file_sha": "907ee84b85bfaa87cc2dada271d27e03ae5dae28",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_04dd3dc2c77690344413146e",
+      "repo": "membranedev/application-skills",
+      "path": "skills/crimeometer/SKILL.md",
+      "file_sha": "a0c97967bc3cb33d8d6e048cf8e6d1851db0e97b",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f0d70e9ac2869964a3b160fc",
+      "repo": "benjaminshoemaker/ai_coding_project_base",
+      "path": ".claude/skills/analyze-sessions/SKILL.md",
+      "file_sha": "1d507e86a8e9209c9a7364777579b9feef28c302",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_613c80ce0eba9d9584ae16b4",
+      "repo": "t46/ra-skills",
+      "path": "skills/era-guide/SKILL.md",
+      "file_sha": "f37bc2cad664a25c7bad1a47ea9f885958de0c4e",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_32d699c9e92d428e9d28c579",
+      "repo": "modbender/skill-library-mcp",
+      "path": "data/tokenqrusher/SKILL.md",
+      "file_sha": "27ccdef8aed21f61e113e117ad217c0e89fb411c",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_eedd052693256c74d417a129",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-search-documents-ts/SKILL.md",
+      "file_sha": "b31e05d49593682d54727deec69b10e5394c1f6f",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c194314ec160a7a576fdd3f9",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/microsoft-foundry/models/deploy-model/SKILL.md",
+      "file_sha": "322b342762abbcd86eb90a92b2c4cb7dccd6aac6",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_fb1d4588a172972eebdd2224",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-storage-queue-py/SKILL.md",
+      "file_sha": "2e953c26116a950325eb44150571ceb784631420",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_87984bc6bfc24fc3d8957986",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-monitor-query-py/SKILL.md",
+      "file_sha": "c0ce68264ca6872b488716d800c87d128b7a1dd6",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_53db3e0094d6187a703f4cc0",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-cosmosdb-dotnet/SKILL.md",
+      "file_sha": "3318c2734fa2a69f00d526073fad9b49426d5ef1",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e2114d0a020f69dda309bbb1",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-containerregistry-py/SKILL.md",
+      "file_sha": "fb6ab982dad6d62a6fbd92b0f32cccf80c600528",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_fffff7f24e1f34f35ab0f109",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-ai-vision-imageanalysis-java/SKILL.md",
+      "file_sha": "5ec2d2d5592e6a71ec707b03b4a5d64643b5a491",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_4ac3d505349ef90895a37ae7",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-monitor-opentelemetry-exporter-java/SKILL.md",
+      "file_sha": "2be5ec33b16457816e0737dcc99007560fea74d5",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_17a387dacbf421c7bbf3e432",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-microsoft-playwright-testing-ts/SKILL.md",
+      "file_sha": "b784591d64f11644dde1f7b165411792751f284a",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_85354f1b57861d294dfcf81f",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-ml-py/SKILL.md",
+      "file_sha": "c3b6d0e1765de1f03415d13999c1de850f185ceb",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_8612601db04344c3fa618c68",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-mgmt-fabric-py/SKILL.md",
+      "file_sha": "31cb7e05a4012d5d0fabb2baa3adda43822eca7f",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_4491d4e5006605ffacd2f217",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-appconfiguration-ts/SKILL.md",
+      "file_sha": "82d0e0ffe52ac030cbe98560e85665bdcab52fcf",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_79a63e133f026ed43aec6bec",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-communication-common-java/SKILL.md",
+      "file_sha": "b7b13710db6b54f823a5af8dbae652a427b1e776",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9ee7807f25cb728080b8e46a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-ai-document-intelligence-ts/SKILL.md",
+      "file_sha": "a0c47d3b3c4a9428fb344f519e1d5a1a1f38c7bd",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1aabaf7d6abf3c63d234e209",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-identity-dotnet/SKILL.md",
+      "file_sha": "a851ddfc4dc0fc76cdb9fb45f0604c16d4d59f82",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_67f8f20c44eb95cbfd1027c6",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-translation-document-py/SKILL.md",
+      "file_sha": "4cf2eca9651cbdd31e2812efae26a27978a1666f",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5ee3c467ddcecb6d5c305e2e",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-projects-py/SKILL.md",
+      "file_sha": "83a80c385301e88f89e67e9a192085f4302994c2",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_337d34a4db8c3bd333cb15f8",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-servicebus-dotnet/SKILL.md",
+      "file_sha": "00c292ca53d47563837745e1952110982f949e77",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_66f0b399e78a51043f446526",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-eventhub-java/SKILL.md",
+      "file_sha": "9399c5d62cc5d5b395e65ad0fc5aaa780e03242e",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:data:entity/gcloud",
+      "repo": "google/skills",
+      "path": "skills/cloud/gcloud/SKILL.md",
+      "file_sha": "5f1f0c8097768250d8eaf1086e103c6f65211528",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_78486756dccf3d8cbab7530b",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-mgmt-weightsandbiases-dotnet/SKILL.md",
+      "file_sha": "07adf059989627086c55e5aaa94d2057022b1c2d",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e5482ece7ef61d7e7c03aa57",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-security-keyvault-keys-java/SKILL.md",
+      "file_sha": "632c3607d93b81d7625969555520be8d873ee2d7",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_db06fc5cbbb71e6cff1e7c14",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-ai-projects-dotnet/SKILL.md",
+      "file_sha": "80428335ae9036992bc1fda54594380a1c122b18",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_fd9766ba4880101774a673aa",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-prepare/SKILL.md",
+      "file_sha": "51b159b1ac60446e41d5dbe468259b471060983d",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a56c9ca94a28f8016544a11c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/azure-storage-file-share-ts/SKILL.md",
+      "file_sha": "ba358bca21670775d73dce057668e8784624662b",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0e7fe6afdbb73a487cf5dd40",
+      "repo": "boisenoise/skills-collections",
+      "path": "skills/levn-ln-522-manual-tester/SKILL.md",
+      "file_sha": "860e16d88eb69f07072acb2e6b64ecc78d6035a3",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5635474bf4711f383a96a84d",
+      "repo": "lxyeternal/malskillbench",
+      "path": "Dataset/Skills/malware/phoenix-observability/SKILL.md",
+      "file_sha": "72996c8944e57b83d93ad614750c791441cb0711",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_367ebda4dc942a585eb33cd5",
+      "repo": "clawlink-hq/clawlink",
+      "path": "clawhub-skills/google-ads-campaigns/SKILL.md",
+      "file_sha": "32c7cc494140fc87f783fea53a2d4641dce3dbd0",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e2d8c118b902c41c36b68610",
+      "repo": "af-t/agent-sdk",
+      "path": "src/skills/using-memory/SKILL.md",
+      "file_sha": "14b908eab633f7b7e97dccf8326def176033b839",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d7ed64abe6a74869ef4b21b0",
+      "repo": "third774/dotfiles",
+      "path": "opencode/skills/refactoring-code/SKILL.md",
+      "file_sha": "d59f459c2d24a833dd3be5a279a514151b8db2c2",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1f9c718df75ceeb845fce2ef",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-ai-openai-dotnet/SKILL.md",
+      "file_sha": "4c15f34a6a12e0a7d1f198ce5a61508168c51d54",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_8aba8e607651cb2a20254dfe",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/microsoft-azure-webjobs-extensions-authentication-events-dotnet/SKILL.md",
+      "file_sha": "a90ab71b73b33f9953ba9f95a556b451849ff4ba",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_80371c20ccd5fcfe325d35d8",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-maps-search-dotnet/SKILL.md",
+      "file_sha": "79897e10e8bd32128b9b6641087b7a0bf14f7507",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_99ea1edc1b87f3c9c219051f",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-resource-manager-postgresql-dotnet/SKILL.md",
+      "file_sha": "05ba9fa8774836eb038e7cafe5cb0118c08f3a9a",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_7abb5dc98022a099d6174b5d",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/kql/SKILL.md",
+      "file_sha": "8be2bdeebd4cdfa0937d3457e70128042cd34904",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f102289a927e4d99e99ebb1a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/applicationinsights-web-ts/SKILL.md",
+      "file_sha": "e1bfcc76ab8e76060350426a04115dc33de8bbd4",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d92ecdb640abb58476577e2a",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/skill-creator/SKILL.md",
+      "file_sha": "a8e47b3220db5e3cf0fb1d0e1ce8c5f639cd2348",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_ef5988b8365b7b251203ec22",
+      "repo": "anthropics/skills",
+      "path": "skills/claude-api/SKILL.md",
+      "file_sha": "9a9407309936d7fd36858296374c246dc2c27e46",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6e216e9502122707c193c786",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-typescript/skills/m365-agents-ts/SKILL.md",
+      "file_sha": "00169cce10c70508375fc9300513a7600c7f75f8",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_4c4d498f7c31a0fbfaf09be9",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-rust/skills/azure-storage-queue-rust/SKILL.md",
+      "file_sha": "4ce6336f70c96323d064db7dc0486d6a621af9c9",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:data:entity/docx",
+      "repo": "anthropics/skills",
+      "path": "skills/docx/SKILL.md",
+      "file_sha": "fb954a460a1ea2294e9595e87fecce8df043eeba",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6363ecbe70e23f3fe333cb43",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-transcription-py/SKILL.md",
+      "file_sha": "a6fd15e733a567c832962e5c4dc71998cc2ebcde",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1090b6d2cd7b597cc470d2ca",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-monitor-ingestion-py/SKILL.md",
+      "file_sha": "b6146061c7cb223503d1de4b4c12864c643e4c1b",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_992ed00e623471ac9df94abf",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-mgmt-apimanagement-dotnet/SKILL.md",
+      "file_sha": "ed3fe2bfa8e016f675066eca950debeafaf056ba",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_83847715e300b5253812b359",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/SKILL.md",
+      "file_sha": "68ad2dc82e4e38b5bdc07170ae1a2aa477b0a277",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_581c95c0a40bf144c949eab9",
+      "repo": "brycewang-stanford/awesome-journal-skills",
+      "path": "Computer-Science-Journal-Skills/skills/csj-reproducibility/SKILL.md",
+      "file_sha": "1e7df98716df744ad33cefc0a9f1dcc3444c4e24",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_bdaf473f417d786c27f36194",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-kusto/SKILL.md",
+      "file_sha": "76e6b1764da1d7352dd3d6056571751f4395c746",
+      "status": "different_or_unverified_content",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_97d1009b9a7436fa6dd5b1ac",
+      "repo": "thomasmoreai/legal-skills-open",
+      "path": "de/corporate/skills/schriftliche-beschlussfassung/SKILL.md",
+      "file_sha": "e6146a7b43b518667d6fc8b5b78e190a9858649b",
+      "status": "matched",
+      "parse_status": "parsed"
+    },
+    {
+      "entity": "urn:acg:data:entity/cloud-databases-onboarding",
+      "repo": "google/skills",
+      "path": "skills/cloud/cloud-databases-onboarding/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:data:entity/pdf",
+      "repo": "anthropics/skills",
+      "path": "skills/pdf/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:data:entity/retrieving-developer-knowledge",
+      "repo": "google/skills",
+      "path": "plugins/cloud/google-cloud-developer/skills/retrieving-developer-knowledge/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:data:entity/vercel-react-best-practices",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/react-best-practices/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:data:entity/vercel-web-design-guidelines",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/web-design-guidelines/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:data:entity/xlsx",
+      "repo": "anthropics/skills",
+      "path": "skills/xlsx/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_01cea63d49e19293fb942b42",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/vercel-cli-with-tokens/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_04945cffb6c94d2d7081dce8",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_07c5be1c1453b59047d7527b",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-messaging-webpubsub-java/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_0f1c6317e37e6b0df607252e",
+      "repo": "anthropics/skills",
+      "path": "skills/internal-comms/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_12f3d333649f4596580c159f",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-local-skills/skills/azure-local/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1482b2f898c3f172a23d4667",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/foundry-iq-skills/skills/foundry-iq/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1538c273b124806b56db0951",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-validate/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_16115fee0d9961bdcbd756a8",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_16ef193170b9cbf85ae84b2f",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-cosmos-py/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_17a43ef267e292c398526161",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/react-native-skills/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_1af6a564294dd5e861e3c925",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/deep-wiki/skills/wiki-llms-txt/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_2d31deb005fb9e2f3415513a",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/debugview/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_2f730478ffda6f8ce2df9898",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/discover-azure-skills/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_328aab5441e2304c64459a5e",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-kubernetes/azure-kubernetes-app-deploy/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_348078c59f459b04665d0b4d",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-compute-batch-java/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_3adfec861d84a8889d494d99",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/composition-patterns/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_3dc9fd4ef5576ed8a44ae74b",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-kusto-graph-skills/skills/azure-kusto-graph/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_405847986c6aa7dc2230e33d",
+      "repo": "anthropics/skills",
+      "path": "skills/canvas-design/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_4185416b579c0fabd1a4abaf",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-app-onboard/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_41f274b77138004770bf1e80",
+      "repo": "anthropics/skills",
+      "path": "skills/frontend-design/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_466559f3930444ef6443a6e0",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-ai-agents-persistent-java/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_48bfac99ec00aab2e075eb6d",
+      "repo": "anthropics/skills",
+      "path": "skills/skill-creator/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_49220e97836b6a63dda33682",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-local-skills/skills/azure-local-multi-rack/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_512638581b7f428e410513cd",
+      "repo": "anthropics/skills",
+      "path": "skills/slack-gif-creator/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_571e9aa39426ff7debcd7027",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-advisor/skills/azure-advisor-actionability/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_59f75ef41a57c5aec36be3c3",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-storage-file-share-py/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_5b38f5848b1b3d5a77a0999f",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/deploy-to-vercel/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_61cdf43386176f26e041a476",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-advisor/skills/azure-advisor-cost-optimization/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_65299c6c1211175b097ad053",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/vercel-optimize/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_67ca0a9b11451b32654b751f",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-advisor/skills/azure-advisor/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6a1f2714f0b57a3624c9609c",
+      "repo": "anthropics/skills",
+      "path": "skills/algorithmic-art/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6a71d2956b47fb67a7abe7f9",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/aks-skills/skills/aks-troubleshooting/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_6e02ea6243bce5376a38dcf4",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/aks-skills/skills/aks-network-capture/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_73ae1e259db130f5607137c0",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-kubernetes/azure-kubernetes-automatic-readiness/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_7522ef79be5f56a7565c9600",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-cost/skills/cost-estimation/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_75e85ece45c7526bd9352eaa",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/podcast-generation/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_7cc10d496de80ecb768a1682",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/aks-skills/skills/azure-search-nav/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_7e194924d5cb696834d29216",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-communication-callingserver-java/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_7e8eca88b16d4c8ba548147c",
+      "repo": "anthropics/skills",
+      "path": "skills/academy-guide/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_7ee06ddfde0a93a47131128c",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-mgmt-botservice-dotnet/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_7f5a578f9231eb25dfbe199d",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-compliance/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_827fc28e5242a087fc52fe46",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/appinsights-instrumentation/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_8bd7a29be0798e8e2f3f2bb9",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-cost/skills/cost-governance/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_8dff45308f5f3d666719d533",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-communication-sms-java/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_8f74ce075021a21b5c4c68d9",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-ai/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_8faa9ecf82794bafecec2ef1",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/aks-skills/skills/aks-known-issues/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_916e640f2a5356888c864fdf",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-skills/skills/azure-compute/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9a1909e129974f5d1a395981",
+      "repo": "anthropics/skills",
+      "path": "template/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9d06c9c6cfe091bb8115128f",
+      "repo": "anthropics/skills",
+      "path": "skills/webapp-testing/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9dddc4052bcb38b8b652e803",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-rust/skills/azure-keyvault-secrets-rust/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9f3adc9bb7325c3ecc53cc8d",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-cost/skills/cost-analysis/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_a49baf15405776d55ff3bcad",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-cost/skills/cost-optimization/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_b24a4bbdb0c840b70098f503",
+      "repo": "anthropics/skills",
+      "path": "skills/theme-factory/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c2d8c12ec9bd4e5a5768c6b6",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-kusto-graph-skills/skills/azure-kusto-irql/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c660a68a900aa30164aa65a5",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-kusto-graph-skills/skills/azure-kusto-irql-graph/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c6a210e006d9785e10bf3a4c",
+      "repo": "vercel-labs/agent-skills",
+      "path": "skills/react-view-transitions/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_c763c07ae2efdececc285b22",
+      "repo": "anthropics/skills",
+      "path": "skills/brand-guidelines/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_cacad371d12fd1d3529d9372",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/aks-skills/skills/aks-gpu-inference/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d00b8431b75df304b607e206",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/aks-skills/skills/aks-cost-optimization/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d4f41bf5d84176c864b006c2",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-python/skills/azure-ai-contentunderstanding-py/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d52420fa182e7a1b8a79ed3f",
+      "repo": "anthropics/skills",
+      "path": "skills/web-artifacts-builder/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_d7d1a481e1e188acdf12dc8a",
+      "repo": "microsoft/skills",
+      "path": ".github/skills/github-issue-creator/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e2cd4df64b19e169ab63b751",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-rust/skills/azure-identity-rust/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e3589c099f7752fa93a0ffa7",
+      "repo": "anthropics/skills",
+      "path": "skills/mcp-builder/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f1dc40e337fbb9c572ce2d08",
+      "repo": "anthropics/skills",
+      "path": "skills/discernment-nudge/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_f8206c5289014f230ad5a70f",
+      "repo": "anthropics/skills",
+      "path": "skills/doc-coauthoring/SKILL.md",
+      "status": "location_not_in_release"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_fbd881d5f79d7845066e4b9a",
+      "repo": "microsoft/skills",
+      "path": ".github/plugins/azure-sdk-java/skills/azure-ai-contentsafety-java/SKILL.md",
+      "status": "location_not_in_release"
+    }
+  ]
+}

@@ -69,6 +69,8 @@ def build(refresh=False):
     from .database import connect
     with connect() as db:
         project(graph, db)
+        from .gitskills_release import project as project_release
+        project_release(graph, db)
     generate_mappings()
     enrich_capabilities(graph, records, chosen, mapping)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -83,6 +85,13 @@ def build(refresh=False):
         writer = csv.writer(stream, lineterminator='\n'); writer.writerow(['skill_id','name','repository','path','source_kind','revision','metadata_score','decision','evidence'])
         for s in sorted(skills, key=lambda r: (r['repository_url'], r['skill_path'])):
             writer.writerow([s['skill_id'],s['name'],s['repository_url'],s['skill_path'],s.get('source_kind'),s.get('source_revision'),quality(s),selection['decisions'].get(s['skill_id'],'not_in_frozen_selection'),s['source_url']])
+    with connect() as db, (REPORTS / 'server_tools.csv').open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(['server_id', 'server_name', 'tool_id', 'tool_name'])
+        writer.writerows(db.execute('''SELECT s.canonical_id,s.name,t.canonical_id,t.name
+            FROM entity s JOIN entity t ON t.parent_id=s.canonical_id
+            WHERE s.kind='MCPServer' AND t.kind='MCPTool' AND s.in_sample=1 AND t.in_sample=1
+            ORDER BY lower(s.name),s.canonical_id,lower(t.name),t.canonical_id'''))
     summary = {'graph': str(OUTPUT.relative_to(ROOT)), 'database': str(DATABASE.relative_to(ROOT)), 'triples': len(graph),
                'counts': {name: len(set(graph.subjects(RDF.type, ACG[name])))
                           for name in ('MCPServer','MCPTool','AgentSkill','CapabilityAssertion')},
@@ -90,6 +99,11 @@ def build(refresh=False):
                'selected_metadata_servers': len(servers), 'metadata_tools': len(tools),
                'merged_servers': sum(1 for r in merge_rows if r[0]=='server' and r[1]!=r[2]),
                'merged_tools': sum(1 for r in merge_rows if r[0]=='tool' and r[1]!=r[2])}
+    summary['skill_scope'] = selection.get('skill_scope', 'sample')
+    summary['require_skill_capability'] = selection.get('require_skill_capability', False)
+    with connect() as db:
+        summary['skill_candidates'] = db.execute("SELECT COUNT(*) FROM entity WHERE kind='AgentSkill' AND in_sample=1").fetchone()[0]
+    summary['excluded_skills'] = summary['skill_candidates'] - summary['counts']['AgentSkill']
     from .override_history import provenance
     import hashlib
     summary['override_provenance'] = provenance()
@@ -104,7 +118,7 @@ def build(refresh=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--refresh-selection', action='store_true', help='Explicitly recompute the frozen selection of 100 additional Skills')
+    parser.add_argument('--refresh-selection', action='store_true', help='Refresh corpus selection according to config/corpus_selection.json')
     args = parser.parse_args()
     build(args.refresh_selection)
 

@@ -9,6 +9,7 @@ SELECT DISTINCT ?skill ?name ?field ?value WHERE {
  acg:observedFieldName ?field .
  VALUES ?field { "argument-hint" "metadata.argument-hint" }
  ?observation acg:hasObservedValue ?value .
+ FILTER NOT EXISTS { ?observation acg:observationStatus acg:emptyValue }
  FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
  }
 }
