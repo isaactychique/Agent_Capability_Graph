@@ -1,0 +1,33 @@
+test_auth_rate_and_denial_distinct (test_mcp_catalog.CatalogTest.test_auth_rate_and_denial_distinct) ... ok
+test_duplicate_names_flagged (test_mcp_catalog.CatalogTest.test_duplicate_names_flagged) ... ok
+test_empty_is_not_failure (test_mcp_catalog.CatalogTest.test_empty_is_not_failure) ... ok
+test_headers_are_not_credentials (test_mcp_catalog.CatalogTest.test_headers_are_not_credentials) ... ok
+test_identity_separates_servers (test_mcp_catalog.CatalogTest.test_identity_separates_servers) ... ok
+test_invalid_tool_is_preserved (test_mcp_catalog.CatalogTest.test_invalid_tool_is_preserved) ... ok
+test_later_failure_preserves_page (test_mcp_catalog.CatalogTest.test_later_failure_preserves_page) ... ok
+test_no_package_execution (test_mcp_catalog.CatalogTest.test_no_package_execution) ... ok
+test_page_limit (test_mcp_catalog.CatalogTest.test_page_limit) ... ok
+test_pagination_raw_fields (test_mcp_catalog.CatalogTest.test_pagination_raw_fields) ... ok
+test_public_remote (test_mcp_catalog.CatalogTest.test_public_remote) ... ok
+test_query_secrets_not_used (test_mcp_catalog.CatalogTest.test_query_secrets_not_used) ... ok
+test_repeated_cursor_partial (test_mcp_catalog.CatalogTest.test_repeated_cursor_partial) ... ok
+test_template_and_local (test_mcp_catalog.CatalogTest.test_template_and_local) ... ok
+test_unsupported_is_distinct (test_mcp_catalog.CatalogTest.test_unsupported_is_distinct) ... ok
+test_registration_without_any_connection_is_retained (test_mcp_catalog.EmptyDeclarationTest.test_registration_without_any_connection_is_retained) ... {"counts":{"packages":0,"remotes":0,"servers":1,"source_pages":1,"targets":1},"validation":{"package_target_orphans":0,"remote_target_orphans":0,"server_identity_unique":0,"servers_without_targets":0,"target_identity_unique":0,"target_server_orphans":0}}
+{"actual_connection_attempts":0,"completed_connection_count":0,"created_at":"2026-12-04T23:09:54.589159+00:00","eligible_connection_count":0,"field_presence_in_target_tool_rows":{},"limitations":["No package execution authorized or performed","No business tool calls","No semantic capability validation","Registry versions not automatically matched to live endpoints","No observed tools is not proof of no tools","Repeated endpoints share connection observations but each target retains separate identity"],"redacted_values":0,"registry_snapshot":{"distinct_names":1,"pages":1,"rows":1},"rows":{"attempts":0,"collection_results":1,"field_completeness":5,"package_readiness":0,"packages":0,"redactions":0,"remotes":0,"server_coverage":1,"servers":1,"source_pages":1,"targets":1,"tool_count_distribution":1,"tool_name_statistics":0,"tool_pages":0,"tools":0},"servers_with_observed_tools":0,"target_reasons":{"no_declared_connection":1},"target_statuses":{"needs_configuration":1},"tools_across_all_attempts":0,"validation":{"attempt_keys_unique":0,"empty_is_empty":0,"no_extra_results":0,"no_version_match_claims":0,"pages_have_attempts":0,"per_target_tool_counts":0,"result_keys_unique":0,"results_cover_targets":0,"results_have_attempts":0,"success_is_complete":0,"tool_attempt_consistency":0,"tool_keys_unique":0,"tool_source_consistency":0,"tools_have_attempts":0,"tools_have_results":0}}
+ok
+test_complete_denominator_without_live_observations (test_mcp_catalog.ExportTest.test_complete_denominator_without_live_observations) ... {"counts":{"packages":1,"remotes":1,"servers":1,"source_pages":1,"targets":2},"validation":{"package_target_orphans":0,"remote_target_orphans":0,"server_identity_unique":0,"servers_without_targets":0,"target_identity_unique":0,"target_server_orphans":0}}
+{"actual_connection_attempts":0,"completed_connection_count":0,"created_at":"2026-12-04T23:09:54.644971+00:00","eligible_connection_count":1,"field_presence_in_target_tool_rows":{},"limitations":["No package execution authorized or performed","No business tool calls","No semantic capability validation","Registry versions not automatically matched to live endpoints","No observed tools is not proof of no tools","Repeated endpoints share connection observations but each target retains separate identity"],"redacted_values":0,"registry_snapshot":{"distinct_names":1,"pages":1,"rows":1},"rows":{"attempts":0,"collection_results":2,"field_completeness":5,"package_readiness":1,"packages":1,"redactions":0,"remotes":1,"server_coverage":1,"servers":1,"source_pages":1,"targets":2,"tool_count_distribution":1,"tool_name_statistics":0,"tool_pages":0,"tools":0},"servers_with_observed_tools":0,"target_reasons":{"package_execution_not_authorized":1,"ready_public_remote":1},"target_statuses":{"not_attempted":2},"tools_across_all_attempts":0,"validation":{"attempt_keys_unique":0,"empty_is_empty":0,"no_extra_results":0,"no_version_match_claims":0,"pages_have_attempts":0,"per_target_tool_counts":0,"result_keys_unique":0,"results_cover_targets":0,"results_have_attempts":0,"success_is_complete":0,"tool_attempt_consistency":0,"tool_keys_unique":0,"tool_source_consistency":0,"tools_have_attempts":0,"tools_have_results":0}}
+ok
+test_checked_address_is_actual_connection_target (test_mcp_catalog.NetworkBoundaryTest.test_checked_address_is_actual_connection_target) ... ok
+test_private_dns_answer_is_rejected (test_mcp_catalog.NetworkBoundaryTest.test_private_dns_answer_is_rejected) ... ok
+test_literal_credentials_redacted_schema_preserved (test_mcp_catalog.PrivacyTest.test_literal_credentials_redacted_schema_preserved) ... ok
+test_collection_lock (test_mcp_catalog.RecoveryTest.test_collection_lock) ... ok
+test_resume_and_selective_retry (test_mcp_catalog.RecoveryTest.test_resume_and_selective_retry) ... {"updated_at": "2026-12-04T23:09:54.672125+00:00", "completed_this_run": 1, "selected_connections": 1, "status_counts": {"needs_authentication": 1}, "remaining": 0}
+{"updated_at": "2026-12-04T23:09:54.689013+00:00", "completed_this_run": 1, "selected_connections": 1, "status_counts": {"needs_authentication": 1}, "remaining": 0}
+ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.203s
+
+OK
