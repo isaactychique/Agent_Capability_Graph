@@ -1,0 +1,11 @@
+{
+  "preparation_id": "1780d9ae5f284326d971189a21571a12a1d788ee5cda055c92d21e060a3385f2",
+  "entities": [
+    "urn:acg:metadata:skill/skl_4f8d9719fbbdd3f29b5497a8"
+  ],
+  "missing_text": [],
+  "excluded_only": false,
+  "evidence_policy": "description",
+  "jobs": 1,
+  "prompt_sha256": "c5ead7660550b425c9385054d1034b5bcc668c0be70fbd985cb8eb169cef71bf"
+}

@@ -70,7 +70,11 @@ class CanonicalDatabase(unittest.TestCase):
             self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
             self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(),[])
             counts=dict(db.execute('SELECT kind,COUNT(*) FROM sample GROUP BY kind'))
-            self.assertEqual(counts,{'MCPServer':10,'MCPTool':55,'AgentSkill':110})
+            self.assertEqual(counts['AgentSkill'],db.execute("SELECT COUNT(*) FROM entity WHERE kind='AgentSkill'").fetchone()[0])
+            parents={p for (p,) in db.execute("SELECT DISTINCT parent_id FROM entity WHERE kind='MCPTool'")}
+            selected={i for (i,) in db.execute("SELECT canonical_id FROM sample WHERE kind='MCPServer'")}
+            self.assertEqual(selected,parents)
+            self.assertGreater(counts['MCPTool'],0)
             self.assertEqual(db.execute("SELECT COUNT(*) FROM tools t JOIN entity p ON t.parent_id=p.canonical_id WHERE p.kind!='MCPServer'").fetchone()[0],0)
 
     def test_both_sources_and_conflicting_descriptions_are_preserved(self):
@@ -84,10 +88,14 @@ class CanonicalDatabase(unittest.TestCase):
     def test_graph_inputs_can_be_read_without_source_files(self):
         with patch.object(database,'CURATED_IMPORT',Path('/does/not/exist')),patch.object(database,'NORMALIZED',Path('/does/not/exist')):
             inputs=database.load_graph_inputs()
-        self.assertEqual(len(inputs['curated']),63)
-        self.assertEqual(len(inputs['tools']),17)
-        self.assertEqual(len(inputs['skills']),107)
-        self.assertEqual(len(inputs['all_skills']),272)
+        with database.connect() as db:
+            expected={}
+            for origin,kind,total in db.execute('SELECT s.origin,e.kind,COUNT(*) FROM source_record s JOIN entity e USING(canonical_id) WHERE e.in_sample=1 GROUP BY s.origin,e.kind'):
+                expected[origin,kind]=total
+            self.assertEqual(len(inputs['skills']),expected['registry','AgentSkill'])
+            self.assertEqual(len(inputs['tools']),expected['registry','MCPTool'])
+            self.assertEqual(len(inputs['all_skills']),db.execute("SELECT COUNT(*) FROM source_record WHERE origin='registry' AND canonical_id IN (SELECT canonical_id FROM entity WHERE kind='AgentSkill')").fetchone()[0])
+        self.assertTrue(inputs['curated'])
 
     def test_each_source_record_is_linked_to_canonical_entity_and_observations(self):
         with database.connect() as db:

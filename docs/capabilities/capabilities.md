@@ -29,15 +29,16 @@ even when the source description is explicit.
 A server's capabilities are derived from those of its tools through
 `acg:derivedFromAssertion` links; this does not constitute runtime verification.
 
-Following the latest enrichment:
+Current retained RDF snapshot, December 10, 2026:
 
 - 10/10 servers have annotations derived from their tools;
 - 55/55 tools have at least one candidate annotation;
-- 109/110 Skills have a candidate annotation;
-- `template-skill` remains unclassified because its description is placeholder text.
+- 269/269 retained Skills have a candidate annotation;
+- six of the 275 SQLite candidates remain excluded, including placeholder
+  `template-skill`. Four have LLM suggestions only and two have abstentions.
 
 `Reviewed: 0` indicates that no annotation has been validated through human review.
-These figures measure initial annotation coverage, not the complete set of capabilities
+These figures measure coverage of the filtered RDF, not the complete set of capabilities
 of each resource. Specific operations, formats, exclusions, and prerequisites may
 still require more detailed annotation.
 
@@ -193,7 +194,7 @@ archives; 32 secondary imports remain incomplete.
 
 ## Action-based discovery
 
-CQ05 in [competency questions](../validation/competency_questions.md) groups tools by mapped
+CQ05 in [competency questions](../../queries/competency_questions.md) groups tools by mapped
 verbs such as `search`, `convert` and `list`. `tool_action_groups.rq` counts
 canonical tools and servers; `tools_by_action.rq --action search` retains the
 object and evidence. This uses current manual and automatic mappings, not a

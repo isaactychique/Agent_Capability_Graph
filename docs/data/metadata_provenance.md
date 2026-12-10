@@ -1,3 +1,10 @@
+> December 7 update: top-level standard license, compatibility and allowed-tools
+> now use direct properties; their generic observations are removed during build.
+> Optional source-linked RDF statements preserve field provenance. Custom metadata
+> observations and raw SQLite declarations remain separate. Earlier observation
+> descriptions below refer to the original representation. See
+> [migration details](../validation/meeting_followup_december_07.md).
+
 # Where license, version and Skill metadata come from
 
 ## Two data paths with different scopes

@@ -33,15 +33,21 @@ class TaskAnnotations(unittest.TestCase):
         self.assertEqual(graph.value(claim, A.reviewStatus), Literal('candidate_for_human_review'))
         self.assertEqual(graph.value(claim, A.evidenceText), Literal('PDF files'))
 
-    def test_template_is_unclassified_and_reported_by_coverage_shacl(self):
-        template = next(self.graph.subjects(S.name, Literal('template-skill')))
-        self.assertFalse(list(self.graph.objects(template, A.hasCapabilityAssertion)))
-        conforms, report, _ = validate(self.graph, shacl_graph=str(COVERAGE_SHAPES))
+    def test_filtered_graph_has_no_unclassified_skills_and_template_is_reported(self):
+        import csv
+        self.assertFalse(list(self.graph.subjects(S.name,Literal('template-skill'))))
+        with (ROOT/'reports/corpus/excluded_skills.csv').open() as f:
+            self.assertIn('template-skill',{r['name'] for r in csv.DictReader(f)})
+        conforms,_,_=validate(self.graph,shacl_graph=str(COVERAGE_SHAPES))
+        self.assertTrue(conforms)
+        stats=coverage(self.graph)
+        self.assertEqual(stats['AgentSkill']['unclassified'],0)
+        self.assertEqual(stats['AgentSkill']['reviewed'],0)
+        # Coverage must still reject an unannotated resource on a synthetic graph.
+        broken=Graph();broken.add((URIRef('urn:test:unclassified'),RDF.type,A.AgentSkill))
+        conforms,report,_=validate(broken,shacl_graph=str(COVERAGE_SHAPES))
         self.assertFalse(conforms)
-        self.assertEqual(set(report.objects(None, SH.focusNode)), {template})
-        stats = coverage(self.graph)
-        self.assertEqual(stats['AgentSkill']['unclassified'], 1)
-        self.assertEqual(stats['AgentSkill']['reviewed'], 0)
+        self.assertIn(URIRef('urn:test:unclassified'),set(report.objects(None,SH.focusNode)))
 
     def test_server_claims_are_derived_from_exposed_tools(self):
         for server in self.graph.subjects(RDF.type, A.MCPServer):

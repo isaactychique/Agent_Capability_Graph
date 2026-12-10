@@ -1,0 +1,131 @@
+{
+  "run_id": "20261208T223141571239Z",
+  "date_utc": "2026-12-08T22:32:15.596565+00:00",
+  "python": "3.10.12",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "repetitions": 1,
+  "measurements": [
+    {
+      "repetition": 1,
+      "stage": "build",
+      "wall_seconds": 11.0604,
+      "user_cpu_seconds": 9.41,
+      "system_cpu_seconds": 0.53,
+      "peak_rss_kib": 111836,
+      "exit_code": 0
+    },
+    {
+      "repetition": 1,
+      "stage": "inventory",
+      "wall_seconds": 2.6451,
+      "user_cpu_seconds": 2.31,
+      "system_cpu_seconds": 0.11,
+      "peak_rss_kib": 92000,
+      "exit_code": 0
+    },
+    {
+      "repetition": 1,
+      "stage": "validation",
+      "wall_seconds": 7.502,
+      "user_cpu_seconds": 6.7,
+      "system_cpu_seconds": 0.18,
+      "peak_rss_kib": 94092,
+      "exit_code": 0
+    },
+    {
+      "repetition": 1,
+      "stage": "competency_queries",
+      "wall_seconds": 14.4532,
+      "user_cpu_seconds": 13.33,
+      "system_cpu_seconds": 0.13,
+      "peak_rss_kib": 92052,
+      "exit_code": 0
+    }
+  ],
+  "graph_sha256_before": "6f3a3ee469f1f36c27fb4d8850179fb0953564c9e21da99c1ab865a5d15c9a76",
+  "graph_sha256_after": "6f3a3ee469f1f36c27fb4d8850179fb0953564c9e21da99c1ab865a5d15c9a76",
+  "graph_summary": {
+    "graph": "data/processed/agent_capability_graph.ttl",
+    "database": "data/acg.sqlite3",
+    "triples": 41245,
+    "counts": {
+      "MCPServer": 10,
+      "MCPTool": 55,
+      "AgentSkill": 252,
+      "CapabilityAssertion": 693
+    },
+    "additional_skills": 265,
+    "initial_skill_enrichments": 7,
+    "selected_metadata_servers": 2,
+    "metadata_tools": 17,
+    "merged_servers": 2,
+    "merged_tools": 5,
+    "standard_observations_migrated": 571,
+    "skill_scope": "all",
+    "require_skill_capability": true,
+    "skill_candidates": 275,
+    "excluded_skills": 23,
+    "override_provenance": {
+      "status": "recorded",
+      "history_head": "5e0e0b07de6c0ac446290f75302008f6eb6cd7500c0716c97a4a6571271df702",
+      "history_sha256": "88fafc3562c0c9abaf0472ca505ad5e79d70ac6f8c9b721798319b891cd50097",
+      "overrides_sha256": "abb999d3643d05c6c3cc6dde5264288de5b3929e24c52a13db775f9dc5fe5eeb",
+      "historical_authorship": "unknown_unless_explicitly_recorded"
+    },
+    "graph_sha256": "6f3a3ee469f1f36c27fb4d8850179fb0953564c9e21da99c1ab865a5d15c9a76"
+  },
+  "repository": {
+    "groups": [
+      {
+        "directory": "src",
+        "files": 66,
+        "bytes": 442726
+      },
+      {
+        "directory": "docs",
+        "files": 38,
+        "bytes": 1228889
+      },
+      {
+        "directory": "queries",
+        "files": 43,
+        "bytes": 48371
+      },
+      {
+        "directory": "config",
+        "files": 6,
+        "bytes": 335353
+      },
+      {
+        "directory": "tests",
+        "files": 10,
+        "bytes": 41552
+      },
+      {
+        "directory": "reports",
+        "files": 125,
+        "bytes": 13326465
+      },
+      {
+        "directory": "data",
+        "files": 741,
+        "bytes": 786314707
+      },
+      {
+        "directory": ".venv",
+        "files": 2530,
+        "bytes": 123676064
+      },
+      {
+        "directory": ".git",
+        "files": 3867,
+        "bytes": 39112694
+      }
+    ],
+    "python_modules": 42,
+    "python_lines": 5478,
+    "note": "Includes source and generated files; function counts and lines are navigation signals, not measured complexity."
+  },
+  "scope": "Offline build/inventory/SHACL/query execution. No source import, network, LLM or semantic benchmark.",
+  "limitations": "Sequential stages include interpreter startup and file I/O. Existing caches; no controlled cold start. Single samples are descriptive, not stable performance estimates. Build refreshes generated artifacts and RDF serialization may change its byte hash."
+}

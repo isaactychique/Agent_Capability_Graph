@@ -1,0 +1,22 @@
+{
+  "repository": "scaleapi/mcp-atlas",
+  "commit": "a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16",
+  "fetched_at": "2026-12-10T11:59:01.632986+00:00",
+  "artifacts": {
+    "README.md": {
+      "url": "https://github.com/scaleapi/mcp-atlas/blob/a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16/README.md",
+      "sha256": "1137a518905b5071951c033d65c8be99b266db6f2eba1d7af1bc122a85f990bd"
+    },
+    "LICENSE": {
+      "url": "https://github.com/scaleapi/mcp-atlas/blob/a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16/LICENSE",
+      "sha256": "07f1426f81577330f3b49f3c1ac1d1de4b6a072890e41161aa92a648e43e5ed1"
+    },
+    "services/agent-environment/src/agent_environment/mcp_server_template.json": {
+      "url": "https://github.com/scaleapi/mcp-atlas/blob/a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16/services/agent-environment/src/agent_environment/mcp_server_template.json",
+      "sha256": "705adc12ec4559bc81bd140fee63fa2a178b9a8ea6cad83a35940f181325df60"
+    }
+  },
+  "inventory_sha256": "124fc84df6c63197fcbb4c48c518120451c586e4ca31ad60816b31e0571fd2c5",
+  "execution_status": "not_run",
+  "identity_mapping_status": "unverified; path/name similarity is not equivalence"
+}

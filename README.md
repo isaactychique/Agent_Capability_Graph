@@ -1,135 +1,113 @@
 # Agent Capability Graph
 
-EURECOM research project for representing MCP servers, tools and Agent Skills
-in RDF, discovering their recorded capabilities with SPARQL, and preserving
-source evidence and annotation provenance.
+EURECOM research prototype for discovering MCP tools and Agent Skills through
+recorded capabilities, with RDF, SPARQL, source provenance and SHACL checks.
 
-## Start here
+## Start with these three documents
 
-- [Project documentation index](docs/README.md)
-- [Complete workflow and architecture](docs/architecture/workflow.md)
-- [Supervisor demo commands](docs/demos/demo_commands.md)
-- [Competency questions](queries/competency_questions.md)
-- [Semantic validation protocol](docs/validation/capability_validation.md)
-- [Latest progress report: PDF](docs/sixth_progress_report.pdf) · [LaTeX](docs/sixth_progress_report.tex)
+1. [Architecture and data model](docs/architecture/architecture.md): what is stored and why.
+2. [Workflow](docs/architecture/workflow.md): stages, commands and side effects.
+3. [Code map](docs/architecture/code_map.md): which Python file to open for a task.
 
-## Current snapshot — December 3, 2026
+For presentation: [meeting brief](docs/demos/meeting_brief.md),
+[demo commands](docs/demos/demo_commands.md), and
+[latest weekly report](docs/seventh_progress_report.pdf)
+([LaTeX](docs/seventh_progress_report.tex)). Full [documentation index](docs/README.md).
 
-| Resource | Canonical SQLite database | Query RDF |
+## Current snapshot — December 10, 2026
+
+| Resource | Canonical SQLite | Query RDF |
 | --- | ---: | ---: |
 | MCP servers | 510 | 10 |
 | MCP tools | 55 | 55 |
-| Agent Skills | 275 | 252 |
+| Agent Skills | 275 | 269 |
 
-The query graph contains **43,149 triples**, **173 capability concepts** and
-**693 capability assertions**. All canonical Skills are extraction candidates;
-23 without supported mappings are excluded from RDF and remain in SQLite.
-Only servers with recorded tools enter the graph; every associated tool is kept.
-
-Structural and retained-resource coverage SHACL pass. The 27 atomic competency
-questions have 32 example executions, all without execution errors in the latest
-report. This does not establish semantic accuracy or complete data coverage.
-All capability assertions remain candidates; none is human-reviewed.
+The graph has **43,326 triples**, **173 capability concepts** and **719 candidate
+assertions**. No assertion is human-reviewed. Six Skills lack a supported mapping
+and stay in SQLite. Servers enter RDF only when recorded tools are available.
+The 20-concept fixed SKOS vocabulary remains a draft; detailed legacy tasks also
+remain in the graph. Exact counts/hash: [corpus summary](reports/corpus/summary.json).
 
 ## Setup
-
-Use Python 3.11 or later and create your own local environment:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-# Required for source import, including Parquet release enrichment:
-pip install -r src/acg/ingestion/requirements.txt
 python pipeline.py --help
 ```
 
-Source snapshots and the local full-release cache are not all distributed through
-Git. A checkout containing the generated RDF can run queries directly. Rebuilding
-from SQLite requires the local database; reimporting requires the input snapshots
-and any configured release cache. See [source guide](docs/data/data_sources.md) and
-[release integration](docs/data/gitskills_integration.md).
+Source import additionally needs
+`pip install -r src/acg/ingestion/requirements.txt`.
+The local database, full-release cache and source downloads are not all supplied
+by Git. A checkout with the generated RDF can run queries directly. See the
+[source catalogue](docs/data/data_sources.md) before attempting a fresh import.
+Keep credentials in private `.env`; collection and live LLM calls are explicit.
 
 ## Daily commands
 
-```bash
-# Show database totals and candidate scope:
-python pipeline.py database
-# Rebuild from the canonical database, inventory and validate:
-python pipeline.py run
-# Ask individual questions:
-python pipeline.py query cq01_web_search.rq
-python pipeline.py query cq04_resource_capabilities.rq --name pdf
-python pipeline.py query cq06_assertion_evidence.rq --name pdf
-# Execute the full question examples:
-python pipeline.py competency-questions
-```
-
-After adding local source snapshots or changing candidate scope:
+Run from the repository root:
 
 ```bash
-python pipeline.py import
-python pipeline.py run
+# Current RDF, without source downloads or model calls:
+.venv/bin/python pipeline.py inventory
+.venv/bin/python pipeline.py query cq01_web_search.rq
+.venv/bin/python pipeline.py query cq06_assertion_evidence.rq --name pdf
+
+# Rebuild from the existing database and run SHACL:
+.venv/bin/python pipeline.py run --strict
+.venv/bin/python pipeline.py competency-questions
+.venv/bin/python pipeline.py ontology-check
 ```
 
-`run` does not collect sources or call an LLM. Network collection and live LLM
-extraction are explicit operations documented in the [workflow](docs/architecture/workflow.md).
-Keep API credentials in private local configuration, outside Git.
+After changing source snapshots or selection policy: run `pipeline.py import`
+first. Follow the [workflow](docs/architecture/workflow.md) for controlled refreshes.
 
-## How capabilities are produced
+## Where to work
 
-1. Detailed tasks come from preserved explicit rules and deterministic patterns
-   applied to paired descriptions and cached Skill bodies.
-2. Versioned [description rules](config/skill_capability_rules.json) propose
-   categories from the [draft fixed SKOS vocabulary](ontology/capabilities_v1.ttl).
-3. Saved validated LLM responses can add fixed-category candidates. The completed
-   EURECOM pilot covered one Skill, two chunks and six assertions; it was not a
-   full-corpus run or a semantic benchmark.
-4. Server annotations are derived from supporting assertions on exposed tools.
-5. Skills without an assertion are filtered from the query graph and reported.
-
-Quotes, sources and hashes provide traceability, not semantic approval. The
-20 SKOS categories and description patterns were prepared with AI assistance
-and still require human review. See [validation protocol](docs/validation/capability_validation.md)
-and [provenance](docs/capabilities/capability_provenance.md).
-
-## Repository map
-
-| Directory | Role |
+| Need | Entry point |
 | --- | --- |
-| `src/acg/` | Pipeline implementation, ingestion, RDF and query modules |
-| `config/` | Selection, vocabulary patterns, explicit and generated mappings |
-| `ontology/` | RDF vocabulary, draft SKOS concepts and SHACL shapes |
-| `queries/` | Canonical questions and executable SPARQL |
-| `prompts/` | Versioned LLM prompt |
-| `data/imports/` | Source snapshots and ignored full GitSkills release cache |
-| `data/raw/downloads/` | Referenced initial evidence and package cache |
-| `data/acg.sqlite3` | Single canonical working database |
-| `data/processed/` | Single generated query RDF |
-| `data/curation/` | Explicit-rule decision history and supporting snapshots |
-| `data/evaluation/` | Human review worksheets; pending judgments |
-| `reports/` | Generated results and evidence; see its index |
-| `docs/` | Current guides, latest report, reference PDFs and historical notes |
-| `tests/` | Existing automated checks and fixtures |
+| Add/merge sources | `data/imports/`, `src/acg/database.py`, `selection.py` |
+| Change capability extraction | `config/`, `ontology/capabilities_v1.ttl`, `src/acg/capabilities.py` |
+| Prepare/run LLM extraction | [LLM workflow](docs/llm/llm_workflow.md), `src/acg/llm_extraction.py` |
+| Change ontology or constraints | [Ontology guide](ontology/README.md), `ontology/` |
+| Add a question | [Canonical catalogue](queries/competency_questions.md), `queries/` |
+| Run retrieval evaluation | [Evaluation workflow](docs/evaluation/discovery_workflow.md), `src/acg/evaluation.py` |
+| Find results | [Report index](reports/README.md); current evaluation paths in `reports/evaluation/current.json` |
+| Understand cleanup | [Maintenance guide](docs/maintenance/cleanup.md) |
 
-## Results and limitations
+`data/acg.sqlite3` is the canonical working database.
+`data/processed/agent_capability_graph.ttl` is the single query graph.
+Source evidence and curation/LLM history support reproducibility; they are not
+extra runtime implementations. Collectors stay under `src/acg/ingestion/`.
 
-- [Report index](reports/README.md)
-- [Current server/tool inventory](reports/corpus/server_tools.csv)
-- [Excluded Skills](reports/corpus/excluded_skills.csv)
-- [Current query execution coverage](reports/queries/competency_coverage.csv)
-- [LLM pilot](docs/llm/llm_pilot.md)
-- [Lin's contribution](docs/lin/metadata_mapping.md)
-- [Source metadata provenance](docs/data/metadata_provenance.md)
+## Evaluation and visualization
 
-Lin's release enrichment verified 151 candidate Skills, 885 field rows and
-30 repositories before RDF filtering. Skill licenses remain separate from
-repository licenses. Full-corpus GitSkills statistics are not counts of imported
-resources. Metadata, invocation flags and tags are declarations, not runtime tests.
+```bash
+# Existing frozen 275-Skill / 55-tool snapshot; no network call:
+.venv/bin/python pipeline.py evaluate run --task-id dev-tool-web
+# Offline viewer:
+.venv/bin/python pipeline.py visualize
+.venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory reports/visualization
+```
 
-Coverage PASS concerns the retained RDF and does not hide the 23 extractor
-abstentions in the database. Some competency queries return no results because
-facts are missing. Fine action/object queries are not automatically answered by
-broad categories. Semantic review and keyword/tag/embedding baseline evaluation
-remain pending. Current identifiers are URNs; the proposed w3id prefix is not
-registered.
+Open **http://127.0.0.1:8000/graph.html**; stop the server with Ctrl+C.
+Twelve development tasks have BM25, declared-tag and manually adapted graph
+rankings. Gold relevance judgments, embedding retrieval and native
+SkillsBench/MCP-Atlas execution remain pending. Public inventories are cached at
+pinned commits; they are not execution scores.
+
+## Interpretation boundaries
+
+- SHACL checks structure and retained-resource coverage; it does not approve meaning.
+- `ontology-check` audits local vocabulary contracts, not full OWL consistency.
+- An empty SPARQL answer can reflect missing data or mapping; absence is unknown.
+- Skill license, repository license and dataset license remain distinct declarations.
+- Tags and allowed-tool declarations do not establish capability or authorization.
+- Evidence validation checks traceability; semantic review is still required.
+- Current identifiers are URNs; the proposed w3id namespace is not deployed.
+
+Details: [capability provenance](docs/capabilities/capability_provenance.md),
+[semantic review](docs/validation/capability_validation.md),
+[exclusion experiment](docs/llm/excluded_experiment.md),
+[URI design](docs/architecture/uri_design.md).

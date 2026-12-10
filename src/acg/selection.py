@@ -92,7 +92,8 @@ def load_selection(skills, originals, refresh=False):
     previous = json.loads(SELECTION.read_text()) if SELECTION.exists() else {}
     if previous.get('skill_scope') == 'all':
         original_keys = {curated_identity(r) for r in originals}
-        overlap = [r for r in skills if identity(r['repository_url'], r['skill_path']) in original_keys]
+        overlap = sorted((r for r in skills if identity(r['repository_url'], r['skill_path']) in original_keys),
+                         key=lambda r: r['skill_id'])
         selected = sorted((r for r in skills if r not in overlap),
                           key=lambda r: (r['repository_url'].casefold(), r['skill_path'], r['skill_id']))
         data = dict(previous, policy_version=2, additional_skill_count=len(selected),

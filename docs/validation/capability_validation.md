@@ -64,12 +64,14 @@ configuration and the task-oriented query set before evaluating.
 
 - Independently label the 275 candidate Skills with zero or more allowed concepts,
   or an explicit insufficient-evidence/out-of-scope state. Keep source evidence.
-- Include all 23 currently excluded Skills; exclusion is an extractor abstention,
-  not a negative gold label. Missing mappings may be recoverable.
+- Include all six currently excluded Skills and review the 17 recovered candidates.
+  Exclusion is missing supported mapping, not a negative gold label. The original
+  23-Skill LLM follow-up produced four suggestion-only results and two abstentions.
 - Have two reviewers label a shared subset independently, retain disagreements,
   measure agreement using a specified multi-label method, and adjudicate.
 - Report multi-label precision, recall and F1, per-concept support, plus extracted
-  coverage (currently 252/275 = 91.6%) and the abstention count. Coverage is not
+  coverage (currently 269/275 = 97.8%), the six exclusions and the two actual model
+  abstentions as separate measures. Coverage is not
   accuracy. State which gold labels are unknown and how they are handled.
 - For retrieval, fix tasks and expected relevant resources. Compare RDF discovery
   with keyword, declared-tag and embedding baselines on the same candidate pool;

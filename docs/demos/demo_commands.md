@@ -21,9 +21,9 @@ python pipeline.py run
 
 `run` builds the selected RDF, prints its inventory and runs SHACL. It does not
 collect new sources or call a remote LLM. Current recorded graph: 10 servers,
-55 tools, 252 Skills, 43,149 triples and 693 assertions. Counts may change after
+55 tools, 269 Skills, 43,326 triples and 719 assertions. Counts may change after
 source updates. Structural and retained-resource coverage validation pass. SQLite contains 275
-candidate Skills; 23 are excluded from RDF without supported mappings.
+candidate Skills; 6 are excluded from RDF without supported mappings.
 
 Individual stages, if explaining the pipeline step by step:
 
@@ -120,7 +120,8 @@ python pipeline.py validate --strict
 
 Exit code 0 is expected for the current graph. CQ19 returns zero rows because
 unclassified Skills are filtered out; show `reports/corpus/excluded_skills.csv`
-to demonstrate the 23 extractor abstentions.
+to demonstrate the six remaining exclusions (four suggestion-only results and
+two abstentions).
 Structural conformance does not establish human approval or runtime availability.
 
 ## 6. Capability-rule provenance
@@ -159,14 +160,17 @@ python pipeline.py extract-capabilities --run --api-format openai-chat
 python pipeline.py run
 ```
 
-The one-Skill EURECOM pilot has succeeded; full-corpus live extraction has not
-been conducted. These commands start a new live run and replace the latest
-results; they are not needed to demonstrate saved pilot evidence.
+The one-Skill EURECOM pilot and a targeted follow-up on 23 excluded Skills have
+completed; full-corpus live extraction has not been conducted. See the
+[follow-up results](../llm/excluded_experiment.md). Live commands process the
+prepared jobs and merge successful results; they are unnecessary for showing
+saved evidence and may contact the endpoint for unfinished jobs.
 
 ## 8. Report PDF
 
 ```bash
-latexmk -pdf -cd -outdir=/tmp/acg-sixth-report docs/sixth_progress_report.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error -cd -outdir=/tmp/acg-seventh-report docs/seventh_progress_report.tex
+cp /tmp/acg-seventh-report/seventh_progress_report.pdf docs/seventh_progress_report.pdf
 ```
 
 ## Files to show
@@ -179,8 +183,9 @@ latexmk -pdf -cd -outdir=/tmp/acg-sixth-report docs/sixth_progress_report.tex
 - `docs/architecture/workflow.md`: full architecture and workflow.
 - `docs/architecture/uri_design.md`: proposed HTTPS identifiers; w3id prefix not yet reserved.
 
-For a short demo, run sections 1–2, CQ01–CQ06, the body requirements helper,
-then sections 5–7. Use the complete catalogue when discussing ontology coverage.
+For today's short demo, follow the saved-evidence sequence in
+[meeting_brief.md](meeting_brief.md). Use the complete catalogue when discussing
+ontology coverage; preparation and network extraction are separate operations.
 
 ## EURECOM availability diagnostic
 
@@ -221,12 +226,37 @@ traceability, not semantic approval. The review worksheets and protocol are in
 ### Recommended five-minute sequence
 
 1. `python pipeline.py database`: distinguish all candidates from RDF resources.
-2. `python pipeline.py inventory`: show 252/252 retained Skills annotated.
+2. `python pipeline.py inventory`: show 269/269 retained Skills annotated.
 3. Run CQ01, CQ04 for `pdf`, and CQ06 for evidence.
 4. Run `skill_repository_licenses.rq`: distinguish license scopes.
 5. Run `python pipeline.py validate --strict` and show exclusions alongside PASS.
-6. Show saved pilot results and the pending semantic-review worksheets.
+6. Show the excluded-Skill experiment and the pending semantic-review worksheets.
 
 Use the existing graph for this sequence. The earlier query execution statistics
 must be refreshed with `competency-questions` after any rebuild. Empty results are
 valid and must not be presented as evidence that no source resource could answer.
+
+## Interactive RDF explorer
+
+```bash
+.venv/bin/python pipeline.py visualize
+.venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory reports/visualization
+```
+
+Open **http://127.0.0.1:8000/graph.html**. Keep the terminal open; stop with
+**Ctrl+C**. A `/favicon.ico` 404 does not affect the viewer.
+See [explorer guide](graph_visualization.md).
+
+## First discovery evaluation
+
+```bash
+# Existing frozen 330-candidate snapshot, no network/model call:
+.venv/bin/python pipeline.py evaluate run --task-id dev-tool-web
+# All twelve development tasks:
+.venv/bin/python pipeline.py evaluate run
+```
+
+Show the new run's `rankings.csv` and pending `judgments_template.csv` under
+`reports/evaluation/`. These are development outputs, not accuracy scores.
+Commit-pinned SkillsBench/MCP-Atlas inventories are already cached separately.
+See the [evaluation workflow](../evaluation/discovery_workflow.md).

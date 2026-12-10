@@ -220,7 +220,7 @@ def project(graph,db):
             graph.add((obs,ACG.hasObservedValue,Literal(encoded,datatype=RDF.JSON)))
         elif value is not None:graph.add((obs,ACG.hasObservedValue,Literal(value)))
         prop=PROPERTIES.get(field)
-        if prop:
+        if prop and not (scope=='metadata' and field in ('license','licence','skill_license','compatibility','allowed-tools','allowed_tools')):
             graph.add((obs,ACG.observedProperty,prop))
             if encoding=='json' and state=='present':
                 for item in value if isinstance(value,list) else [value]:

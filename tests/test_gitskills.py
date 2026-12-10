@@ -89,5 +89,51 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual(metrics, json.loads((output / "run_manifest.json").read_text())["computed_metrics"])
 
 
+
+from src.acg.ingestion.gitskills.value_analysis import groups
+ROOT=Path(__file__).resolve().parents[1]
+
+class ValueTests(unittest.TestCase):
+    def test_grouping(self):
+        self.assertEqual(groups('user-invocable',False),['false'])
+        self.assertEqual(groups('user-invocable','false'),['non_boolean:string'])
+        self.assertEqual(groups('tags',['PDF','pdf',' code ']),['code','pdf'])
+        self.assertEqual(groups('version','1.2.3'),['three_part_version_like'])
+        self.assertEqual(groups('version',1.2),['numeric_yaml'])
+        self.assertEqual(set(groups('allowed-tools','Bash(git status) Read')),{'shell','file_read'})
+    def test_hash_is_byte_identity(self):
+        self.assertNotEqual(blob('abc'),blob('abc\n'))
+        self.assertNotEqual(blob('abc\n'),blob('abc\r\n'))
+        self.assertEqual(blob('abc'),blob('abc'))
+
+class AggregateEvidenceTests(unittest.TestCase):
+    def test_value_counts_reconcile_with_existing_baseline(self):
+        import csv
+        from collections import Counter
+        base=ROOT/'reports/gitskills'; new=base/'values-2026-11-26'
+        def rows(p):
+            with p.open() as f:return list(csv.DictReader(f))
+        summary={(r['scope'],r['field']):int(r['present_contents']) for r in rows(new/'field_summary.csv')}
+        totals=Counter()
+        for r in rows(base/'frontmatter_fields.csv'):
+            key=(r['scope'],r['field'])
+            if key in summary:totals[key]+=int(r['unique_contents'])
+        self.assertEqual(dict(totals),summary)
+        for r in rows(new/'value_groups.csv'):
+            self.assertLessEqual(int(r['contents']),summary[(r['scope'],r['field'])])
+        m=json.loads((new/'manifest.json').read_text())
+        self.assertTrue(m['baseline_field_type_reconciliation'])
+        self.assertEqual(sum(m['parse_status'].values()),1877981)
+        self.assertEqual(m['parse_status']['hash_mismatch'],42)
+
+class ContentHashRegression(unittest.TestCase):
+    def test_hash_validation_rejects_modified_text(self):
+        from src.acg.ingestion.gitskills.parser import parse_content
+        content = '---\nname: sample\ndescription: Example\n---\nText'
+        sha = blob(content)
+        self.assertEqual(parse_content(content, sha, True)[0], 'parsed')
+        self.assertEqual(parse_content(content + '\n', sha, True)[0], 'hash_mismatch')
+        self.assertEqual(parse_content(content.replace('\n', '\r\n'), sha, True)[0], 'hash_mismatch')
+
 if __name__ == "__main__":
     unittest.main()

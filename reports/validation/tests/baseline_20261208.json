@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-08",
+  "command": ".venv/bin/python -m unittest discover -s tests -v",
+  "tests": 52,
+  "seconds": 45.703,
+  "status": "passed",
+  "targeted_query_contract_checks": 8,
+  "notes": [
+    "Offline local suite; requires local integration data.",
+    "Dependency deprecation warnings remain.",
+    "No live model or external benchmark execution."
+  ]
+}

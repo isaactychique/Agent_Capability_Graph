@@ -39,12 +39,12 @@ Import refreshes selection and verified GitSkills metadata enrichment from the
 local release cache. Build regenerates capability mappings; these are candidate
 annotations, not human approvals. No live LLM requests are required by this workflow.
 
-## Latest build
+## Historical baseline before the capability filter
 
 December 3, 2026: 275 Skills, 10 servers, 55 tools, 39,321 triples and
 229 capability assertions. Structural SHACL passes; 164 Skills remain
 unclassified. Verified release metadata covers 151 Skills, 885 field rows
-and 30 repositories. These counts describe the current local snapshot.
+and 30 repositories. These counts describe that dated snapshot.
 
 ## Capability requirement for the query graph
 
@@ -76,7 +76,7 @@ candidate corpus before this RDF filter; RDF counts describe retained resources.
 A coverage PASS after filtering describes the retained subset, not extraction
 recall over all source Skills.
 
-Latest filtered build: **252 retained Skills / 23 excluded**, 10 servers, 55 tools,
-43,149 triples, 173 capability concepts and 693 assertions. Both structural and
-retained-resource coverage SHACL pass. This supersedes the earlier unfiltered
-275-Skill snapshot above.
+Current filtered build (December 10): **269 retained Skills / six excluded**,
+10 servers, 55 tools, 43,326 triples, 173 capability concepts and 719 assertions.
+Both structural and retained-resource coverage SHACL pass. All assertions remain
+candidates. Exact current counts/hash: `reports/corpus/summary.json`.

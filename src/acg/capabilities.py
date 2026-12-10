@@ -337,6 +337,7 @@ def exclude_unclassified_skills(graph):
     removed = set(excluded)
     for skill in excluded:
         removed.update(graph.subjects(ACG.observesEntity, skill))
+        removed.update(graph.subjects(RDF.subject, skill))
         removed.update(graph.objects(skill, ACG.hasSkillFactAssertion))
     for node in removed:
         graph.remove((node,None,None))

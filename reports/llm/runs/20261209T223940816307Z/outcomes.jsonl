@@ -1,0 +1,2 @@
+{"job_id": "b24dfaf910abb8adb31a901041eea8e284d73cdae130f2142e19d3306d25a3d2", "entity": "urn:acg:metadata:skill/skl_0629b8533ef1033f913c8873", "status": "classified", "abstention_reason": "", "selected": 1, "suggestions": 0}
+{"job_id": "8fc753d481a8e44519c8eceb510533443074b21e5bfda17a4b64b6219ff3e62e", "entity": "urn:acg:metadata:skill/skl_0a8c3aaa7a2beafd5c3d06d1", "status": "suggestion_only", "abstention_reason": "No allowed concept matches procedural content generation capability.", "selected": 0, "suggestions": 1}

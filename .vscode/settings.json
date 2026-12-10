@@ -1,5 +1,27 @@
 {
     "chatgpt.openOnStartup": true,
     "chatgpt.runCodexInWindowsSubsystemForLinux": true,
-    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "files.exclude": {
+        "**/__pycache__": true,
+        ".venv": true,
+        "data/imports/gitskills_metadata_v1": true,
+        "data/raw/downloads": true,
+        "reports/history": true,
+        "reports/llm/runs": true,
+        "reports/llm/preparations": true,
+        "reports/evaluation/upstreams": true
+    },
+    "search.exclude": {
+        "**/__pycache__": true,
+        ".venv": true,
+        "data/imports": true,
+        "data/raw/downloads": true,
+        "reports/gitskills": true,
+        "reports/llm/runs": true,
+        "data/processed/*.ttl": true,
+        "reports/history": true,
+        "reports/evaluation/upstreams": true,
+        "data/evaluation/discovery/snapshot-*": true
+    }
 }

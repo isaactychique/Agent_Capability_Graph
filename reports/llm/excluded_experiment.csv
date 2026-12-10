@@ -1,0 +1,24 @@
+entity,name,validated_jobs,outcome,concepts,suggestions,abstention_reasons,review_status
+urn:acg:metadata:skill/skl_0629b8533ef1033f913c8873,install-atk,1,classified,software-development,0,,pending_human_review
+urn:acg:metadata:skill/skl_0a8c3aaa7a2beafd5c3d06d1,zero-wfc,1,suggestion_only,,1,No allowed concept matches procedural content generation capability.,pending_human_review
+urn:acg:metadata:skill/skl_1af6a564294dd5e861e3c925,wiki-llms-txt,1,classified,file-management ; writing,0,,pending_human_review
+urn:acg:metadata:skill/skl_367ebda4dc942a585eb33cd5,google-ads-campaigns,1,classified,information-retrieval,1,,pending_human_review
+urn:acg:metadata:skill/skl_3875a62f895cd0e2e81e54da,mandatsperspektive-quellenkarte,1,classified,reasoning-planning,0,,pending_human_review
+urn:acg:metadata:skill/skl_486f3e775c761ba1984d1a3f,act,1,classified,software-testing,0,,pending_human_review
+urn:acg:metadata:skill/skl_4e446f4344c14a6fd0a05af5,convex-quickstart,1,classified,software-development,0,,pending_human_review
+urn:acg:metadata:skill/skl_4f8d9719fbbdd3f29b5497a8,wiki-architect,1,classified,code-quality ; writing,0,,pending_human_review
+urn:acg:metadata:skill/skl_581c95c0a40bf144c949eab9,csj-reproducibility,1,suggestion_only,,1,No vocabulary concept matches experiment reproducibility support.,pending_human_review
+urn:acg:metadata:skill/skl_613c80ce0eba9d9584ae16b4,era-guide,1,abstained,,0,Japanese description of a usage guide for e-Rad system; no capability in the vocabulary is directly supported by the text.,pending_human_review
+urn:acg:metadata:skill/skl_6b22daca566ad85b857079a7,aarch64-docker-dev,1,classified,software-development,0,,pending_human_review
+urn:acg:metadata:skill/skl_97d1009b9a7436fa6dd5b1ac,schriftliche-beschlussfassung,1,classified,information-retrieval ; writing,0,,pending_human_review
+urn:acg:metadata:skill/skl_9a1909e129974f5d1a395981,template-skill,1,abstained,,0,Placeholder template; no supported capability.,pending_human_review
+urn:acg:metadata:skill/skl_9a1f71d8f4cc4457ee2dcb0c,specialist-jira-analyst,1,suggestion_only,,1,"JIRA issue analysis does not map to any allowed concept; version-control covers Git issues, not JIRA analysis.",pending_human_review
+urn:acg:metadata:skill/skl_ad847a975c845179dc76fd95,wiki-researcher,1,classified,code-quality ; information-retrieval ; version-control,0,,pending_human_review
+urn:acg:metadata:skill/skl_b5f766d06bc71d88ed9d027d,wiki-vitepress,1,classified,software-development,0,,pending_human_review
+urn:acg:metadata:skill/skl_d7ed64abe6a74869ef4b21b0,refactoring-code,1,classified,code-quality,0,,pending_human_review
+urn:acg:metadata:skill/skl_dbcdd0584a99c17a4e5720ac,wiki-onboarding,2,classified,version-control ; writing,0,,pending_human_review
+urn:acg:metadata:skill/skl_e2d8c118b902c41c36b68610,using-memory,1,classified,knowledge-management,0,,pending_human_review
+urn:acg:metadata:skill/skl_e39ef2fce241f11598c1ecfe,defi-amm-security,1,suggestion_only,,1,Smart contract security audit patterns are not covered by the fixed vocabulary.,pending_human_review
+urn:acg:metadata:skill/skl_e41a9a646c50bd2c6df784b9,wiki-qa,1,classified,file-management ; information-retrieval ; version-control,0,,pending_human_review
+urn:acg:metadata:skill/skl_e93fa82336d37dc013c88d4b,commit-message-guidelines,1,classified,version-control,0,,pending_human_review
+urn:acg:metadata:skill/skl_eac64b133ac51ff2eb54857e,doc-enforce-truth,1,classified,code-quality,0,,pending_human_review

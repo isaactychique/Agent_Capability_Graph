@@ -1,0 +1,10 @@
+{
+  "graph_sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+  "coverage_sha256": "f07a10da5d55537a5faa1267e9733bbd064a5e970e1d5dccd6a234823f03dd79",
+  "zero_result_executions": 7,
+  "excluded_without_saved_llm_request": 0,
+  "suggestions": 5,
+  "known_authentication_values": [
+    "unknown"
+  ]
+}

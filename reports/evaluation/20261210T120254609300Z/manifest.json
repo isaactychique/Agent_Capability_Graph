@@ -1,0 +1,16 @@
+{
+  "snapshot": "/home/dakiotychique17/EURECOM_PROJECT/Agent_Capability_Graph/data/evaluation/discovery/snapshot-v2",
+  "snapshot_manifest_sha256": "34eef4a0db8ccde99526754b5ed45e8ae80ef7b5b8b62e0d8e49805077af30ef",
+  "candidate_sha256": "88dc29030d58803b94b6ca7c1da0c4be3f9879a66726655bb190e8407ec2cd54",
+  "tasks_sha256": "4f46fbb7b9576b2beb0e8b1a4e98f84c8a1b304c5745960a1c74f25128fd276a",
+  "rankings_sha256": "e991b6bcd40e44fcbf3acd11e5f8699ae345eee608f9fc9ed5439ef1c1fba6e0",
+  "implementation_sha256": "7ed050c91039bb9e20fa903ba836dcc18775cc2fd814efdc2d989a99b94781cd",
+  "tasks": 12,
+  "methods": [
+    "bm25",
+    "declared_tags",
+    "graph_manual_intent"
+  ],
+  "judgment_status": "pending; no semantic metrics computed",
+  "comparison": "BM25 common-text versus enriched graph with manual intent; not a controlled same-information study"
+}

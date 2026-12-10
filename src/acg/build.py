@@ -71,6 +71,8 @@ def build(refresh=False):
         project(graph, db)
         from .gitskills_release import project as project_release
         project_release(graph, db)
+    from .standard_properties import migrate_standard_properties
+    migrated_standard = migrate_standard_properties(graph)
     generate_mappings()
     enrich_capabilities(graph, records, chosen, mapping)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -99,6 +101,7 @@ def build(refresh=False):
                'selected_metadata_servers': len(servers), 'metadata_tools': len(tools),
                'merged_servers': sum(1 for r in merge_rows if r[0]=='server' and r[1]!=r[2]),
                'merged_tools': sum(1 for r in merge_rows if r[0]=='tool' and r[1]!=r[2])}
+    summary['standard_observations_migrated'] = migrated_standard
     summary['skill_scope'] = selection.get('skill_scope', 'sample')
     summary['require_skill_capability'] = selection.get('require_skill_capability', False)
     with connect() as db:

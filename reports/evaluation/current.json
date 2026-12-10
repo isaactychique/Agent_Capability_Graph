@@ -1,0 +1,14 @@
+{
+  "development-all": {
+    "directory": "reports/evaluation/20261210T120254609300Z",
+    "tasks": 12,
+    "snapshot": "/home/dakiotychique17/EURECOM_PROJECT/Agent_Capability_Graph/data/evaluation/discovery/snapshot-v2",
+    "judgment_status": "pending"
+  },
+  "dev-tool-web": {
+    "directory": "reports/evaluation/20261210T120559818989Z",
+    "tasks": 1,
+    "snapshot": "/home/dakiotychique17/EURECOM_PROJECT/Agent_Capability_Graph/data/evaluation/discovery/snapshot-v2",
+    "judgment_status": "pending"
+  }
+}

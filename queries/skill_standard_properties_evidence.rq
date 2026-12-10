@@ -1,0 +1,12 @@
+PREFIX acg: <urn:acg:ontology:>
+PREFIX schema: <https://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?skill ?name ?property ?value ?source ?url ?field ?basis WHERE {
+ ?statement a acg:SkillPropertyStatement ; rdf:subject ?skill ;
+            rdf:predicate ?property ; rdf:object ?value ; prov:wasDerivedFrom ?source .
+ ?skill a acg:AgentSkill ; schema:name ?name ; ?property ?value .
+ ?source schema:url ?url .
+ OPTIONAL { ?statement acg:sourceField ?field }
+ OPTIONAL { ?statement acg:declarationBasis ?basis }
+} ORDER BY ?name ?property ?value ?url

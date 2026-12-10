@@ -1,0 +1,19 @@
+{
+  "standard_generic_observations_remaining": 0,
+  "property_statements": 595,
+  "statement_without_direct_triple": [],
+  "direct_property_counts": {
+    "https://schema.org/license": {
+      "skills": 219,
+      "skill_values": 219
+    },
+    "urn:acg:ontology:compatibility": {
+      "skills": 5,
+      "skill_values": 5
+    },
+    "urn:acg:ontology:allowedTool": {
+      "skills": 3,
+      "skill_values": 19
+    }
+  }
+}

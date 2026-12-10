@@ -1,0 +1,48 @@
+{
+  "date_utc": "2026-12-10T12:32:15.129407+00:00",
+  "python": "3.10.12",
+  "stages": [
+    {
+      "stage": "unittest",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 78.222,
+      "log": "reports/validation/tests/20261210T123052983193Z/unittest.log",
+      "tests_run": 52,
+      "unittest_seconds": 75.591,
+      "outcome": "OK"
+    },
+    {
+      "stage": "query_contracts",
+      "command": [
+        ".venv/bin/python",
+        "tests/check_query_contracts.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.901,
+      "log": "reports/validation/tests/20261210T123052983193Z/query_contracts.log",
+      "checks_passed": 8
+    }
+  ],
+  "inputs_sha256_before": {
+    "data/processed/agent_capability_graph.ttl": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "data/acg.sqlite3": "0f72dd273a7ea6241cdc79bccc004c3499a26b4a1e77adb7864662b8023b5b8c",
+    "config/corpus_selection.json": "91cd48a8442e98ec48fda64eab95d7b88a2466fd23a09a77e432b0eeca576b59"
+  },
+  "inputs_sha256_after": {
+    "data/processed/agent_capability_graph.ttl": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "data/acg.sqlite3": "0f72dd273a7ea6241cdc79bccc004c3499a26b4a1e77adb7864662b8023b5b8c",
+    "config/corpus_selection.json": "91cd48a8442e98ec48fda64eab95d7b88a2466fd23a09a77e432b0eeca576b59"
+  },
+  "canonical_inputs_unchanged": true,
+  "scope": "Existing unittest discovery and synthetic query-contract checks. No live LLM or external benchmark execution.",
+  "all_passed": true
+}

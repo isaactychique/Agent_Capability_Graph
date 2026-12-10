@@ -1,0 +1,52 @@
+{
+  "groups": [
+    {
+      "directory": "src",
+      "files": 66,
+      "bytes": 442726
+    },
+    {
+      "directory": "docs",
+      "files": 38,
+      "bytes": 1228889
+    },
+    {
+      "directory": "queries",
+      "files": 43,
+      "bytes": 48371
+    },
+    {
+      "directory": "config",
+      "files": 6,
+      "bytes": 335353
+    },
+    {
+      "directory": "tests",
+      "files": 10,
+      "bytes": 41552
+    },
+    {
+      "directory": "reports",
+      "files": 125,
+      "bytes": 13326465
+    },
+    {
+      "directory": "data",
+      "files": 741,
+      "bytes": 786314707
+    },
+    {
+      "directory": ".venv",
+      "files": 2530,
+      "bytes": 123676064
+    },
+    {
+      "directory": ".git",
+      "files": 3867,
+      "bytes": 39112694
+    }
+  ],
+  "python_modules": 42,
+  "python_lines": 5478,
+  "note": "Includes source and generated files; function counts and lines are navigation signals, not measured complexity."
+}

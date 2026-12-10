@@ -1,0 +1,22 @@
+{
+  "repository": "benchflow-ai/skillsbench",
+  "commit": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+  "fetched_at": "2026-12-10T11:59:00.069713+00:00",
+  "artifacts": {
+    "README.md": {
+      "url": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/README.md",
+      "sha256": "03286a28cc6aa1d5161862441bacef030b17b620631e990e8a5bbb1e8b72f325"
+    },
+    "LICENSE": {
+      "url": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "tasks/offer-letter-generator/task.md": {
+      "url": "https://github.com/benchflow-ai/skillsbench/blob/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/task.md",
+      "sha256": "a3ce086d3b605fcb45cfe553b31ce45071d95047ba839c6a67add358a40cb772"
+    }
+  },
+  "inventory_sha256": "3131551b9fa0055caf78bd18bf53af4eaa55c7d619f0dd70bfd51838f75380af",
+  "execution_status": "not_run",
+  "identity_mapping_status": "unverified; path/name similarity is not equivalence"
+}

@@ -32,3 +32,9 @@ data/imports/gitskills_metadata_v1/
 *.log
 *.out
 *.synctex.gz
+
+# Generated offline graph explorer
+reports/visualization/
+
+# Runtime extraction lock
+reports/llm/.extraction.lock

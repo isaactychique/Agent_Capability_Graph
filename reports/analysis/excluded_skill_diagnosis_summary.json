@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-08",
+  "excluded": 23,
+  "with_description": 23,
+  "with_full_body": 8,
+  "without_full_body": 15,
+  "suspected_primary_causes": {
+    "likely_lexical_recall_gap": 15,
+    "possible_vocabulary_scope_gap": 2,
+    "language_and_possible_scope_gap": 5,
+    "placeholder_no_usable_task": 1
+  },
+  "rules_sha256": "7fa1c8fc33ad00aade702603ff0b24ec19633e38257b6e15074d49d7104398a8",
+  "exclusions_sha256": "0e7e1cb7e99843deb3a3a2912cbde87c550234f38d508d7e8e8dc4ca79b61559",
+  "note": "Diagnostic hypotheses, not accepted category assignments. No LLM call, rule modification, or graph change."
+}

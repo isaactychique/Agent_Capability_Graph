@@ -27,8 +27,27 @@ def main():
     mode.add_argument('--run', action='store_true')
     mode.add_argument('--check', action='store_true', help='Check accessible models without generating text')
     extraction.add_argument('--api-format', choices=['openai-chat'])
-    extraction.add_argument('--limit', type=int)
+    extraction.add_argument('--limit', type=int, help='Maximum Skills when preparing')
+    extraction.add_argument('--evidence', choices=['auto','description'], default='auto', help='Evidence policy for prepared jobs')
+    extraction.add_argument('--excluded', action='store_true', help='Prepare only currently excluded Skills')
+    extraction.add_argument('--name', action='append', help='Exact unique Skill name to prepare; repeatable')
+    extraction.add_argument('--entity', action='append', help='Canonical Skill identifier to prepare; repeatable')
+    extraction.add_argument('--force', action='store_true', help='Rerun cached jobs; replace their active result only on success')
+    extraction.add_argument('--max-jobs', type=int, help='Maximum new requests in this execution')
     commands.add_parser('competency-questions', help='Record execution coverage for the atomic competency catalogue')
+    viewer = commands.add_parser('visualize', help='Export a self-contained offline RDF explorer')
+    viewer.add_argument('--output', type=Path)
+    bench = commands.add_parser('benchmark', help='Measure offline pipeline stages and inventory repository files')
+    bench.add_argument('--repetitions', type=int, default=1)
+    evaluation = commands.add_parser('evaluate', help='Frozen discovery benchmark and public SkillsBench/MCP-Atlas inventory')
+    evaluation.add_argument('operation', choices=['prepare','run','score','fetch-upstreams'])
+    evaluation.add_argument('--snapshot', type=Path, default=Path('data/evaluation/discovery/snapshot-v2'))
+    evaluation.add_argument('--tasks', type=Path, default=Path('data/evaluation/discovery/tasks.dev.json'))
+    evaluation.add_argument('--run-dir', type=Path)
+    evaluation.add_argument('--judgments', type=Path)
+    evaluation.add_argument('--task-id', action='append', help='Select development tasks for evaluate run; repeatable')
+    commands.add_parser('analyze', help='Audit unanswered questions and saved LLM exclusions/suggestions offline')
+    commands.add_parser('ontology-check', help='Audit ontology terms, data types, fixed SKOS and direct-property provenance')
     commands.add_parser('vocabulary', help='Export proposals clustering legacy tasks into the fixed SKOS v1 vocabulary')
     commands.add_parser('mappings', help='Refresh capability proposals from the entire database')
     commands.add_parser('database', help='Show counts for the single database and selected sample')
@@ -40,6 +59,22 @@ def main():
     collect_parser.add_argument('--registry-pages', type=int, default=5)
     collect_parser.add_argument('--limit', type=int, help='Maximum pinned Skill documents to collect')
     args = parser.parse_args()
+    if args.action == 'ontology-check':
+        from .validation import ontology_check
+        raise SystemExit(0 if ontology_check() else 1)
+    if args.action == 'evaluate':
+        from . import evaluation
+        if args.operation == 'prepare':
+            evaluation.prepare(args.snapshot)
+        elif args.operation == 'run':
+            evaluation.run(args.snapshot, args.tasks, args.task_id)
+        elif args.operation == 'score':
+            if not args.run_dir or not args.judgments:
+                parser.error('evaluate score requires --run-dir and --judgments')
+            evaluation.score(args.run_dir, args.judgments)
+        else:
+            evaluation.fetch_upstreams()
+        return
     if args.action == 'overrides':
         from . import override_history as history
         if args.operation == 'propose':
@@ -54,17 +89,33 @@ def main():
         return
     if args.action == 'extract-capabilities':
         from .llm_extraction import prepare, extract, check_connection
+        if (args.excluded or args.name or args.entity or args.limit is not None or args.evidence!='auto') and not args.prepare:
+            parser.error('Skill selectors and --limit require --prepare')
+        if (args.force or args.max_jobs is not None) and not args.run:
+            parser.error('--force and --max-jobs require --run')
         if args.check:
             raise SystemExit(0 if check_connection() else 1)
         if args.prepare:
-            prepare(args.limit)
+            prepare(args.limit,excluded=args.excluded,names=args.name,entity_ids=args.entity,evidence=args.evidence)
         else:
             if not args.api_format: parser.error('--api-format is required for a live run')
-            extract(args.api_format)
+            extract(args.api_format,force=args.force,max_jobs=args.max_jobs)
         return
     if args.action == 'competency-questions':
         from .query import competency_report
         competency_report()
+        return
+    if args.action == 'visualize':
+        from .visualization import export
+        export(args.output)
+        return
+    if args.action == 'benchmark':
+        from .benchmark import benchmark
+        benchmark(args.repetitions)
+        return
+    if args.action == 'analyze':
+        from .analysis import analyze
+        analyze()
         return
     if args.action == 'vocabulary':
         from .vocabulary import cluster_capabilities

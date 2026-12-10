@@ -1,139 +1,249 @@
-# Meeting briefing — December 3, 2026
+# Meeting briefing December 10 2026
 
-## Short progress update (first person)
+Updated after today's cleanup, ontology audit and complete existing test run.
+Presentation language: English. Use saved artifacts for the demonstration.
 
-I expanded the extraction scope to all 275 canonical Skills in the single SQLite
-database. The query RDF now retains 252 Skills with capability assertions and
-excludes 23 without supported mappings. These excluded Skills remain in SQLite
-and are listed in `reports/corpus/excluded_skills.csv` for later work.
+## Opening update in the first person
 
-The graph contains 10 MCP servers, 55 tools, 43,149 triples and 693 capability
-assertions. New versioned rules select fixed SKOS categories from source-paired
-descriptions, preserving quotes, offsets, source hashes and rule hashes. These
-are lexical candidates, not new LLM results or human approvals. Both structural
-SHACL and coverage over the retained graph pass; filtering is not evidence of
-complete extraction recall over the database.
+> I completed the LLM analysis of the 23 previously excluded Skills. Seventeen
+> now have technically validated candidate classifications, four produced only
+> suggestions and two abstained. I preserved the original pilot, added durable
+> merging and resumable execution, and kept rejected responses in the run history.
+> The graph now retains 269 of the 275 candidate Skills. Human semantic review
+> remains pending; I am not interpreting these counts as classification accuracy.
+>
+> Today I also executed three discovery methods on twelve development tasks,
+> using a frozen corpus of 275 Skills and 55 tools. I cached versioned public
+> inventories for SkillsBench and MCP-Atlas. Relevance judgments and native
+> external task execution remain pending.
+>
+> I also simplified project navigation, corrected shared-property domains in
+> ontology v0.2.0 and strengthened SHACL. After these changes, the 52 existing
+> tests and eight additional query-contract checks passed. The ontology audit
+> reports no errors or warnings. The RDF, database and selection hashes stayed
+> unchanged during testing.
 
-Lin's release enrichment now verifies 151 candidate Skills, importing 885 fields
-and 30 repositories before RDF filtering. Repository licenses stay separate
-from Skill licenses. Import and matching reports describe the candidate corpus;
-SPARQL sees only the retained graph.
+## Three messages to emphasize
 
-Following Raphael's feedback, I separated minimal query answers from their
-explanations. CQ01 now returns tools without requiring an MCP server or source
-URL. I reviewed all 27 atomic questions and recorded 32 example executions, plus
-targeted contract checks from earlier work. I reran all 32 query executions and
-strict SHACL validation on the current graph; both completed successfully. These
-checks establish executability and structure, not retrieval accuracy.
+1. **The graph is operational and traceable:** direct standard properties,
+   source-backed capability candidates, SHACL and executable competency questions.
+2. **Exclusions have been investigated:** the original 23 cases yielded 17
+   classifications, four suggestion-only results and two abstentions; review is pending.
+3. **Evaluation now has executable infrastructure:** frozen candidates, development
+   rankings and versioned public inventories; effectiveness is not measured yet.
 
-The fixed SKOS vocabulary contains 20 draft concepts. The grouping still has
-23 ambiguous cases and 18 unmatched cases, so I need joint review before treating
-it as an approved vocabulary.
+## What changed since the previous meeting
 
-After EURECOM group access was enabled, I completed a first live pilot on
-azure-cosmos-db-py. Two responses selected database management, software
-development and software testing, with six candidate assertions across the two
-chunks. I preserved earlier timeouts and offset-validation failures. Exact quote
-positions are now resolved by Python with a complete correction record. The
-rebuilt RDF passes structural SHACL. This is a technical success on one Skill;
-human review and a varied evaluation sample remain necessary.
+| Requested action | Implemented result | Remaining decision/work |
+| --- | --- | --- |
+| Explain exclusions | Per-Skill diagnosis followed by live extraction on the original 23 | Review proposals and evidence; six remain excluded |
+| Analyze LLM suggestions | Five source-backed suggestions exported for review | Add, broaden, map to an existing concept, or keep out of scope |
+| Direct license/compatibility/allowed-tools | Direct discovery queries and source-linked statements; legacy cleanup completed | Agree interpretation/normalization, not legal or permission verification |
+| Classify unanswered questions | Seven empty executions classified; all relevant predicates exist | Acquire missing source inventories and improve authentication mapping |
+| Evaluation with SkillsBench/MCP-Atlas | Frozen development corpus and three rankers implemented; public inventories cached at pinned commits | Adjudicate gold judgments, add embeddings/controlled conditions and verify native resource overlap |
+| Keywords/tags | Existing declarations retained separately from capabilities | Lin's cleaned tag rules and expanded tool collection |
+| Maintainability and ontology | Three-entry reading path, shared query parameter renderer, preliminary-run archive and ontology v0.2.0 audit | Human vocabulary review and runtime performance profiling remain separate |
+| Regression checks after cleanup | 52 existing tests + eight targeted query-contract checks passed on December 10 | Dedicated evaluator tests and semantic gold judgments still needed |
 
-## Five-minute demo
+## Current snapshot
 
-Run from the repository root:
+The graph has **43,326 triples**. Use `reports/corpus/summary.json` for its hash and
+`reports/analysis/standard_properties_audit.json` for migration consistency.
+The current graph contains 10 servers, 55 tools, 269 Skills and 719 capability
+assertions, all candidates. Six Skills remain outside the query RDF but stay in
+SQLite. The fixed scheme has 20 top concepts and no broader/narrower hierarchy.
+The graph combines 154 detailed legacy concepts with 19 selected fixed concepts.
+
+Standard properties are recorded for 219 Skills with a license, five with
+compatibility and three with allowed-tool declarations (19 values). These are
+distinct Skill counts, not query bindings or verified legal/environment facts.
+All 595 source-linked property statements have a corresponding direct triple;
+no generic top-level standard-field observation remains on a Skill.
+
+The 27 atomic competency questions have 32 parameterized executions. The latest
+coverage report distinguishes 25 executions with bindings and seven empty ones.
+Structural and retained-resource coverage SHACL pass. No result is presented as
+a human-approved capability or a runtime test of an MCP server.
+
+## Quality checks completed today
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Existing test suite | 52 passed; 78.222 s command wall time, 75.591 s reported by unittest | [Test summary](../../reports/validation/tests_summary.json) |
+| Additional query contracts | Eight passed; numbered-query ACG terms declared | [Contract checks](../../reports/queries/contract_checks.json) |
+| Ontology contract | v0.2.0; zero errors/warnings; 22 classes, 96 properties, 20 fixed concepts | [Ontology audit](../../reports/validation/ontology/summary.json) |
+| SHACL structure and retained-resource coverage | PASS / PASS | [Structure](../../reports/validation/unified/report.txt), [coverage](../../reports/validation/unified/coverage.txt) |
+| Competency execution | 32 executions; zero errors; 25 nonempty, seven empty | [Coverage CSV](../../reports/queries/competency_coverage.csv) |
+| Test side effects | RDF, SQLite and selection configuration unchanged | Before/after hashes in the test summary |
+
+The existing suite includes local integration checks and synthetic fixtures;
+it is not a dedicated unit suite for the new retrieval evaluator. The audit is
+not a full OWL consistency proof. None of these checks measures semantic accuracy,
+live server availability or external task success. RDFLib deprecation warnings
+appeared without test failures.
+
+## Explain the ontology and cleanup changes
+
+- I removed overly restrictive domains from `basedOnSource`, `observesEntity`
+  and `skillPath`: these properties are shared by multiple resource types, and
+  their former domains could infer unintended classes. SHACL now checks the
+  intended subject alternatives.
+- I aligned `repositoryUrl` with its recorded string values. Standard Skill
+  declarations also have explicit string constraints.
+- I shortened the entry guides to architecture → workflow → code map, and
+  consolidated SPARQL parameter rendering in one implementation.
+- I archived four unreviewed preliminary runs and snapshot-v1: 18 files, verified
+  by hash before removing their expanded copies. The two current runs and all
+  source/LLM/curation evidence remain available. No runtime speedup is claimed.
+
+Details: [ontology guide](../../ontology/README.md),
+[cleanup manifest](../../reports/maintenance/cleanup.json),
+[current evaluation index](../../reports/evaluation/current.json).
+
+## What the exclusion experiment actually established
+
+| Result on the original 23 Skills | Count | Interpretation |
+| --- | ---: | --- |
+| Existing category selected | 17 | Model candidate, exact source evidence checked |
+| Suggestions only | 4 | Vocabulary scope question; no automatic category creation |
+| Abstention without suggestion | 2 | Placeholder or insufficiently specific allowed-category evidence |
+
+The suggestions concern procedural generation, advertising campaign management,
+experiment reproducibility, issue tracking analysis and smart-contract security
+auditing. One classified Skill also supplied a suggestion: five suggestions do
+not mean five suggestion-only Skills.
+
+Remaining excluded: `zero-wfc`, `csj-reproducibility`, `era-guide`,
+`template-skill`, `specialist-jira-analyst`, `defi-amm-security`.
+
+`wiki-architect` failed exact-quote validation twice on the full body. A separate
+request on its recorded description succeeded. Rejected outputs were not repaired
+or silently accepted. The initial pilot remains preserved with its original
+archived prompt, which differs from the current prompt.
+
+## Eight-minute demonstration
+
+Run from the repository root; no API call is needed.
 
 ```bash
-source .venv/bin/activate
+# 1. Candidate versus retained corpus (one minute)
+.venv/bin/python pipeline.py database
+.venv/bin/python pipeline.py inventory
 
-# 1. Selected graph and candidate/reviewed counts
-python pipeline.py inventory
+# 2. Minimal answer followed by its evidence (one minute)
+.venv/bin/python pipeline.py query cq01_web_search.rq
+.venv/bin/python pipeline.py query cq06_assertion_evidence.rq --name brave_web_search
 
-# 2. Minimal answer after Raphael's feedback
-python pipeline.py query cq01_web_search.rq
+# 3. Recovered Skill and LLM-specific evidence (one minute)
+.venv/bin/python pipeline.py query llm_capability_evidence.rq --name refactoring-code
 
-# 3. Separate explanation; server/source fields are optional
-python pipeline.py query tools_for_web_search.rq
+# 4. Direct properties and independent provenance (one minute)
+.venv/bin/python pipeline.py query cq18_compatibility.rq
+.venv/bin/python pipeline.py query cq12b_skill_allowed_tools.rq
+# Open skill_standard_properties_evidence.rq in the editor to explain provenance.
+# Its complete output is long; keep it outside this short demonstration.
 
-# 4. Skill licenses versus repository snapshot licenses
-python pipeline.py query skill_repository_licenses.rq
+# 5. Explain an empty result and current technical checks (one minute)
+.venv/bin/python pipeline.py query cq08_tool_outputs.rq
+.venv/bin/python pipeline.py ontology-check
+.venv/bin/python pipeline.py validate --strict
 
-# Source-declared metadata now represented in RDF
-python pipeline.py query cq22_skill_authors.rq
-python pipeline.py query cq24_skill_argument_hints.rq
-python pipeline.py query metadata_evidence.rq --field version
-
-# 5. All formulations and targeted query contracts
-python pipeline.py competency-questions
-python tests/check_query_contracts.py
-
-# 6. Structural report and known coverage warning
-cat reports/validation/unified/report.txt
-cat reports/validation/unified/coverage.txt
-
-# 7. Live-pilot result already integrated (no new model call)
-python pipeline.py query llm_capability_evidence.rq --name azure-cosmos-db-py
-
-# Optional: current model listing; no text generation or RDF changes
-python pipeline.py extract-capabilities --check
+# 6. Locate the saved evaluation runs (one minute)
+cat reports/evaluation/current.json
 ```
 
-The last command exits with status 1 if the configured model is not listed.
-That is an explicit availability diagnostic, not a failed RDF build. Do not run
-live extraction repeatedly while the model remains unavailable. Metadata output
-can be lengthy; focus on one or two source-backed examples during the demo.
+Then open the saved Web-search `rankings.csv` and pending worksheet, followed by
+`suggestions_review.csv` and `competency_gaps.csv`, for decisions (two minutes).
+Show the saved test summary; rerunning the 78-second suite during the demo is
+unnecessary. Keep the two `wiki-architect` saved assertions as a backup example.
 
-## Evidence to show
+Optional viewer, in a separate terminal:
 
-| Topic | Artifact | Interpretation |
+```bash
+.venv/bin/python pipeline.py visualize
+.venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory reports/visualization
+```
+
+Open `http://127.0.0.1:8000/graph.html`. Inspect Brave and `refactoring-code`.
+Ctrl+C stops the server. A favicon 404 is harmless.
+
+## Decisions to request during the meeting
+
+1. **Vocabulary scope:** which of the five suggestions belong in this project's
+   domain? Clarify existing concept scopes before automatically adding categories.
+2. **Meaning of capability:** should setup operations such as reading a Git remote
+   count, or should discovery classify the primary task? This affects wiki labels.
+3. **Review process:** assign Isaac/Lin a fixed sample, include disagreements and
+   excluded resources, and record decisions before a vocabulary version freeze.
+4. **Evaluation:** review the twelve proposed development tasks, start independent
+   judgments with the 55-tool Web-search exercise, then design the held-out set.
+   Agree equal-information conditions before comparing retrieval effectiveness.
+5. **Lin's handoff:** confirm the location/schema of the expanded MCP tools and
+   reviewed tag-splitting rules before scheduling a new canonical import.
+
+## Evaluation update: December 10
+
+| Deliverable | Current evidence | Interpretation |
 | --- | --- | --- |
-| Question/query alignment | `docs/validation/query_semantics_review.md` | All 27 formulations, output columns, predicates and limitations |
-| Query executions | `reports/queries/competency_coverage.csv` | 32 examples; row counts are not accuracy |
-| Synthetic cases | `reports/queries/contract_checks.json` | Targeted failure modes, not a gold relevance set |
-| Ontology declarations | `reports/queries/ontology_alignment.json` | No undeclared ACG terms; not full semantic validation |
-| Metadata provenance | `docs/data/metadata_provenance.md`, `reports/metadata/summary.json` | Source declarations, not inferred capabilities |
-| SKOS grouping | `ontology/capabilities_v1.ttl`, `reports/vocabulary/legacy_clusters.csv` | 20 draft concepts; no automatic equivalence approval |
-| EURECOM availability | `reports/llm/connection_check.json` | Current model listing and separately retained earlier completion diagnostic |
+| Frozen candidate pool | `data/evaluation/discovery/snapshot-v2/` | 275 Skills + 55 tools; six excluded Skills remain in the denominator |
+| Development retrieval | `reports/evaluation/20261210T120254609300Z/` | 12 tasks; BM25, declared tags, graph with manual intent; 2,420 pending task/resource judgments |
+| Small first review | `reports/evaluation/20261210T120559818989Z/` | One Web-search task; 55 pending tool judgments with descriptions and sources |
+| SkillsBench inventory | Commit `c4fd665ad7221c9071263668fd77adf6ad3703d7` | 87 task-definition paths, 232 bundled Skill paths; no deduplication claim |
+| MCP-Atlas inventory | Commit `a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16` | 36 server declarations; task dataset and live tool schemas not imported |
 
-## Decisions and questions for the meeting
+The graph has richer evidence than the BM25 text condition and receives manual
+intents. No automatic natural-language-to-query performance is measured. Only
+one candidate has declared tags, so sparse tag results cannot establish that
+tag retrieval is ineffective. Embeddings and controlled ablations remain pending.
 
-1. **Pilot review:** do the six evidence passages support the three categories?
-   Confirm the next varied sample and use of low reasoning effort before scaling.
-2. **CQ01 scope:** do we retain the lexical `search` plus `web` object filter,
-   or require a controlled task concept that explicitly distinguishes general
-   Web search from restricted collections?
-3. **Fixed vocabulary:** agree concept scope and review ambiguous/unmatched
-   groupings. The coarse LLM categories do not automatically preserve every
-   action/object distinction needed by the discovery questions.
-4. **Evaluation:** choose a small fixed set of task queries and manually judged
-   expected resource identities, then compare graph, keyword, tag and embedding
-   retrieval on the same corpus. No benchmark scores are available yet.
-5. **URI publication:** confirm the namespace request and hosting; current URNs
-   remain provisional and the proposed w3id prefix is not reserved.
+The scoring command requires adjudicated relevance judgments with sources.
+Rankings are not precision/recall scores. The existing 52-test suite passed today;
+dedicated tests for this new evaluator and native external harnesses remain pending.
 
-## Boundaries to state clearly
+Optional saved-result demo (one minute): show `rankings.csv`, then
+`judgments_template.csv` in the small review folder. To generate another local
+run without a model call:
 
-- No current capability assertion is human-reviewed. Source metadata declarations
-  are not capability approvals.
-- `template-skill` remains unclassified because its description is a placeholder.
-- The release now contributes a tags declaration and a user-invocable declaration
-  for matched sources. Missing fields are still not filled by inference.
-- Source-key presence is different from real-world functionality or permissions.
-- The current changes are local and uncommitted; do not claim the corrected
-  query is already the version visible on GitHub.
-- This pilot is a successful extraction on one Skill, not a validated general classifier.
+```bash
+.venv/bin/python pipeline.py evaluate run --task-id dev-tool-web
+```
 
-## Next working sequence
+## Seven empty executions
 
-Review the completed one-Skill pilot, then expand to a varied sample.
-Review the vocabulary and freeze evaluation judgments before a full campaign.
-Publishing the current local adjustments remains a separate Git step.
+| Query | Cause/action |
+| --- | --- |
+| CQ08 output schemas | Source data missing; collect exposed schemas |
+| CQ09 resources | No collected resources/list inventory |
+| CQ10 prompts | No collected prompts/list inventory |
+| CQ12 authentication | Existing signals are unknown/assertion-level; explicit requirements needed |
+| CQ13 risks | No source-backed risk signal data |
+| CQ19 unclassified retained resources | Expected after filtering; inspect SQLite and exclusions |
+| CQ23 disable-model-invocation | No explicit declaration; absence does not mean false |
 
-## Semantic review material
+## Files to keep open
 
-The vocabulary and 20 description rules require validation. See
-[protocol](../validation/capability_validation.md),
-[vocabulary worksheet](../../data/evaluation/capability_vocabulary_review.csv) and
-[rule worksheet](../../data/evaluation/skill_capability_rule_review.csv). All decisions
-are pending; editing these worksheets does not automatically alter the pipeline.
+- `reports/corpus/summary.json` and `reports/queries/competency_coverage.csv`.
+- `reports/llm/excluded_experiment.csv`, `suggestions_review.csv`.
+- `reports/analysis/competency_gaps.csv`, `standard_properties_audit.json`.
+- `ontology/capabilities_v1.ttl`, `queries/cq01_web_search.rq`.
+- [Current test summary](../../reports/validation/tests_summary.json) and
+  [ontology audit](../../reports/validation/ontology/summary.json).
+- [Current evaluation folders](../../reports/evaluation/current.json).
+- [Evaluation adaptation plan](../evaluation/benchmark_adaptation.md).
+- [Executable discovery evaluation](../evaluation/discovery_workflow.md).
+- [Seventh progress report](../seventh_progress_report.tex).
+- [Compiled PDF](../seventh_progress_report.pdf).
+- [Cleanup and recovery](../maintenance/cleanup.md) and [ontology guide](../../ontology/README.md).
 
-Weekly report: [sixth progress report](../sixth_progress_report.tex).
+## Limits and publication status
+
+- All assertions remain candidates; quote verification is not semantic approval.
+- SkillsBench/MCP-Atlas metadata is cached at pinned commits; native tasks have
+  not run. Local development retrieval has run, with human scoring pending.
+- The December 10 regression run passed all 52 existing tests and eight targeted
+  checks; dedicated evaluator tests and semantic review are still outstanding.
+- The local 35.66-second benchmark describes an earlier graph and one repetition.
+- URNs remain provisional; w3id publication is not deployed.
+- Current local changes are not automatically the files visible on GitHub.
+- Use saved evidence for the meeting; changing preparation or running extraction
+  during the presentation is unnecessary.

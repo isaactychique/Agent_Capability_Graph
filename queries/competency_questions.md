@@ -36,14 +36,14 @@ source coverage. Zero rows mean no matching facts were recorded in this graph.
 | --- | --- | --- | --- | --- |
 | CQ02 | Which Skill descriptions mention format F? | [cq02_skill_formats.rq](cq02_skill_formats.rq) | `--format PDF` | Literal case-insensitive description mention; not verified support, including exclusions or examples. |
 | CQ03 | Which dependencies are declared for Skill S? | [cq03_skill_dependencies.rq](cq03_skill_dependencies.rq) | `--name phoenix-observability` | Declared dependency observations and direct values only; compatibility and setup examples are separate. |
-| CQ12b | Which tools are declared as allowed for Skills? | [cq12b_skill_allowed_tools.rq](cq12b_skill_allowed_tools.rq) | — | Recorded allowed-tools metadata; not enforcement verification. |
+| CQ12b | Which tools are declared as allowed for Skills? | [cq12b_skill_allowed_tools.rq](cq12b_skill_allowed_tools.rq) | — | Direct standard allowed-tools declarations; custom metadata kept separate; not enforcement verification. |
 | CQ16 | Which Skills bundle files of kind B? | [cq16_skill_bundles.rq](cq16_skill_bundles.rq) | `--bundle scripts` | B is scripts, references or assets; run each value separately. Availability flags or recorded paths are evidence. |
 | CQ21 | Which Skills have a declaration for source label field F? | [cq21_skill_tags.rq](cq21_skill_tags.rq) | `--field tags` or `--field category` | Raw source labels, not inferred capabilities. |
 | CQ22 | Who is the declared author of each Skill? | [cq22_skill_authors.rq](cq22_skill_authors.rq) | — | Self-declared attribution, not repository ownership. |
 | CQ23 | What value is recorded for invocation setting F of each Skill? | [cq23_skill_invocation.rq](cq23_skill_invocation.rq) | `--field user-invocable` or `--field disable-model-invocation` | Query each setting separately; absence is unknown. |
 | CQ24 | What argument hints are recorded for Skills? | [cq24_skill_argument_hints.rq](cq24_skill_argument_hints.rq) | — | Hints are not typed schemas. |
 | CQ25 | Which distinct Skill identities share the same recorded name? | [cq25_shared_skill_names.rq](cq25_shared_skill_names.rq) | — | Equal names do not establish duplicate content. |
-| CQ18 | What compatibility constraints are recorded for Skills? | [cq18_compatibility.rq](cq18_compatibility.rq) | — | Source statements, not a compatibility test. |
+| CQ18 | What compatibility constraints are recorded for Skills? | [cq18_compatibility.rq](cq18_compatibility.rq) | — | Direct standard compatibility declarations, not a compatibility test. |
 
 ## MCP servers
 
@@ -59,7 +59,7 @@ source coverage. Zero rows mean no matching facts were recorded in this graph.
 | --- | --- | --- | --- | --- |
 | CQ04 | Which capabilities are associated with resource R? | [cq04_resource_capabilities.rq](cq04_resource_capabilities.rq) | `--name pdf` | Distinct resource/capability pairs; provenance is inspected separately with CQ06. |
 | CQ06 | What source evidence supports capability assertions for resource R? | [cq06_assertion_evidence.rq](cq06_assertion_evidence.rq) | `--name pdf` | Assertion/source identifiers, URLs and quotes when present; review counts belong to CQ20. |
-| CQ11 | Which licenses are documented for graph resources (Skills, tools, servers and repositories)? | [cq11_licenses.rq](cq11_licenses.rq) | — | Source context must be reviewed to distinguish file and repository licenses. |
+| CQ11 | Which licenses are documented for graph resources (Skills, tools, servers and repositories)? | [cq11_licenses.rq](cq11_licenses.rq) | — | Direct license properties with resource types; source context distinguishes Skill and repository licenses. |
 | CQ12 | Which authentication requirements are recorded for graph resources? | [cq12_permissions.rq](cq12_permissions.rq) | — | Authentication only; allowed tools are CQ12b. |
 | CQ13 | Which security risk signals are documented? | [cq13_security_signals.rq](cq13_security_signals.rq) | — | No automatic risk score is inferred. |
 | CQ15 | Which software versions are documented? | [cq15_versions.rq](cq15_versions.rq) | — | Several snapshots may yield different versions. |

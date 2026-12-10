@@ -58,10 +58,13 @@ The current collected sources, links and corpus boundaries are documented in
 `docs/data/data_sources.md`. The ontology is in `ontology/acg.ttl`, the proposed fixed
 20-concept SKOS vocabulary in `ontology/capabilities_v1.ttl`, and the proposed
 27 atomic competency questions in `queries/competency_questions.md`, with linked SPARQL
-queries. The selected graph contains 10 servers, 55 tools and 110 Skills.
-LLM extraction inputs and a versioned prompt are prepared; EURECOM endpoint
-configuration and joint review are pending. The 149-capability meeting snapshot
-has since evolved to 154 detailed concepts, which remain available for comparison.
+queries. The December 10 graph contains 10 servers, 55 tools and 269 Skills.
+The EURECOM pilot and targeted follow-up on 23 excluded Skills have completed;
+all classifications remain candidates for human review. The graph combines 154
+detailed task concepts with 19 selected concepts from the 20-concept fixed draft.
+Ontology contracts, SHACL and competency execution have been checked. Local
+retrieval rankings and pinned public benchmark inventories are available;
+relevance scoring and native benchmark execution remain pending.
 
 This is a message draft, not a message that has been sent. Links to new files on
 GitHub require those changes to be published first.

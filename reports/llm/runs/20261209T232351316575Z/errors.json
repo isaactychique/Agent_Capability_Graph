@@ -1,0 +1,9 @@
+[
+  {
+    "job_id": "3be0777dbe11d03385519b46d8c77cdf5aa97ab68128ff15b184372a7a3ff5a4",
+    "entity": "urn:acg:metadata:skill/skl_4f8d9719fbbdd3f29b5497a8",
+    "error_type": "ValueError",
+    "elapsed_seconds": 4.119,
+    "validation_error": "Quote is not an exact source substring"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "preparation_id": "ac27dda2047766ecce170a326451b1173f241042b38418ef618e098d813a12a2",
+  "entities": [
+    "urn:acg:metadata:skill/skl_0629b8533ef1033f913c8873",
+    "urn:acg:metadata:skill/skl_0a8c3aaa7a2beafd5c3d06d1",
+    "urn:acg:metadata:skill/skl_1af6a564294dd5e861e3c925",
+    "urn:acg:metadata:skill/skl_367ebda4dc942a585eb33cd5",
+    "urn:acg:metadata:skill/skl_3875a62f895cd0e2e81e54da",
+    "urn:acg:metadata:skill/skl_486f3e775c761ba1984d1a3f",
+    "urn:acg:metadata:skill/skl_4e446f4344c14a6fd0a05af5",
+    "urn:acg:metadata:skill/skl_4f8d9719fbbdd3f29b5497a8",
+    "urn:acg:metadata:skill/skl_581c95c0a40bf144c949eab9",
+    "urn:acg:metadata:skill/skl_613c80ce0eba9d9584ae16b4",
+    "urn:acg:metadata:skill/skl_6b22daca566ad85b857079a7",
+    "urn:acg:metadata:skill/skl_97d1009b9a7436fa6dd5b1ac",
+    "urn:acg:metadata:skill/skl_9a1909e129974f5d1a395981",
+    "urn:acg:metadata:skill/skl_9a1f71d8f4cc4457ee2dcb0c",
+    "urn:acg:metadata:skill/skl_ad847a975c845179dc76fd95",
+    "urn:acg:metadata:skill/skl_b5f766d06bc71d88ed9d027d",
+    "urn:acg:metadata:skill/skl_d7ed64abe6a74869ef4b21b0",
+    "urn:acg:metadata:skill/skl_dbcdd0584a99c17a4e5720ac",
+    "urn:acg:metadata:skill/skl_e2d8c118b902c41c36b68610",
+    "urn:acg:metadata:skill/skl_e39ef2fce241f11598c1ecfe",
+    "urn:acg:metadata:skill/skl_e41a9a646c50bd2c6df784b9",
+    "urn:acg:metadata:skill/skl_e93fa82336d37dc013c88d4b",
+    "urn:acg:metadata:skill/skl_eac64b133ac51ff2eb54857e"
+  ],
+  "missing_text": [],
+  "excluded_only": true,
+  "jobs": 24,
+  "prompt_sha256": "c5ead7660550b425c9385054d1034b5bcc668c0be70fbd985cb8eb169cef71bf"
+}

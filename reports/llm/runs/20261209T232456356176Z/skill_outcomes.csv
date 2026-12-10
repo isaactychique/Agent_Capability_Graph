@@ -1,0 +1,2 @@
+entity,name,requested_chunks,validated_chunks,failed_chunks,outcome,concepts,suggestions,abstention_reasons
+urn:acg:metadata:skill/skl_4f8d9719fbbdd3f29b5497a8,wiki-architect,1,1,0,classified,code-quality ; writing,0,

@@ -1,0 +1,156 @@
+{
+  "date_utc": "2026-12-10T12:17:33.666205+00:00",
+  "archive": "reports/history/evaluation/20261210_preliminary.zip",
+  "archive_sha256": "7a76240e9d63ce24703033d5ec0852e138ad7796c5f6c6a03e8cf2240ba156a3",
+  "archive_bytes": 197263,
+  "archived_files": [
+    {
+      "path": "reports/evaluation/20261210T115659656772Z/judgments_template.csv",
+      "bytes": 249408,
+      "sha256": "c3e9d2f4074751e853d4383c30a0b5330b87ea5ac3f56b4172b43c6647203510"
+    },
+    {
+      "path": "reports/evaluation/20261210T115659656772Z/manifest.json",
+      "bytes": 851,
+      "sha256": "a491e0817529b9b280e04a41da8e018a0bcde1bf0a216d4f6d037e3f7d03ecb6"
+    },
+    {
+      "path": "reports/evaluation/20261210T115659656772Z/rankings.csv",
+      "bytes": 225511,
+      "sha256": "e03211504b73bdada050bb8c4a08b03d12d35e6f0b0dfbe8e84a692dd2858047"
+    },
+    {
+      "path": "reports/evaluation/20261210T115659656772Z/tasks.json",
+      "bytes": 2966,
+      "sha256": "3209a61101c347b59be4a0df81ba83460c5389c041a821d2329ea5d05d051901"
+    },
+    {
+      "path": "reports/evaluation/20261210T120019125387Z/judgments_template.csv",
+      "bytes": 249683,
+      "sha256": "792a876bdd4d445fd859616bbc4924c29efdaaf157ead5ed47394716ce6eca1e"
+    },
+    {
+      "path": "reports/evaluation/20261210T120019125387Z/manifest.json",
+      "bytes": 851,
+      "sha256": "1a0f1e34002e80ff1a53f38dbbe46bc6bdff5a34306826c77b2e728b84e4412c"
+    },
+    {
+      "path": "reports/evaluation/20261210T120019125387Z/rankings.csv",
+      "bytes": 231570,
+      "sha256": "a4b61c13f299e73420620c1674323597024ae7f068a43ea2bdf54a8fbd05275a"
+    },
+    {
+      "path": "reports/evaluation/20261210T120019125387Z/tasks.json",
+      "bytes": 2972,
+      "sha256": "4f46fbb7b9576b2beb0e8b1a4e98f84c8a1b304c5745960a1c74f25128fd276a"
+    },
+    {
+      "path": "reports/evaluation/20261210T120145608074Z/judgments_template.csv",
+      "bytes": 4861,
+      "sha256": "34b5582bee07dea8fc9da0c84162c023a5d370ce2ea357c784bd5afb1a6b4057"
+    },
+    {
+      "path": "reports/evaluation/20261210T120145608074Z/manifest.json",
+      "bytes": 850,
+      "sha256": "59e67db89d10d627320121e702ee74b1f18b1877770838ec04d7eb46742b296e"
+    },
+    {
+      "path": "reports/evaluation/20261210T120145608074Z/rankings.csv",
+      "bytes": 3659,
+      "sha256": "d1b48eff4967af6c5cd16dca5d57629b063cb0010b838c4681125ce329e68b2c"
+    },
+    {
+      "path": "reports/evaluation/20261210T120145608074Z/tasks.json",
+      "bytes": 242,
+      "sha256": "a55c002cdbe31822ca3d266147a12d4e906f8e12deafe06c8d709a2fc5063b96"
+    },
+    {
+      "path": "reports/evaluation/20261210T120254319921Z/judgments_template.csv",
+      "bytes": 21858,
+      "sha256": "7978fd2853e3f62f9d6aef1ac9cc5f9eb572b4c6bc63632ae8e22a02ec501003"
+    },
+    {
+      "path": "reports/evaluation/20261210T120254319921Z/manifest.json",
+      "bytes": 850,
+      "sha256": "a6a6e2c33bd8e44f3de0b702ef39848aa9ef7ce552f8e120aa2108b424fffec2"
+    },
+    {
+      "path": "reports/evaluation/20261210T120254319921Z/rankings.csv",
+      "bytes": 3659,
+      "sha256": "d1b48eff4967af6c5cd16dca5d57629b063cb0010b838c4681125ce329e68b2c"
+    },
+    {
+      "path": "reports/evaluation/20261210T120254319921Z/tasks.json",
+      "bytes": 242,
+      "sha256": "a55c002cdbe31822ca3d266147a12d4e906f8e12deafe06c8d709a2fc5063b96"
+    },
+    {
+      "path": "data/evaluation/discovery/snapshot-v1/candidates.json",
+      "bytes": 384431,
+      "sha256": "e2f130e39ed38900efbfefe55a79fa9fccedd53d365044c59fc794ef2f00fe36"
+    },
+    {
+      "path": "data/evaluation/discovery/snapshot-v1/manifest.json",
+      "bytes": 1416,
+      "sha256": "23b674debcb095e73777fb7c8cf3845e4583d698bf0a72a188631655380ce16a"
+    }
+  ],
+  "archived_directories": [
+    "reports/evaluation/20261210T115659656772Z",
+    "reports/evaluation/20261210T120019125387Z",
+    "reports/evaluation/20261210T120145608074Z",
+    "reports/evaluation/20261210T120254319921Z",
+    "data/evaluation/discovery/snapshot-v1"
+  ],
+  "removed_regenerable_files": [
+    "src/acg/__pycache__/query.cpython-310.pyc",
+    "src/acg/__pycache__/__init__.cpython-310.pyc",
+    "src/acg/__pycache__/override_history.cpython-310.pyc",
+    "src/acg/__pycache__/skill_documents.cpython-310.pyc",
+    "src/acg/__pycache__/llm_extraction.cpython-310.pyc",
+    "src/acg/__pycache__/capabilities.cpython-310.pyc",
+    "src/acg/__pycache__/skill_metadata.cpython-310.pyc",
+    "src/acg/__pycache__/standard_properties.cpython-310.pyc",
+    "src/acg/__pycache__/cli.cpython-310.pyc",
+    "src/acg/__pycache__/vocabulary.cpython-310.pyc",
+    "src/acg/__pycache__/visualization.cpython-310.pyc",
+    "src/acg/__pycache__/inventory.cpython-310.pyc",
+    "src/acg/__pycache__/validation.cpython-310.pyc",
+    "src/acg/__pycache__/build.cpython-310.pyc",
+    "src/acg/__pycache__/evaluation.cpython-310.pyc",
+    "src/acg/__pycache__/database.cpython-310.pyc",
+    "src/acg/__pycache__/gitskills_release.cpython-310.pyc",
+    "src/acg/__pycache__/analysis.cpython-310.pyc",
+    "src/acg/__pycache__/paths.cpython-310.pyc",
+    "src/acg/__pycache__/selection.cpython-310.pyc",
+    "src/acg/rdf/__pycache__/__init__.cpython-310.pyc",
+    "src/acg/rdf/__pycache__/curated.cpython-310.pyc",
+    "src/acg/rdf/__pycache__/registry.cpython-310.pyc"
+  ],
+  "preserved": [
+    "reports/evaluation/20261210T120254609300Z",
+    "reports/evaluation/20261210T120559818989Z",
+    "data/evaluation/discovery/snapshot-v2",
+    "data/acg.sqlite3",
+    "data/curation",
+    "reports/llm/runs",
+    "reports/llm/preparations",
+    "source imports and downloaded evidence"
+  ],
+  "scope": "Only preliminary unreviewed evaluator runs and superseded snapshot archived; generated interpreter/LaTeX caches removed. No raw evidence, test, source module, credential or environment removed.",
+  "verification": {
+    "ontology_status": "PASS",
+    "ontology_errors": 0,
+    "ontology_warnings": 0,
+    "structure_shacl": "Validation Report\nConforms: True",
+    "coverage_shacl": "Validation Report\nConforms: True",
+    "query_executions": 32,
+    "query_errors": 0,
+    "missing_documentation_links": [],
+    "python_files_parsed": 44,
+    "graph_sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "graph_matches_frozen_v2": true,
+    "full_unit_suite": "not_run",
+    "runtime_speedup": "not_measured"
+  }
+}

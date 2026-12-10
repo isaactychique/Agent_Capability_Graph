@@ -1,0 +1,439 @@
+{
+  "excluded_skills": 6,
+  "excluded_with_saved_request": [
+    "urn:acg:metadata:skill/skl_0a8c3aaa7a2beafd5c3d06d1",
+    "urn:acg:metadata:skill/skl_581c95c0a40bf144c949eab9",
+    "urn:acg:metadata:skill/skl_613c80ce0eba9d9584ae16b4",
+    "urn:acg:metadata:skill/skl_9a1909e129974f5d1a395981",
+    "urn:acg:metadata:skill/skl_9a1f71d8f4cc4457ee2dcb0c",
+    "urn:acg:metadata:skill/skl_e39ef2fce241f11598c1ecfe"
+  ],
+  "saved_validated_responses": [
+    {
+      "run": "20261203T100936542517Z",
+      "entity": "urn:acg:data:entity/azure-cosmos-db-py",
+      "selected": [
+        {
+          "concept_id": "database-management",
+          "quote": "Build Azure Cosmos DB NoSQL services with Python/FastAPI following production-grade patterns",
+          "start": 42,
+          "end": 134
+        },
+        {
+          "concept_id": "software-development",
+          "quote": "service layer classes with CRUD operations",
+          "start": 232,
+          "end": 274
+        },
+        {
+          "concept_id": "software-testing",
+          "quote": "TDD patterns for Cosmos",
+          "start": 328,
+          "end": 351
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261203T100936542517Z",
+      "entity": "urn:acg:data:entity/azure-cosmos-db-py",
+      "selected": [
+        {
+          "concept_id": "database-management",
+          "quote": "Setting up Cosmos client with dual auth, SSL config, singleton pattern",
+          "start": 9238,
+          "end": 9308
+        },
+        {
+          "concept_id": "software-development",
+          "quote": "Implementing full service class with CRUD, conversions, graceful degradation",
+          "start": 9374,
+          "end": 9450
+        },
+        {
+          "concept_id": "software-testing",
+          "quote": "Writing pytest tests, mocking Cosmos, integration test setup",
+          "start": 9504,
+          "end": 9564
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T223940816307Z",
+      "entity": "urn:acg:metadata:skill/skl_0629b8533ef1033f913c8873",
+      "selected": [
+        {
+          "concept_id": "software-development",
+          "quote": "Install or update the M365 Agents Toolkit (ATK) CLI and/or VS Code extension.",
+          "start": 409,
+          "end": 486
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T223940816307Z",
+      "entity": "urn:acg:metadata:skill/skl_0a8c3aaa7a2beafd5c3d06d1",
+      "selected": [],
+      "suggestions": [
+        {
+          "label": "Procedural content generation",
+          "rationale": "The skill implements Wave Function Collapse-based procedural generation with structural validity guarantees; no vocabulary concept covers procgen/world generation.",
+          "quote": "ZeroBytes-seeded Wave Function Collapse hybrid. Infinite O(1) world scale with local structural validity guarantees."
+        }
+      ],
+      "abstention_reason": "No allowed concept matches procedural content generation capability."
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_1af6a564294dd5e861e3c925",
+      "selected": [
+        {
+          "concept_id": "writing",
+          "quote": "Generates llms.txt and llms-full.txt files for LLM-friendly project documentation",
+          "start": 37,
+          "end": 118
+        },
+        {
+          "concept_id": "file-management",
+          "quote": "Generate three files",
+          "start": 3901,
+          "end": 3921
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_367ebda4dc942a585eb33cd5",
+      "selected": [
+        {
+          "concept_id": "information-retrieval",
+          "quote": "run GAQL query reports for performance analysis",
+          "start": 241,
+          "end": 288
+        }
+      ],
+      "suggestions": [
+        {
+          "label": "advertising-campaign-management",
+          "rationale": "The skill inspects and modifies Google Ads accounts, campaigns, ad groups and audiences via the Google Ads API, which no vocabulary concept covers.",
+          "quote": "create/update campaign, ad group, or audience configurations after confirmation"
+        }
+      ],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_3875a62f895cd0e2e81e54da",
+      "selected": [
+        {
+          "concept_id": "reasoning-planning",
+          "quote": "ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und n\u00e4chsten Schritt",
+          "start": 102,
+          "end": 175
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_486f3e775c761ba1984d1a3f",
+      "selected": [
+        {
+          "concept_id": "software-testing",
+          "quote": "verify each against acceptance criteria",
+          "start": 23,
+          "end": 62
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_4e446f4344c14a6fd0a05af5",
+      "selected": [
+        {
+          "concept_id": "software-development",
+          "quote": "Set up or extend Convex in AgentForge-compatible projects. Use for initial setup, project scaffolding, and first-pass schema/auth/function planning.",
+          "start": 0,
+          "end": 148
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_581c95c0a40bf144c949eab9",
+      "selected": [],
+      "suggestions": [
+        {
+          "label": "Experiment reproducibility",
+          "rationale": "The skill fixes environments, dependencies, random seeds, data splits, and packages artifacts for reproducible research results, which no existing concept covers.",
+          "quote": "\u6280\u80fd\u8986\u76d6\u73af\u5883/\u4f9d\u8d56/\u968f\u673a\u79cd\u5b50/\u6570\u636e\u5212\u5206\u56fa\u5b9a\u3001\u6570\u636e\u6cc4\u6f0f\u4e0e\u6c61\u67d3\u9632\u8303\u3001\u590d\u73b0\u5305\u7ed3\u6784\u3001\u5916\u94fe\u6570\u636e\u4e0e\u6821\u9a8c\u548c\u3001\u53ef\u590d\u73b0\u6027\u81ea\u67e5\u6e05\u5355"
+        }
+      ],
+      "abstention_reason": "No vocabulary concept matches experiment reproducibility support."
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_613c80ce0eba9d9584ae16b4",
+      "selected": [],
+      "suggestions": [],
+      "abstention_reason": "Japanese description of a usage guide for e-Rad system; no capability in the vocabulary is directly supported by the text."
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_6b22daca566ad85b857079a7",
+      "selected": [
+        {
+          "concept_id": "software-development",
+          "quote": "Update and maintain AArch64 third-party libraries in an x86 Ubuntu Docker cross-compilation environment",
+          "start": 0,
+          "end": 103
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_97d1009b9a7436fa6dd5b1ac",
+      "selected": [
+        {
+          "concept_id": "writing",
+          "quote": "Entwirft Beschl\u00fcsse im schriftlichen Verfahren",
+          "start": 0,
+          "end": 46
+        },
+        {
+          "concept_id": "information-retrieval",
+          "quote": "Pr\u00e4zedenzsuche im Beschlussarchiv",
+          "start": 105,
+          "end": 138
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_9a1909e129974f5d1a395981",
+      "selected": [],
+      "suggestions": [],
+      "abstention_reason": "Placeholder template; no supported capability."
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_9a1f71d8f4cc4457ee2dcb0c",
+      "selected": [],
+      "suggestions": [
+        {
+          "label": "issue-tracking-analysis",
+          "rationale": "The resource describes analyzing JIRA issues to extract reproduction steps, acceptance criteria, and requirements, which has no matching concept in the vocabulary.",
+          "quote": "High-density JIRA analysis persona. Extracts reproduce steps, ACs, and market requirements"
+        }
+      ],
+      "abstention_reason": "JIRA issue analysis does not map to any allowed concept; version-control covers Git issues, not JIRA analysis."
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_ad847a975c845179dc76fd95",
+      "selected": [
+        {
+          "concept_id": "code-quality",
+          "quote": "User asks for architectural analysis or pattern investigation",
+          "start": 740,
+          "end": 801
+        },
+        {
+          "concept_id": "information-retrieval",
+          "quote": "deeply understand codebases, tracing actual code paths and grounding every claim in evidence",
+          "start": 502,
+          "end": 594
+        },
+        {
+          "concept_id": "version-control",
+          "quote": "Run `git remote get-url origin` to detect if a remote exists",
+          "start": 953,
+          "end": 1013
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_b5f766d06bc71d88ed9d027d",
+      "selected": [
+        {
+          "concept_id": "software-development",
+          "quote": "Transform generated wiki Markdown files into a polished VitePress static site",
+          "start": 368,
+          "end": 445
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_d7ed64abe6a74869ef4b21b0",
+      "selected": [
+        {
+          "concept_id": "code-quality",
+          "quote": "Improve code structure while preserving behavior",
+          "start": 0,
+          "end": 48
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_dbcdd0584a99c17a4e5720ac",
+      "selected": [
+        {
+          "concept_id": "writing",
+          "quote": "Generates four audience-tailored onboarding guides in an onboarding/ folder",
+          "start": 39,
+          "end": 114
+        },
+        {
+          "concept_id": "version-control",
+          "quote": "Run `git remote get-url origin` to detect if a remote exists",
+          "start": 659,
+          "end": 719
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_dbcdd0584a99c17a4e5720ac",
+      "selected": [
+        {
+          "concept_id": "writing",
+          "quote": "After generating each guide, verify",
+          "start": 13007,
+          "end": 13042
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_e2d8c118b902c41c36b68610",
+      "selected": [
+        {
+          "concept_id": "knowledge-management",
+          "quote": "persist knowledge across sessions or retrieve previously saved memories",
+          "start": 146,
+          "end": 217
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_e39ef2fce241f11598c1ecfe",
+      "selected": [],
+      "suggestions": [
+        {
+          "label": "Smart contract security auditing",
+          "rationale": "The resource describes DeFi/AMM smart contract security audit patterns (flash loans, sandwich attacks, reentrancy), which no vocabulary concept covers; security-identity is limited to auth/secrets/identity management.",
+          "quote": "DeFi\u81ea\u52d5\u30de\u30fc\u30b1\u30c3\u30c8\u30e1\u30fc\u30ab\u30fc\uff08AMM\uff09\u30b9\u30de\u30fc\u30c8\u30b3\u30f3\u30c8\u30e9\u30af\u30c8\u30bb\u30ad\u30e5\u30ea\u30c6\u30a3\u76e3\u67fb\u30d1\u30bf\u30fc\u30f3"
+        }
+      ],
+      "abstention_reason": "Smart contract security audit patterns are not covered by the fixed vocabulary."
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_e41a9a646c50bd2c6df784b9",
+      "selected": [
+        {
+          "concept_id": "information-retrieval",
+          "quote": "Search the codebase for relevant files",
+          "start": 1369,
+          "end": 1407
+        },
+        {
+          "concept_id": "file-management",
+          "quote": "Read those files to gather evidence",
+          "start": 1411,
+          "end": 1446
+        },
+        {
+          "concept_id": "version-control",
+          "quote": "Run `git remote get-url origin` to detect if a remote exists",
+          "start": 730,
+          "end": 790
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_e93fa82336d37dc013c88d4b",
+      "selected": [
+        {
+          "concept_id": "version-control",
+          "quote": "creating conventional commit messages",
+          "start": 24,
+          "end": 61
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232247216687Z",
+      "entity": "urn:acg:metadata:skill/skl_eac64b133ac51ff2eb54857e",
+      "selected": [
+        {
+          "concept_id": "code-quality",
+          "quote": "Pass 9 (Implements-vs-AC cross-walk)",
+          "start": 138,
+          "end": 174
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    },
+    {
+      "run": "20261209T232456356176Z",
+      "entity": "urn:acg:metadata:skill/skl_4f8d9719fbbdd3f29b5497a8",
+      "selected": [
+        {
+          "concept_id": "writing",
+          "quote": "generates hierarchical documentation structures with onboarding guides",
+          "start": 31,
+          "end": 101
+        },
+        {
+          "concept_id": "code-quality",
+          "quote": "map a codebase structure, or understand a project's architecture",
+          "start": 169,
+          "end": 233
+        }
+      ],
+      "suggestions": [],
+      "abstention_reason": ""
+    }
+  ],
+  "suggestion_count": 5,
+  "note": "No new model calls. No request/output means no evidence of an LLM abstention."
+}

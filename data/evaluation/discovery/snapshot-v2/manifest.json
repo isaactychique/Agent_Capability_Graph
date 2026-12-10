@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-12-10T12:00:18.497479+00:00",
+  "candidates": 330,
+  "counts": {
+    "MCPTool": 55,
+    "AgentSkill": 275
+  },
+  "without_graph_assertion": 6,
+  "candidate_sha256": "88dc29030d58803b94b6ca7c1da0c4be3f9879a66726655bb190e8407ec2cd54",
+  "inputs": {
+    "data/processed/agent_capability_graph.ttl": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "data/acg.sqlite3": "0f72dd273a7ea6241cdc79bccc004c3499a26b4a1e77adb7864662b8023b5b8c",
+    "src/acg/evaluation.py": "3c0cd9b255e9faf27d614bf5a47d84522868aecd1ff2dd6e17d4f2e1a93630cf",
+    "ontology/capabilities_v1.ttl": "80db22c3167058e88eff0f8508770aed219615530d7680f8b2770581b7739423",
+    "config/corpus_selection.json": "91cd48a8442e98ec48fda64eab95d7b88a2466fd23a09a77e432b0eeca576b59",
+    "config/skill_capability_rules.json": "7fa1c8fc33ad00aade702603ff0b24ec19633e38257b6e15074d49d7104398a8",
+    "config/capability_mappings.json": "3779382bcc11bcca1f0da7d8b74ef8e3021a5a0c3badd93dfbf6e9c6adcbeefd",
+    "prompts/capability_extraction_v1.txt": "c5ead7660550b425c9385054d1034b5bcc668c0be70fbd985cb8eb169cef71bf"
+  },
+  "text_policy": "Canonical name plus distinct source descriptions; no bodies.",
+  "graph_policy": "All saved assertions, including unreviewed and body-backed candidates. Enriched-information condition.",
+  "tag_policy": "Declared tags, Unicode tokenization; no comma cleaning or inferred tags."
+}

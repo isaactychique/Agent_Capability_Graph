@@ -123,3 +123,27 @@ shape:ReleaseOccurrence a sh:NodeShape ; sh:targetClass acg:SkillSourceOccurrenc
 shape:SourceChecksum a sh:NodeShape ; sh:targetSubjectsOf acg:checksumSha256 ;
     sh:class acg:SourceDocument ;
     sh:property [ sh:path acg:checksumSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] .
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+shape:StandardSkillProperties a sh:NodeShape ; sh:targetClass acg:AgentSkill ;
+    sh:property [ sh:path schema:license ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path acg:compatibility ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path acg:allowedTool ; sh:datatype xsd:string ; sh:minLength 1 ] .
+shape:SkillPropertyStatement a sh:NodeShape ; sh:targetClass acg:SkillPropertyStatement ;
+    sh:property [ sh:path rdf:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class acg:AgentSkill ] ;
+    sh:property [ sh:path rdf:predicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (schema:license acg:compatibility acg:allowedTool) ] ;
+    sh:property [ sh:path rdf:object ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:class acg:SourceDocument ] .
+
+# Shared provenance properties must not force unrelated resources into one class.
+shape:SourceEvidenceOwner a sh:NodeShape ; sh:targetSubjectsOf acg:basedOnSource ;
+    sh:or ( [ sh:class acg:CapabilityAssertion ] [ sh:class acg:SkillFactAssertion ] ) ;
+    sh:property [ sh:path acg:basedOnSource ; sh:class acg:SourceDocument ; sh:nodeKind sh:IRI ] .
+shape:ObservedEntityOwner a sh:NodeShape ; sh:targetSubjectsOf acg:observesEntity ;
+    sh:or ( [ sh:class acg:MetadataObservation ] [ sh:class acg:SkillSourceOccurrence ] ) .
+shape:SkillPathOwner a sh:NodeShape ; sh:targetSubjectsOf acg:skillPath ;
+    sh:or ( [ sh:class acg:AgentSkill ] [ sh:class acg:SkillSourceOccurrence ] ) ;
+    sh:property [ sh:path acg:skillPath ; sh:datatype xsd:string ] .
+shape:RepositoryUrl a sh:NodeShape ; sh:targetSubjectsOf acg:repositoryUrl ;
+    sh:property [ sh:path acg:repositoryUrl ; sh:datatype xsd:string ] .

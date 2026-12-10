@@ -1,0 +1,63 @@
+{
+  "report_date": "2026-12-10",
+  "scope": "23 Skills excluded in the December 8 snapshot",
+  "skills": 23,
+  "active_results_total": 26,
+  "pilot_results_preserved": 2,
+  "new_validated_jobs": 24,
+  "outcomes": {
+    "suggestion_only": 4,
+    "classified": 17,
+    "abstained": 2
+  },
+  "suggestions": [
+    {
+      "entity": "urn:acg:metadata:skill/skl_0a8c3aaa7a2beafd5c3d06d1",
+      "name": "zero-wfc",
+      "job_id": "8fc753d481a8e44519c8eceb510533443074b21e5bfda17a4b64b6219ff3e62e",
+      "label": "Procedural content generation",
+      "rationale": "The skill implements Wave Function Collapse-based procedural generation with structural validity guarantees; no vocabulary concept covers procgen/world generation.",
+      "quote": "ZeroBytes-seeded Wave Function Collapse hybrid. Infinite O(1) world scale with local structural validity guarantees.",
+      "status": "pending_human_review"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_367ebda4dc942a585eb33cd5",
+      "name": "google-ads-campaigns",
+      "job_id": "29eb2f6f0ea842355a6444f8c631e045dc02756717d379bd1d9f09680857ae60",
+      "label": "advertising-campaign-management",
+      "rationale": "The skill inspects and modifies Google Ads accounts, campaigns, ad groups and audiences via the Google Ads API, which no vocabulary concept covers.",
+      "quote": "create/update campaign, ad group, or audience configurations after confirmation",
+      "status": "pending_human_review"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_581c95c0a40bf144c949eab9",
+      "name": "csj-reproducibility",
+      "job_id": "5571e6c18d89520d33737c5fad398cde9dd57cd6c44bebc85d666bbe82e9beb9",
+      "label": "Experiment reproducibility",
+      "rationale": "The skill fixes environments, dependencies, random seeds, data splits, and packages artifacts for reproducible research results, which no existing concept covers.",
+      "quote": "技能覆盖环境/依赖/随机种子/数据划分固定、数据泄漏与污染防范、复现包结构、外链数据与校验和、可复现性自查清单",
+      "status": "pending_human_review"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_9a1f71d8f4cc4457ee2dcb0c",
+      "name": "specialist-jira-analyst",
+      "job_id": "3d89aca0e0e7dee267732b1730b8168315621db7d03923557ba21ff92c096eea",
+      "label": "issue-tracking-analysis",
+      "rationale": "The resource describes analyzing JIRA issues to extract reproduction steps, acceptance criteria, and requirements, which has no matching concept in the vocabulary.",
+      "quote": "High-density JIRA analysis persona. Extracts reproduce steps, ACs, and market requirements",
+      "status": "pending_human_review"
+    },
+    {
+      "entity": "urn:acg:metadata:skill/skl_e39ef2fce241f11598c1ecfe",
+      "name": "defi-amm-security",
+      "job_id": "635de79079eb9b46f30c92169428c7dd730fcfd9fa85cdf33ddd42e6439ba8b8",
+      "label": "Smart contract security auditing",
+      "rationale": "The resource describes DeFi/AMM smart contract security audit patterns (flash loans, sandwich attacks, reentrancy), which no vocabulary concept covers; security-identity is limited to auth/secrets/identity management.",
+      "quote": "DeFi自動マーケットメーカー（AMM）スマートコントラクトセキュリティ監査パターン",
+      "status": "pending_human_review"
+    }
+  ],
+  "evidence_fallback": "wiki-architect full-body outputs failed exact-quote validation twice; separate description job succeeded. Rejected outputs remain archived.",
+  "semantic_review": "pending; technical validation is not correctness",
+  "note": "Aggregates successful jobs across original and fallback batches; latest batch_summary.json alone concerns only the last preparation."
+}

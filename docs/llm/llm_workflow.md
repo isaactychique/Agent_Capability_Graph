@@ -1,6 +1,6 @@
 # LLM capability extraction: detailed workflow
 
-Updated December 3, 2026. This guide describes the implemented code in
+Updated December 10, 2026. This guide describes the implemented code in
 [`llm_extraction.py`](../../src/acg/llm_extraction.py). It complements the
 [overall workflow](../architecture/workflow.md) and [extraction reference](llm_extraction.md).
 Commands are run from the repository root with the project environment active.
@@ -13,9 +13,10 @@ its own classifications. Every accepted output remains a human-review candidate.
 
 The completed EURECOM pilot covered `azure-cosmos-db-py`: two source chunks,
 two technically validated responses and six assertions across three categories.
-There has been no full-corpus live extraction or semantic accuracy benchmark.
-The current 252 annotated RDF Skills combine legacy mappings, lexical rules and
-saved pilot results; they are not 252 LLM-classified Skills.
+The excluded-Skill batch is a separate follow-up experiment; it is not a full-corpus live extraction or a semantic accuracy benchmark.
+The earlier 252-Skill RDF snapshot combined legacy mappings, lexical rules and
+saved pilot results. Follow-up counts are recorded in the current corpus report;
+not every annotation comes from an LLM.
 
 ## 2. Workflow overview
 
@@ -49,7 +50,7 @@ Function: `prepare()`.
 The code selects `AgentSkill` entities with `in_sample=1` from
 `data/acg.sqlite3`, ordered by canonical identifier. With the current `all` policy,
 this is the 275-Skill candidate scope, including Skills later excluded from RDF.
-It does not restrict extraction to the 252 currently retained RDF Skills.
+It does not restrict extraction to the 269 currently retained RDF Skills.
 
 For each Skill, it selects an available cached full document when present.
 Otherwise it uses a paired source description. A Skill without either is skipped.
@@ -99,8 +100,25 @@ Output: `reports/llm/requests.jsonl`. No endpoint is contacted.
 Five Skills can generate more than five jobs. Omit `--limit` to prepare all
 candidate Skills with available evidence.
 
-**Side effect:** preparation replaces the latest request file. It does not run
-extraction or replace the latest validated responses.
+**Side effect:** preparation replaces the latest request file but archives its
+immutable content and selection manifest under `reports/llm/preparations/<hash>/`.
+It does not replace validated responses or contact the model.
+
+### Targeted preparation
+
+```bash
+# Current exclusion report, including description fallback:
+python pipeline.py extract-capabilities --prepare --excluded
+# An exact, unique name (repeat --name for several Skills):
+python pipeline.py extract-capabilities --prepare --name refactoring-code
+# Or a canonical identifier using --entity:
+python pipeline.py extract-capabilities --prepare --entity urn:acg:metadata:skill/skl_d7ed64abe6a74869ef4b21b0
+```
+
+Selectors can be combined as intersections. `--limit` is applied after selection.
+Ambiguous names and stale exclusion identifiers are rejected. The excluded batch
+prepared on December 9 contained 23 Skills / 24 chunks, with all selected text
+available (full bodies or descriptions).
 
 ## 6. Step 4 — configure the live endpoint
 
@@ -173,11 +191,38 @@ concepts automatically. An empty selection is an abstention, not a catch-all lab
 Failed jobs are recorded while later jobs continue. At completion, the current
 validated file contains only successful jobs, and a failure causes a nonzero
 command result. Partial outputs must therefore be inspected before rebuilding.
-The implementation does not automatically retry failures or merge a new run
-with the previous current result set.
+A rerun retries missing/failed jobs and skips technically valid successes with
+the same input, prompt, endpoint, model, effort and execution settings. Successful
+abstentions also count as completed jobs; they are not repeatedly retried by
+default. There are no hidden automatic network retries.
 
-**Important:** a live run replaces `reports/llm/validated.jsonl`, even when partial.
-Previous timestamped runs remain available, but are not automatically reapplied.
+**Persistence:** `reports/llm/validated.jsonl` is now an atomically updated active
+result pool, merged by job ID after every attempted request. Unrelated prior
+results are retained. The same job is replaced only after a new successful result;
+a failed forced rerun preserves its earlier valid response. A process lock blocks
+concurrent extractors. Timestamped runs keep a `validated_before.jsonl` snapshot.
+
+```bash
+# Process at most two new requests, preserving all other results:
+python pipeline.py extract-capabilities --run --api-format openai-chat --max-jobs 2
+# Continue the same prepared batch; completed compatible jobs are skipped:
+python pipeline.py extract-capabilities --run --api-format openai-chat
+# Explicitly repeat even compatible successful jobs:
+python pipeline.py extract-capabilities --run --api-format openai-chat --force
+```
+
+`--max-jobs` limits attempted chunks, not Skills. Changing a model/effort triggers
+new calls for matching jobs; prior raw runs remain archived. No last-result reset
+is performed on a partial run. The job archive validates historical prompts:
+older compatible results remain usable with their original archived prompt, not
+by pretending they were produced using today's prompt. Vocabulary/source changes
+still cause explicit rejection rather than silent reuse.
+
+Each run includes `outcomes.jsonl` and `skill_outcomes.csv`. Current aggregate
+views are `batch_review.csv`, `batch_summary.json` and `suggestions_review.csv`.
+Outcomes distinguish classified, partially classified, suggestion-only,
+abstained, pending/failed and cached jobs. Suggestions stay pending human review
+and never extend SKOS automatically.
 
 ## 9. Step 7 — rebuild and project RDF assertions
 
@@ -189,13 +234,15 @@ Function: `apply_results()`, called during capability enrichment.
 This command does not call the remote model. It reads saved validated responses
 and rechecks the entire artifact against:
 
-1. The current prompt and reconstructed job identity.
+1. The archived original prompt and reconstructed job identity.
 2. The current allowed vocabulary.
 3. The response schema and deterministic offset corrections.
 4. The current source identity, hash and chunk contents.
 
 An inconsistency raises an error rather than silently accepting stale evidence.
-A change to the prompt, vocabulary or source may require new extraction.
+A changed prompt creates new jobs; archived prompt evidence keeps historical
+results interpretable. Changed vocabulary or source content requires explicit
+resolution before old results can be reused.
 
 For each selected category the builder emits a `CapabilityAssertion` linking
 the Skill, fixed concept and source, with:
@@ -237,15 +284,28 @@ Follow the [semantic validation protocol](../validation/capability_validation.md
 judgments and evaluation. Include excluded Skills when evaluating extraction
 recall. No completed human semantic validation is claimed for the pilot.
 
+## Description-only evidence option
+
+`--prepare --name wiki-architect --evidence description` explicitly chooses the
+recorded description instead of the full cached body. This creates a separate
+hashed job and archived preparation; it does not repair or erase a rejected
+body response. Evidence type and source hash remain recorded.
+
 ## 11. Operational summary
 
 | Operation | Network | Changes |
 | --- | --- | --- |
 | `--prepare` | No | Replaces current prepared jobs |
 | `--check` | Yes | Updates model-availability diagnostic |
-| `--run --api-format openai-chat` | Yes | Creates timestamped run; replaces latest validated results |
+| `--run --api-format openai-chat` | Yes | Creates timestamped run; durably merges successful results and skips compatible completed jobs |
 | `pipeline.py run` | No | Rebuilds RDF/reports and executes SHACL using saved evidence |
 | Evidence query | No | Reads the existing graph |
 
 For a demo, query saved pilot evidence. For a new experiment, explicitly prepare
 and execute jobs, inspect errors and accepted results, then rebuild and review.
+
+## Excluded-Skill experiment
+
+See [completed follow-up](excluded_experiment.md): 17 classified candidates,
+4 suggestion-only Skills and 2 abstentions, with rejected quotes and the separate
+description fallback documented. No semantic approval is implied.

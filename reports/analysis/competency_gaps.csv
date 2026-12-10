@@ -1,0 +1,8 @@
+cq,query,parameters,classification,ontology_property,property_declared,graph_fact_count,next_action
+CQ08,cq08_tool_outputs.rq,{},data_gap,outputSchema,True,0,Collect tools/list output schemas where actually exposed.
+CQ09,cq09_server_resources.rq,{},data_gap,exposesResource,True,0,Collect resources/list with server and resource identities.
+CQ10,cq10_server_prompts.rq,{},data_gap,exposesPrompt,True,0,Collect prompts/list with server and prompt identities.
+CQ12,cq12_permissions.rq,{},data_and_mapping_gap,authenticationRequirement,True,0,Existing requiresAuthentication signals are assertion-level and unknown; collect explicit source-backed requirements before mapping to entities.
+CQ13,cq13_security_signals.rq,{},data_gap,hasRiskSignal,True,0,Collect documented risk signals with source and assessment method; do not infer risk from absence.
+CQ19,cq19_unclassified.rq,{},expected_empty_after_filter,hasCapabilityAssertion,True,719,"Inspect excluded_skills.csv and database candidates, not only the retained graph."
+CQ23,cq23_skill_invocation.rq,"{""__FIELD__"": ""disable-model-invocation""}",data_gap,disableModelInvocation,True,0,No false default: collect explicit disable-model-invocation declarations.

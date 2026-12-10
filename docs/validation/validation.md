@@ -3,21 +3,30 @@
 ```bash
 .venv/bin/python pipeline.py validate
 .venv/bin/python pipeline.py validate --strict
+.venv/bin/python pipeline.py ontology-check
 ```
 
 The code is in `src/acg/validation.py`, and the shapes are in `ontology/`.
 The pySHACL engine also validates the shapes with Meta-SHACL. OWL reasoning is
 not enabled. A graph without an MCP server is rejected.
 
+The separate ontology audit checks local term declarations, property kinds,
+datatype/domain/range usage, fixed SKOS and direct-property provenance. Its
+summary is `reports/validation/ontology/summary.json`. This bounded audit is
+not a full OWL consistency proof. See the [ontology guide](../../ontology/README.md)
+for v0.2.0 corrections and interpretation.
+
 `shapes.ttl` requires a single name per resource, sources, parent servers for tools,
 normalized tasks, and assertion methods and statuses. A server's derived assertions
 must point to an assertion for the same task on one of its exposed tools.
+Shared source/occurrence properties have explicit alternative subject shapes;
+direct standard Skill values have string datatype constraints.
 
 `coverage.ttl` separately identifies servers, tools, and Skills without an assertion.
 This absence means a classification is missing, not that the resource lacks capabilities.
-The current query graph excludes 23 Skills without assertions, including
+The current query graph excludes 6 Skills without assertions, including
 `template-skill`. They remain in SQLite. Coverage now passes on the retained
-252 Skills; this does not establish extraction recall over all 275 candidates.
+269 Skills; this does not establish extraction recall over all 275 candidates.
 
 The files `reports/validation/unified/report.txt` and `report.ttl` cover structure;
 `coverage.txt` and `coverage.ttl` cover annotation coverage.

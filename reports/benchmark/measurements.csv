@@ -1,0 +1,5 @@
+repetition,stage,wall_seconds,user_cpu_seconds,system_cpu_seconds,peak_rss_kib,exit_code
+1,build,11.0604,9.41,0.53,111836,0
+1,inventory,2.6451,2.31,0.11,92000,0
+1,validation,7.502,6.7,0.18,94092,0
+1,competency_queries,14.4532,13.33,0.13,92052,0

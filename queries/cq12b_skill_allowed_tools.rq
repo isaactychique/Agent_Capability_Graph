@@ -1,21 +1,7 @@
-# CQ12b — source declarations; unbound values mean unknown.
+# Standard declarations are direct Skill properties; custom metadata remains separate.
 PREFIX acg: <urn:acg:ontology:>
 PREFIX schema: <https://schema.org/>
-
 SELECT DISTINCT ?skill ?name ?field ?value WHERE {
-?skill a acg:AgentSkill ; schema:name ?name .
- {
- ?observation a acg:MetadataObservation ; acg:observesEntity ?skill ;
- acg:observedFieldName ?field .
- VALUES ?field { "allowed_tools" "allowed-tools" "metadata.allowed-tools" "metadata.allowed_tools" }
- ?observation acg:hasObservedValue ?value .
- FILTER NOT EXISTS { ?observation acg:observationStatus acg:emptyValue }
- FILTER(STR(?value) NOT IN ("", "[]", "{}", "null"))
- }
- UNION {
- VALUES (?property ?field) { (acg:allowedTool "allowed-tools") }
- ?skill ?property ?value .
- # No invented field-level source for direct projections.
- }
-}
-ORDER BY ?skill ?field ?value
+ ?skill a acg:AgentSkill ; schema:name ?name ; acg:allowedTool ?value .
+ BIND("allowed-tools" AS ?field)
+} ORDER BY ?skill ?value

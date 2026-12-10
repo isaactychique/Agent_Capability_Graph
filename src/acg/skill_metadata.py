@@ -107,6 +107,10 @@ def project(graph, db):
             literal=Literal(encoded,datatype=RDF.JSON) if isinstance(value,(dict,list)) else Literal(value)
             graph.add((node,ACG.hasObservedValue,literal))
         prop=PROPERTIES[bare]; graph.add((node,ACG.observedProperty,prop))
+        # Custom metadata fields are not authoritative standard declarations.
+        if field.startswith('metadata.') and bare in ('license','licence','skill_license','compatibility','allowed-tools','allowed_tools'):
+            count += 1
+            continue
         values=value if isinstance(value,list) else [value]
         for item in values:
             if bare in ('user-invocable','disable-model-invocation'):

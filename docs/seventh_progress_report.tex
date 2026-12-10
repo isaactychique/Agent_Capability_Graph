@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{nosep,leftmargin=*}
+\title{Agent Capability Graph\\\large Seventh Progress Report}
+\author{Isaac Tychique}
+\date{Reporting period: December 4--10, 2026}
+\begin{document}
+\maketitle
+
+\section*{Objective}
+Following my sixth report and the latest meeting feedback, I focused on explaining
+Skill exclusions, improving capability-extraction reliability, and simplifying
+standard Skill properties in the RDF. I also implemented the first discovery
+evaluation workflow and prepared versioned external benchmark inventories.
+
+\section*{Work completed}
+\begin{itemize}
+\item \textbf{Direct Skill properties.} I use \texttt{schema:license},
+\texttt{acg:compatibility} and \texttt{acg:allowedTool} directly, retaining source
+statements and raw SQLite values. I removed residual standard-field observations;
+custom metadata and repository licenses remain separate.
+
+\item \textbf{Diagnosis and live analysis of exclusions.} I investigated the
+23 excluded Skills: all had descriptions, eight had cached full documents, and
+15 lacked a full cached body. I distinguished likely lexical misses, language
+limitations, possible vocabulary gaps and placeholder content. I then ran a
+source-traced LLM experiment on those Skills: 17 received existing-category
+candidates, four produced suggestions only, and two abstained. These results
+are technically validated proposals, not human-approved classifications.
+
+\item \textbf{Durable and resumable LLM extraction.} I added targeted selection,
+archived prompts, checkpoints and merged successes. Reruns skip compatible
+completed jobs. The original pilot remains preserved. Two full-document responses
+for \texttt{wiki-architect} failed exact-citation validation; a separate description
+request succeeded. All attempts and original prompt contracts remain traceable.
+
+\item \textbf{Vocabulary refinement.} I exported five unapproved suggestions:
+procedural generation, advertising management, experiment reproducibility,
+issue analysis and smart-contract auditing. I flagged generic task verification
+and Git operations in wiki setup for semantic review. No suggestion automatically
+extends SKOS.
+
+\item \textbf{Competency questions and demonstration.} I classified seven empty
+query executions into source-data gaps, an authentication mapping limitation,
+and an expected empty result after filtering. All queried properties already
+exist. I added a local offline graph explorer showing focused resource relations,
+assertions and sources, and refreshed the meeting commands and evidence files.
+
+\item \textbf{Code quality.} I reorganized dated tests
+by responsibility, updated corpus-size assumptions and fixed source-order
+sensitivity in selection. The December 8 run passed 52 tests and eight targeted
+query checks; that historical result precedes the latest extraction changes.
+
+\begin{samepage}
+\item \textbf{Maintainability and ontology review.} I shortened the main guides
+and corrected stale corpus descriptions. I archived four preliminary evaluation
+runs and their superseded snapshot with verified hashes. I shared SPARQL parameter
+rendering between individual and catalogue queries. In ontology v0.2.0, I removed
+three overly restrictive shared-property domains, aligned repository URL text
+with its datatype range, strengthened SHACL and added a repeatable local ontology
+audit. These changes do not constitute an OWL consistency proof or semantic review.
+\par
+\end{samepage}
+\end{itemize}
+
+\section*{Evaluation implemented on December 10}
+I froze an evaluation snapshot containing \textbf{275 Skills and 55 tools},
+including the six Skills excluded from RDF. I executed three discovery methods
+on \textbf{12 development tasks}: BM25 over names and descriptions, declared-tag
+matching, and graph retrieval with manually specified capability intents.
+The saved runs include input hashes, rankings and pending relevance worksheets.
+I also prepared a smaller Web-search exercise with 55 tool judgments.
+
+I included Lin's declared tags from the release table and preserved their raw
+values and sources. Only one candidate currently has tags. The graph uses richer
+annotations than the text baseline, so this first run is not an equal-information
+comparison. Embedding retrieval and a held-out task set remain pending.
+
+I downloaded commit-pinned public inventories for \textbf{SkillsBench}
+(87 task-definition paths and 232 bundled Skill paths) and \textbf{MCP-Atlas}
+(36 server declarations). These are preparation artifacts, not executed tasks
+or deduplicated resource counts. Native task fixtures, version-compatible local
+mappings and oracle runs still need to be established.
+
+I implemented scoring for precision, recall, Success@k, MRR and nDCG, requiring
+complete adjudicated relevance judgments before producing metrics. No gold
+judgments, comparative accuracy scores or external execution scores exist yet.
+The new evaluator has not yet been unit-tested or exercised on reviewed gold.
+
+\section*{Current status}
+The query graph retains \textbf{269 of 275 candidate Skills}, together with
+\textbf{10 MCP servers, 55 tools, 719 capability assertions and 43,326 triples}. Six Skills remain
+excluded but stay in the canonical database. The fixed vocabulary contains
+20 draft top concepts; the RDF still combines detailed legacy tasks and selected
+fixed concepts. No assertion is marked as human-reviewed.
+
+The current structural and retained-resource coverage SHACL checks pass, and
+all \textbf{32 parameterized executions for 27 atomic competency questions}
+complete without errors. Twenty-five executions return bindings and seven are
+empty. These checks do not establish classification accuracy or retrieval recall;
+coverage after filtering concerns only retained resources.
+
+\section*{Next decisions}
+I need to review concept scope and candidate evidence with Lin and the
+supervisors, decide how to handle the five suggestions, and define independent
+gold judgments, starting with the 55-tool Web-search exercise, then create a
+separate held-out task set. I will integrate Lin's cleaned tags and expanded MCP
+tools once their handoff is available. For external execution,
+I will verify resource overlap with public SkillsBench/MCP-Atlas tasks and
+keep the agent, model and execution budget fixed across retrieval methods.
+Public HTTPS identifier deployment and broader semantic evaluation remain pending.
+
+\end{document}

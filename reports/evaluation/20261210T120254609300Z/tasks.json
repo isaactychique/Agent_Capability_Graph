@@ -1,0 +1,121 @@
+[
+  {
+    "id": "dev-skill-pdf",
+    "kind": "AgentSkill",
+    "split": "development",
+    "text": "Extract text and tables from PDF documents.",
+    "capabilities": [
+      "urn:acg:vocabulary:v1:document-processing"
+    ]
+  },
+  {
+    "id": "dev-skill-xlsx",
+    "kind": "AgentSkill",
+    "split": "development",
+    "text": "Edit an Excel spreadsheet and compute formulas in a workbook.",
+    "capabilities": [
+      "urn:acg:vocabulary:v1:spreadsheet-processing"
+    ]
+  },
+  {
+    "id": "dev-skill-docx",
+    "kind": "AgentSkill",
+    "split": "development",
+    "text": "Fill a Word document template with employee data to produce an offer letter.",
+    "capabilities": [
+      "urn:acg:vocabulary:v1:document-processing"
+    ]
+  },
+  {
+    "id": "dev-skill-review",
+    "kind": "AgentSkill",
+    "split": "development",
+    "text": "Refactor code while preserving behavior and improving maintainability.",
+    "capabilities": [
+      "urn:acg:vocabulary:v1:code-quality"
+    ]
+  },
+  {
+    "id": "dev-skill-cloud-cost",
+    "kind": "AgentSkill",
+    "split": "development",
+    "text": "Analyze and reduce cloud infrastructure spending.",
+    "capabilities": [
+      "urn:acg:vocabulary:v1:cost-management"
+    ]
+  },
+  {
+    "id": "dev-skill-db",
+    "kind": "AgentSkill",
+    "split": "development",
+    "text": "Implement a Cosmos DB persistence service with partitioned queries.",
+    "capabilities": [
+      "urn:acg:vocabulary:v1:database-management"
+    ]
+  },
+  {
+    "id": "dev-skill-reproducibility",
+    "kind": "AgentSkill",
+    "split": "development",
+    "text": "Reproduce a scientific experiment with fixed seeds and recorded dependencies.",
+    "capabilities": [],
+    "note": "Boundary case. No existing fixed concept selected; not negative gold."
+  },
+  {
+    "id": "dev-skill-observability",
+    "kind": "AgentSkill",
+    "split": "development",
+    "text": "Trace LLM calls with Phoenix observability and monitoring.",
+    "capabilities": [
+      "urn:acg:vocabulary:v1:observability"
+    ]
+  },
+  {
+    "id": "dev-tool-web",
+    "kind": "MCPTool",
+    "split": "development",
+    "text": "Search the Web for current information.",
+    "action_objects": [
+      {
+        "action": "search",
+        "object": "web"
+      }
+    ]
+  },
+  {
+    "id": "dev-tool-time",
+    "kind": "MCPTool",
+    "split": "development",
+    "text": "Convert a time from one timezone to another.",
+    "action_objects": [
+      {
+        "action": "convert",
+        "object": "time"
+      }
+    ]
+  },
+  {
+    "id": "dev-tool-files",
+    "kind": "MCPTool",
+    "split": "development",
+    "text": "Read the contents of a file.",
+    "action_objects": [
+      {
+        "action": "read",
+        "object": "file"
+      }
+    ]
+  },
+  {
+    "id": "dev-tool-git",
+    "kind": "MCPTool",
+    "split": "development",
+    "text": "Show the changes in a Git repository.",
+    "action_objects": [
+      {
+        "action": "diff",
+        "object": ""
+      }
+    ]
+  }
+]

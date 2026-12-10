@@ -180,3 +180,21 @@ successful pilot; incorrect model offsets were not silently treated as valid.
 The live request now has `max_tokens=4096`; the pilot sends reasoning effort low.
 
 Detailed step-by-step guide: [LLM workflow](llm_workflow.md).
+
+## Durable extraction and excluded-Skill follow-up (December 10)
+
+The earlier description of a latest-run result file is superseded: validated
+responses are merged by job ID and checkpointed after every job, with a pre-run
+snapshot and timestamped raw evidence. Historical results are validated using
+their archived original prompts. Compatible completed jobs are skipped on rerun;
+failed or missing jobs are retried. See the [detailed workflow](llm_workflow.md).
+
+```bash
+python pipeline.py extract-capabilities --prepare --excluded
+python pipeline.py extract-capabilities --run --api-format openai-chat --max-jobs 2
+python pipeline.py extract-capabilities --run --api-format openai-chat
+```
+
+Use `--name` or `--entity` with `--prepare` for a targeted selection. Review
+`reports/llm/batch_review.csv` and `suggestions_review.csv` before interpreting
+classifications. A classified outcome is a model proposal, not human approval.

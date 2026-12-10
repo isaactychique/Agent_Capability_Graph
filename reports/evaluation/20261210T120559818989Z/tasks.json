@@ -1,0 +1,14 @@
+[
+  {
+    "id": "dev-tool-web",
+    "kind": "MCPTool",
+    "split": "development",
+    "text": "Search the Web for current information.",
+    "action_objects": [
+      {
+        "action": "search",
+        "object": "web"
+      }
+    ]
+  }
+]

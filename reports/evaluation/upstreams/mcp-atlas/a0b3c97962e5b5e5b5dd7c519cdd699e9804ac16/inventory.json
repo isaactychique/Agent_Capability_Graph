@@ -1,0 +1,412 @@
+{
+  "tasks": [],
+  "resources": [
+    {
+      "id": "airtable",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@felores/airtable-mcp-server@0.3.0"
+        ],
+        "env": {
+          "AIRTABLE_API_KEY": "${AIRTABLE_API_KEY}"
+        }
+      }
+    },
+    {
+      "id": "alchemy",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@alchemy/mcp-server@0.1.8"
+        ],
+        "env": {
+          "ALCHEMY_API_KEY": "${ALCHEMY_API_KEY}"
+        }
+      }
+    },
+    {
+      "id": "arxiv",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "arxiv-mcp-server==0.2.11"
+        ]
+      }
+    },
+    {
+      "id": "brave-search",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@modelcontextprotocol/server-brave-search@0.6.2"
+        ],
+        "env": {
+          "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+        }
+      }
+    },
+    {
+      "id": "calculator",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "mcp-server-calculator==0.2.0"
+        ]
+      }
+    },
+    {
+      "id": "cli-mcp-server",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "cli-mcp-server==0.2.5"
+        ],
+        "env": {
+          "ALLOWED_DIR": "/data",
+          "ALLOWED_COMMANDS": "ls,cat,find",
+          "ALLOWED_FLAGS": "ALL",
+          "MAX_COMMAND_LENGTH": "1024",
+          "COMMAND_TIMEOUT": "30",
+          "ALLOW_SHELL_OPERATORS": "false"
+        }
+      }
+    },
+    {
+      "id": "clinicaltrialsgov-mcp-server",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "clinicaltrialsgov-mcp-server@1.0.8"
+        ],
+        "env": {
+          "MCP_LOG_LEVEL": "info"
+        }
+      }
+    },
+    {
+      "id": "context7",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@upstash/context7-mcp@1.0.14"
+        ]
+      }
+    },
+    {
+      "id": "ddg-search",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "duckduckgo-mcp-server==0.5.0"
+        ]
+      }
+    },
+    {
+      "id": "desktop-commander",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@wonderwhy-er/desktop-commander@0.2.7"
+        ]
+      }
+    },
+    {
+      "id": "e2b-server",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@e2b/mcp-server@0.2.0"
+        ],
+        "env": {
+          "E2B_API_KEY": "${E2B_API_KEY}"
+        }
+      }
+    },
+    {
+      "id": "exa",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "exa-mcp-server@3.2.1"
+        ],
+        "env": {
+          "EXA_API_KEY": "${EXA_API_KEY}"
+        }
+      }
+    },
+    {
+      "id": "fetch",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "mcp-server-fetch==2025.4.7"
+        ]
+      }
+    },
+    {
+      "id": "filesystem",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@modelcontextprotocol/server-filesystem@2026.7.10",
+          "/data"
+        ]
+      }
+    },
+    {
+      "id": "git",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "mcp-server-git==2026.7.10"
+        ]
+      }
+    },
+    {
+      "id": "github",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "https://github.com/geobio/smitheryai-mcp-servers-github#68368436034fb0003a6d8ed91afc9d0a64142b84"
+        ],
+        "env": {
+          "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+        }
+      }
+    },
+    {
+      "id": "google-maps",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@modelcontextprotocol/server-google-maps@0.6.2"
+        ],
+        "env": {
+          "GOOGLE_MAPS_API_KEY": "${GOOGLE_MAPS_API_KEY}"
+        }
+      }
+    },
+    {
+      "id": "google-workspace",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@geobio/google-workspace-server@0.1.0"
+        ],
+        "env": {
+          "GOOGLE_CLIENT_ID": "${GOOGLE_CLIENT_ID}",
+          "GOOGLE_CLIENT_SECRET": "${GOOGLE_CLIENT_SECRET}",
+          "GOOGLE_REFRESH_TOKEN": "${GOOGLE_REFRESH_TOKEN}"
+        }
+      }
+    },
+    {
+      "id": "lara-translate",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@translated/lara-mcp@0.0.11"
+        ],
+        "env": {
+          "LARA_ACCESS_KEY_ID": "${LARA_ACCESS_KEY_ID}",
+          "LARA_ACCESS_KEY_SECRET": "${LARA_ACCESS_KEY_SECRET}"
+        }
+      }
+    },
+    {
+      "id": "mcp-code-executor",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@geobio/code_execution_server@0.2.1"
+        ],
+        "env": {
+          "CODE_STORAGE_DIR": "/data/repos/mcp_code_executor_workspace",
+          "ENV_TYPE": "venv-uv",
+          "UV_VENV_PATH": "/data/repos/mcp_code_executor_workspace/.venv"
+        }
+      }
+    },
+    {
+      "id": "mcp-server-code-runner",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "mcp-server-code-runner@0.1.7"
+        ]
+      }
+    },
+    {
+      "id": "memory",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@modelcontextprotocol/server-memory@2025.8.4"
+        ],
+        "env": {
+          "MEMORY_FILE_PATH": "/data/repos/memory_mcp_server/memories-for-mcp.json"
+        }
+      }
+    },
+    {
+      "id": "met-museum",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "metmuseum-mcp@0.9.2"
+        ]
+      }
+    },
+    {
+      "id": "mongodb",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "mongodb-mcp-server@0.2.0",
+          "--connectionString",
+          "${MONGODB_CONNECTION_STRING}"
+        ]
+      }
+    },
+    {
+      "id": "national-parks",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "mcp-server-nationalparks@1.0.1"
+        ],
+        "env": {
+          "NPS_API_KEY": "${NPS_API_KEY}"
+        }
+      }
+    },
+    {
+      "id": "notion",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@notionhq/notion-mcp-server@1.8.1"
+        ],
+        "env": {
+          "OPENAPI_MCP_HEADERS": "{\"Authorization\": \"Bearer ${NOTION_TOKEN}\", \"Notion-Version\": \"2022-06-28\" }"
+        }
+      }
+    },
+    {
+      "id": "open-library",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@geobio/mcp-open-library@0.1.6"
+        ]
+      }
+    },
+    {
+      "id": "osm-mcp-server",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "osm-mcp-server==0.1.1"
+        ]
+      }
+    },
+    {
+      "id": "oxylabs",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "oxylabs-mcp==0.4.1"
+        ],
+        "env": {
+          "OXYLABS_USERNAME": "${OXYLABS_USERNAME}",
+          "OXYLABS_PASSWORD": "${OXYLABS_PASSWORD}"
+        }
+      }
+    },
+    {
+      "id": "pubmed",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "--from",
+          "git+https://github.com/geobio/PubMed-MCP-Server.git@e452cfc7d23cd4c0248c177d7814df3d9e82ea3b",
+          "python",
+          "-m",
+          "pubmed_server"
+        ]
+      }
+    },
+    {
+      "id": "slack",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "slack-mcp-server@1.1.23",
+          "--transport",
+          "stdio"
+        ],
+        "env": {
+          "SLACK_MCP_XOXC_TOKEN": "${SLACK_MCP_XOXC_TOKEN}",
+          "SLACK_MCP_XOXD_TOKEN": "${SLACK_MCP_XOXD_TOKEN}"
+        }
+      }
+    },
+    {
+      "id": "twelvedata",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "mcp-server-twelve-data==0.2.5",
+          "-k",
+          "${TWELVE_DATA_API_KEY}"
+        ]
+      }
+    },
+    {
+      "id": "weather",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "https://github.com/geobio/smitheryai-mcp-servers-weather#3474c7841d00f5f40c087c5d2188a5c0f41bd134"
+        ]
+      }
+    },
+    {
+      "id": "weather-data",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "--from",
+          "git+https://github.com/geobio/weather-mcp-server@70b6a7c8183c8a3acc175f786f4b7be9c2ba66e4",
+          "weather-mcp-server"
+        ],
+        "env": {
+          "WEATHER_API_KEY": "${WEATHER_API_KEY}"
+        }
+      }
+    },
+    {
+      "id": "whois",
+      "declaration": {
+        "command": "npx",
+        "args": [
+          "@bharathvaj/whois-mcp@1.0.1"
+        ]
+      }
+    },
+    {
+      "id": "wikipedia",
+      "declaration": {
+        "command": "uvx",
+        "args": [
+          "--from",
+          "wikipedia-mcp==2.0.1",
+          "wikipedia-mcp"
+        ]
+      }
+    }
+  ]
+}

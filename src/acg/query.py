@@ -11,6 +11,22 @@ from acg.paths import ROOT as PROJECT_ROOT, GRAPH
 QUERY_DIR = PROJECT_ROOT / "queries"
 
 
+def render_query(template, parameters):
+    """One literal-safe parameter contract for individual and catalogue queries."""
+    import re
+    for token in set(re.findall(r'__[A-Z]+__', template)):
+        value = parameters.get(token)
+        if value is None or value == '':
+            raise ValueError(f'Missing parameter: {token}')
+        literal = Literal(value).n3()
+        # Format is historically quoted in the template; replace the whole term.
+        if token == '__FORMAT__':
+            template = template.replace('"__FORMAT__"', literal)
+        else:
+            template = template.replace(token, literal)
+    return template
+
+
 def add_arguments(parser):
     parser.add_argument(
         "query",
@@ -30,31 +46,14 @@ def execute(args, parser):
     query_path = args.query if args.query.is_file() else QUERY_DIR / args.query
     if not query_path.is_file():
         parser.error(f"SPARQL query not found: {args.query} (looked in {QUERY_DIR})")
-    graph = Graph()
-    graph_path = args.graph
-    graph.parse(graph_path, format="turtle")
-    query = query_path.read_text(encoding="utf-8")
-    if "__FORMAT__" in query:
-        if not args.format:
-            parser.error("--format is required for this query")
-        escaped_format = args.format.replace('\\', '\\\\').replace('"', '\\"')
-        query = query.replace("__FORMAT__", escaped_format)
-    if "__NAME__" in query:
-        if not args.name:
-            parser.error("--name is required for this query")
-        query = query.replace("__NAME__", Literal(args.name).n3())
-    if "__ACTION__" in query:
-        if not args.task_action:
-            parser.error("--action is required for this query")
-        query = query.replace("__ACTION__", Literal(args.task_action).n3())
-    if "__BUNDLE__" in query:
-        if not args.bundle:
-            parser.error("--bundle is required for this query")
-        query = query.replace("__BUNDLE__", Literal(args.bundle).n3())
-    if "__FIELD__" in query:
-        if not args.field:
-            parser.error("--field is required for this query")
-        query = query.replace("__FIELD__", Literal(args.field).n3())
+    try:
+        query = render_query(query_path.read_text(encoding="utf-8"), {
+            '__FORMAT__': args.format, '__NAME__': args.name, '__ACTION__': args.task_action,
+            '__BUNDLE__': args.bundle, '__FIELD__': args.field,
+        })
+    except ValueError as exc:
+        parser.error(str(exc))
+    graph = Graph().parse(args.graph, format="turtle")
     result = graph.query(query)
     columns = [str(v) for v in result.vars]
     print(" | ".join(columns))
@@ -68,11 +67,6 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     add_arguments(parser)
     execute(parser.parse_args(argv), parser)
-
-
-if __name__ == "__main__":
-    main()
-
 
 
 def competency_report():
@@ -113,11 +107,8 @@ def competency_report():
         ('CQ25','cq25_shared_skill_names',{})]
     graph=Graph().parse(GRAPH);rows=[]
     for cid,name,params in cases:
-        query=(QUERY_DIR/(name+'.rq')).read_text()
-        for key,value in params.items():
-            # __FORMAT__ is inside an existing quoted string; __NAME__ is a term.
-            query=query.replace(key, value if key=='__FORMAT__' else Literal(value).n3())
         try:
+            query=render_query((QUERY_DIR/(name+'.rq')).read_text(), params)
             count=len(list(graph.query(query)));status='executed';error=''
         except Exception as exc:
             count='';status='error';error=type(exc).__name__
@@ -128,3 +119,7 @@ def competency_report():
         writer.writeheader();writer.writerows(rows)
     print(f"Competency formulations: {len({r['cq'] for r in rows})}; executions: {len(rows)}; errors: {sum(r['status']=='error' for r in rows)}")
     if any(r['status']=='error' for r in rows):raise RuntimeError('Some competency queries failed')
+
+
+if __name__ == "__main__":
+    main()

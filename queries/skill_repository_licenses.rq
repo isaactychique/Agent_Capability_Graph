@@ -11,12 +11,12 @@ SELECT DISTINCT ?skill ?name ?fileSha ?parseStatus ?skillLicense ?skillLicenseSt
                   acg:sourceValueState ?repositoryLicenseState .
  OPTIONAL { ?repository schema:license ?repositoryLicense }
  OPTIONAL {
-  ?declaration a acg:SkillMetadataObservation ; acg:observesEntity ?skill ;
-               acg:gitBlobSha ?fileSha ; acg:metadataBasis "gitskills_release" ;
-               acg:observedFieldName ?field ; acg:sourceValueState ?sourceState .
-  VALUES ?field { "license" "licence" "skill_license" "metadata.license" "metadata.licence" "metadata.skill_license" }
-  OPTIONAL { ?declaration acg:hasObservedValue ?skillLicense }
+  ?declaration a acg:SkillPropertyStatement ;
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> ?skill ;
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> schema:license ;
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> ?skillLicense ;
+      acg:gitBlobSha ?fileSha ; acg:declarationBasis "gitskills_release" .
  }
- BIND(IF(BOUND(?declaration), ?sourceState,
-         IF(?parseStatus="parsed", "not_declared_in_parsed_content", "unknown_due_to_parse_status")) AS ?skillLicenseState)
+ BIND(IF(BOUND(?declaration), "present",
+         IF(?parseStatus="parsed", "no_projectable_license_in_parsed_content", "unknown_due_to_parse_status")) AS ?skillLicenseState)
 } ORDER BY ?name ?fileSha

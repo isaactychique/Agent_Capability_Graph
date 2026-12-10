@@ -10,7 +10,7 @@
 <urn:acg:ontology:> a owl:Ontology ;
     rdfs:label "Agent Capability Graph ontology"@en ;
     rdfs:comment "First project ontology for describing MCP servers, tools, Agent Skills, capabilities, and evidence. The namespace is provisional and local to this project; choose a stable public namespace before publishing."@en ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "0.2.0" .
 
 # Core discoverable entities
 
@@ -67,7 +67,7 @@ acg:QualitySignal a owl:Class ;
 
 acg:SourceDocument a owl:Class ;
     rdfs:label "Source document"@en ;
-    rdfs:comment "A reviewed README, SKILL.md, registry record, package manifest, protocol response, or other evidence document."@en ;
+    rdfs:comment "A collected or inspected README, SKILL.md, registry record, package manifest, protocol response, or other evidence document. Its presence does not imply human semantic approval."@en ;
     rdfs:subClassOf prov:Entity, schema:CreativeWork .
 
 acg:CapabilityAssertion a owl:Class ;
@@ -120,7 +120,8 @@ acg:assertionMethod a owl:ObjectProperty ;
 
 acg:basedOnSource a owl:ObjectProperty ;
     rdfs:label "based on source"@en ;
-    rdfs:domain acg:CapabilityAssertion ; rdfs:range acg:SourceDocument .
+    rdfs:range acg:SourceDocument ;
+    rdfs:comment "Source evidence shared by capability claims and extracted Skill facts. Subject constraints are checked with SHACL rather than inferring every fact to be a capability claim."@en .
 
 acg:documentedBy a owl:ObjectProperty ;
     rdfs:label "documented by"@en ;
@@ -145,8 +146,7 @@ acg:hasQualitySignal a owl:ObjectProperty ;
 
 acg:observesEntity a owl:ObjectProperty ;
     rdfs:label "observes entity"@en ;
-    rdfs:domain acg:MetadataObservation ;
-    rdfs:comment "Identifies the resource whose field was checked."@en .
+    rdfs:comment "Identifies the resource described by a metadata observation or matched source occurrence. It does not imply that every occurrence is a metadata observation."@en .
 
 acg:observedProperty a owl:ObjectProperty ;
     rdfs:label "observed property"@en ;
@@ -260,7 +260,8 @@ acg:evidenceType a owl:DatatypeProperty ; rdfs:range xsd:string .
 acg:stateChange a owl:DatatypeProperty ; rdfs:range xsd:boolean .
 acg:requiresAuthentication a owl:DatatypeProperty ; rdfs:range xsd:string .
 acg:evidenceText a owl:DatatypeProperty ; rdfs:range xsd:string .
-acg:repositoryUrl a owl:DatatypeProperty ; rdfs:range xsd:anyURI .
+acg:repositoryUrl a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "Repository URL recorded as source text; schema:url is used for resource links."@en .
 acg:registryUrl a owl:DatatypeProperty ; rdfs:range xsd:anyURI .
 acg:isLatest a owl:DatatypeProperty ; rdfs:range xsd:boolean .
 acg:requiredParameter a owl:DatatypeProperty ; rdfs:range xsd:string .
@@ -272,7 +273,8 @@ acg:allowedTool a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range
 acg:hasScripts a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:boolean .
 acg:hasReferences a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:boolean .
 acg:hasAssets a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:boolean .
-acg:skillPath a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string .
+acg:skillPath a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "Repository-relative Skill path, recorded on a Skill or its matched source occurrence."@en .
 
 # Initial controlled values
 
@@ -361,3 +363,17 @@ acg:unknownValue a acg:ObservationStatus ; rdfs:label "unknown source value"@en 
 
 acg:checksumSha256 a owl:DatatypeProperty ; rdfs:domain acg:SourceDocument ; rdfs:range xsd:string ;
     rdfs:comment "Verified byte-level SHA-256 of a named release asset, not a document-span hash."@en .
+
+# Standard declarations: direct values, optional statement-level provenance.
+schema:license a rdf:Property ;
+    rdfs:label "license"@en ;
+    rdfs:comment "Documented license name or license-file reference. Repository licenses are never inherited by Skills."@en .
+acg:compatibility rdfs:label "compatibility requirements"@en ;
+    rdfs:comment "Top-level environment requirements declared by the Skill; not tested compatibility."@en .
+acg:allowedTool rdfs:label "allowed tool declaration"@en ;
+    rdfs:comment "Declared allowed-tools string or source list member; not verified authorization or a resolved MCP tool link."@en .
+acg:SkillPropertyStatement a owl:Class ; rdfs:subClassOf rdf:Statement ;
+    rdfs:comment "Source provenance for a direct standard Skill property; not a generic metadata observation or an approval."@en .
+acg:sourceField a owl:DatatypeProperty ; rdfs:range xsd:string .
+acg:declarationBasis a owl:DatatypeProperty ; rdfs:range xsd:string .
+acg:declarationSha256 a owl:DatatypeProperty ; rdfs:range xsd:string .
