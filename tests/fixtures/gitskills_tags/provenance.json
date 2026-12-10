@@ -1,0 +1,8 @@
+{
+  "source_release": "gitskills-metadata-v1",
+  "dataset_revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "source_metadata_fields_sha256": "df5d4c2eca51aa2661dfe4dbd90f3cd5a846d1d372e58fdf4cdcd45fb26bf935",
+  "declarations": 16,
+  "selection": "One real declaration for each observed delimiter/flag plus typed date list and both scopes of a cross-scope duplicate. Not a representative sample.",
+  "fixture_sha256": "979c88117ff079fc6be648d9d7371d9d102931066c24beeea4835145fcf79854"
+}

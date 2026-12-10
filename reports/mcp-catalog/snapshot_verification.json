@@ -1,0 +1,6 @@
+{
+  "snapshot_pages": 802,
+  "matched_prior_page_checksums": 802,
+  "prior_audit_file_sha256": "a0c52eb493fdd6f0cf5509362468e4e14d66fddba6d96000bb6cdd06990e38c7",
+  "default_deleted_filter_verified_in_saved_openapi": true
+}

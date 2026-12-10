@@ -14,6 +14,8 @@
 | Review explicit rules | [Curation history and evidence](capabilities/override_curation.md) |
 | Understand selection / identifiers | [Corpus policy](architecture/corpus_policy.md), [URI design](architecture/uri_design.md) |
 | Import Lin's metadata | [Sources](data/data_sources.md), [release schema](data/gitskills.md), [integration](data/gitskills_integration.md), [metadata semantics](data/metadata_provenance.md) |
+| Process Lin's keyword delivery | [GitSkills tag rules, provenance and exports](data/gitskills_tags.md) |
+| Inspect Lin's expanded MCP inventory | [Registry catalogue and collected tool declarations](data/mcp_catalog.md) |
 | Run LLM extraction | [Workflow](llm/llm_workflow.md), [reference](llm/llm_extraction.md) |
 | Inspect extraction results | [Initial pilot](llm/llm_pilot.md), [23-Skill follow-up](llm/excluded_experiment.md) |
 | Check ontology / graph | [Ontology guide](../ontology/README.md), [SHACL](validation/validation.md), [human review](validation/capability_validation.md) |

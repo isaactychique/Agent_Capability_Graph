@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": {
+    "results_cover_targets": 0,
+    "no_extra_results": 0,
+    "result_keys_unique": 0,
+    "tool_keys_unique": 0,
+    "attempt_keys_unique": 0,
+    "results_have_attempts": 0,
+    "tool_source_consistency": 0,
+    "tool_attempt_consistency": 0,
+    "tools_have_results": 0,
+    "tools_have_attempts": 0,
+    "pages_have_attempts": 0,
+    "success_is_complete": 0,
+    "empty_is_empty": 0,
+    "per_target_tool_counts": 0,
+    "no_version_match_claims": 0
+  }
+}

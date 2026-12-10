@@ -1,0 +1,164 @@
+{
+  "scope": "full",
+  "rule_version": "gitskills-tags-v1",
+  "tag_declarations": 145874,
+  "declaring_contents": 145718,
+  "baseline": {
+    "definition": "Both scopes; strings trimmed and casefolded, no delimiter splitting; content pairs deduplicated",
+    "content_keyword_pairs": 697479,
+    "unique_keywords": 82761
+  },
+  "cleaned": {
+    "content_keyword_pairs": 748264,
+    "unique_keywords": 83376,
+    "contents_with_keywords": 144698,
+    "transformation_rows": 758812,
+    "string_segment_evidence": 756350,
+    "cross_scope_pairs": 439
+  },
+  "added_pairs": 60694,
+  "removed_pairs": 9909,
+  "flag_counts_per_transformation_row": {
+    "comma_split": 60704,
+    "empty_list": 493,
+    "empty_segment": 8,
+    "long_label": 363,
+    "non_string_declaration": 89,
+    "non_string_member": 1872,
+    "other_separator_present": 46
+  },
+  "delimiter_string_member_counts": {
+    "-": 189306,
+    ",": 9849,
+    "/": 9389,
+    ".": 2409,
+    "，": 60,
+    "\n": 26,
+    "、": 5,
+    ";": 1
+  },
+  "real_delimiter_examples": {
+    "-": {
+      "file_sha": "0000e45054402785f95f8bfc454b1774dd8b839e",
+      "scope": "top",
+      "raw_string": "access-control"
+    },
+    ",": {
+      "file_sha": "00044402dc0bc6d612d79cd52f9d6b51febf3570",
+      "scope": "metadata",
+      "raw_string": "github, pull-request, code-review, thread-management"
+    },
+    "/": {
+      "file_sha": "0015a406fcea859ab80b6e26f6d604f2ebc58c8d",
+      "scope": "top",
+      "raw_string": "domain/skills"
+    },
+    ".": {
+      "file_sha": "0067dc9333aba16bb7c0b615aaf8766f39f7233c",
+      "scope": "top",
+      "raw_string": "ubuntu-20.04"
+    },
+    "，": {
+      "file_sha": "06234912b90c877b1d550afccf7694dd8865a31a",
+      "scope": "top",
+      "raw_string": "风险评估，波动率，下行风险，集中度，仓位管理"
+    },
+    "\n": {
+      "file_sha": "133de7071be8862191b16c10010a0e6c41d224ad",
+      "scope": "top",
+      "raw_string": "- grafana\n- dashboards\n- visualization\n- monitoring\n- observability\n- alerting"
+    },
+    "、": {
+      "file_sha": "2d01cb5b45f9d929078695f87c787389ed336890",
+      "scope": "top",
+      "raw_string": "命理学、占卜、占星学、心理学、血型、星座"
+    },
+    ";": {
+      "file_sha": "6cf70c8caac4ab457f578f5dc329b74b0a8fd5f2",
+      "scope": "metadata",
+      "raw_string": "TL;DR"
+    }
+  },
+  "top_keywords": [
+    {
+      "keyword": "saas",
+      "content_count": 6912
+    },
+    {
+      "keyword": "security",
+      "content_count": 4771
+    },
+    {
+      "keyword": "automation",
+      "content_count": 4430
+    },
+    {
+      "keyword": "ai",
+      "content_count": 4411
+    },
+    {
+      "keyword": "api",
+      "content_count": 4291
+    },
+    {
+      "keyword": "cis",
+      "content_count": 3984
+    },
+    {
+      "keyword": "specialized",
+      "content_count": 3385
+    },
+    {
+      "keyword": "workflow",
+      "content_count": 3288
+    },
+    {
+      "keyword": "testing",
+      "content_count": 2925
+    },
+    {
+      "keyword": "expert",
+      "content_count": 2737
+    },
+    {
+      "keyword": "design",
+      "content_count": 2571
+    },
+    {
+      "keyword": "mcp",
+      "content_count": 2518
+    },
+    {
+      "keyword": "kubernetes",
+      "content_count": 2415
+    },
+    {
+      "keyword": "skill",
+      "content_count": 2401
+    },
+    {
+      "keyword": "database",
+      "content_count": 2347
+    },
+    {
+      "keyword": "artifact/skill",
+      "content_count": 2292
+    },
+    {
+      "keyword": "python",
+      "content_count": 2256
+    },
+    {
+      "keyword": "architecture",
+      "content_count": 2031
+    },
+    {
+      "keyword": "linux",
+      "content_count": 2023
+    },
+    {
+      "keyword": "analysis",
+      "content_count": 1991
+    }
+  ]
+}

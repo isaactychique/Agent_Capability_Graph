@@ -1,0 +1,19 @@
+{
+  "version": "gitskills-tags-v1",
+  "split_characters": [
+    ",",
+    "，"
+  ],
+  "case": "casefold",
+  "trim": true,
+  "flag_characters": [
+    ";",
+    "；",
+    "、",
+    "|",
+    "\n",
+    "\r",
+    "\t"
+  ],
+  "long_label_threshold": 80
+}

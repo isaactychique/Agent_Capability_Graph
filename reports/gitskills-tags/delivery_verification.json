@@ -1,0 +1,1042 @@
+{
+  "passed": true,
+  "checked_at": "2026-12-03T17:18:59.578769+00:00",
+  "checks": [
+    {
+      "check": "gitskills-keywords-v1:content_keywords.csv:checksum",
+      "passed": true,
+      "actual": "3298667f12099e36eba0b1e1d7cff9956c48b9a586ba3c51ad47fee739cd8383",
+      "expected": "3298667f12099e36eba0b1e1d7cff9956c48b9a586ba3c51ad47fee739cd8383"
+    },
+    {
+      "check": "gitskills-keywords-v1:content_keywords.parquet:checksum",
+      "passed": true,
+      "actual": "3e5308d7b7770f1cb3c71d1ea584cc983d84a24ed51e2c8e3d0a68868fdcf23f",
+      "expected": "3e5308d7b7770f1cb3c71d1ea584cc983d84a24ed51e2c8e3d0a68868fdcf23f"
+    },
+    {
+      "check": "gitskills-keywords-v1:input_manifest.json:checksum",
+      "passed": true,
+      "actual": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+      "expected": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f"
+    },
+    {
+      "check": "gitskills-keywords-v1:keyword_statistics.csv:checksum",
+      "passed": true,
+      "actual": "7f378e5c5c96931db5f1f19afd418a0db02d5ae84f52fdedb3450083690b746a",
+      "expected": "7f378e5c5c96931db5f1f19afd418a0db02d5ae84f52fdedb3450083690b746a"
+    },
+    {
+      "check": "gitskills-keywords-v1:keyword_statistics.parquet:checksum",
+      "passed": true,
+      "actual": "4d1f86dcb082e58f161944e1b1813fda353ba26ad8e2ea34fcf5073e5ade3d32",
+      "expected": "4d1f86dcb082e58f161944e1b1813fda353ba26ad8e2ea34fcf5073e5ade3d32"
+    },
+    {
+      "check": "gitskills-keywords-v1:pair_changes.csv:checksum",
+      "passed": true,
+      "actual": "fbcb53f88786761ca0d6a4ef4b03c744267ba7d7b66ef1589596b8edf440a368",
+      "expected": "fbcb53f88786761ca0d6a4ef4b03c744267ba7d7b66ef1589596b8edf440a368"
+    },
+    {
+      "check": "gitskills-keywords-v1:pair_changes.parquet:checksum",
+      "passed": true,
+      "actual": "343c3ddfd639dd077e9cfa0ca9dd29322e792ef35b3fd00057e57ba06cdb15a5",
+      "expected": "343c3ddfd639dd077e9cfa0ca9dd29322e792ef35b3fd00057e57ba06cdb15a5"
+    },
+    {
+      "check": "gitskills-keywords-v1:rules.json:checksum",
+      "passed": true,
+      "actual": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa",
+      "expected": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa"
+    },
+    {
+      "check": "gitskills-keywords-v1:summary.json:checksum",
+      "passed": true,
+      "actual": "af2123e6716f747971b742157fc1904230f1ff3b560ba0973028da085d66d51b",
+      "expected": "af2123e6716f747971b742157fc1904230f1ff3b560ba0973028da085d66d51b"
+    },
+    {
+      "check": "gitskills-keywords-v1:tag_declarations.csv:checksum",
+      "passed": true,
+      "actual": "6da02f13f7d36c61b4468f546f5a87c3f4718b5d5c923440c2b0a730e06480bc",
+      "expected": "6da02f13f7d36c61b4468f546f5a87c3f4718b5d5c923440c2b0a730e06480bc"
+    },
+    {
+      "check": "gitskills-keywords-v1:tag_declarations.parquet:checksum",
+      "passed": true,
+      "actual": "be2efb979052d81b1769f933bf9038198e59d6554c4c2a2855c5538641e77820",
+      "expected": "be2efb979052d81b1769f933bf9038198e59d6554c4c2a2855c5538641e77820"
+    },
+    {
+      "check": "gitskills-keywords-v1:transformations.csv:checksum",
+      "passed": true,
+      "actual": "98960b8e4c05f95813a634f0f91b896b55c402b86261a01a45f9fd257691dae0",
+      "expected": "98960b8e4c05f95813a634f0f91b896b55c402b86261a01a45f9fd257691dae0"
+    },
+    {
+      "check": "gitskills-keywords-v1:transformations.parquet:checksum",
+      "passed": true,
+      "actual": "cfdeb962bd9fffc96767d3287217ee2ea7952544d4024b187e54bf2a6158617a",
+      "expected": "cfdeb962bd9fffc96767d3287217ee2ea7952544d4024b187e54bf2a6158617a"
+    },
+    {
+      "check": "gitskills-keywords-v1:validation.json:checksum",
+      "passed": true,
+      "actual": "569037f759239893b1515d0d66cdeaf59964690d791a031a5efdeaed7b1e355a",
+      "expected": "569037f759239893b1515d0d66cdeaf59964690d791a031a5efdeaed7b1e355a"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:content_keywords.csv",
+      "passed": true,
+      "actual": "3298667f12099e36eba0b1e1d7cff9956c48b9a586ba3c51ad47fee739cd8383",
+      "expected": "3298667f12099e36eba0b1e1d7cff9956c48b9a586ba3c51ad47fee739cd8383"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:content_keywords.parquet",
+      "passed": true,
+      "actual": "3e5308d7b7770f1cb3c71d1ea584cc983d84a24ed51e2c8e3d0a68868fdcf23f",
+      "expected": "3e5308d7b7770f1cb3c71d1ea584cc983d84a24ed51e2c8e3d0a68868fdcf23f"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:input_manifest.json",
+      "passed": true,
+      "actual": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+      "expected": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:keyword_statistics.csv",
+      "passed": true,
+      "actual": "7f378e5c5c96931db5f1f19afd418a0db02d5ae84f52fdedb3450083690b746a",
+      "expected": "7f378e5c5c96931db5f1f19afd418a0db02d5ae84f52fdedb3450083690b746a"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:keyword_statistics.parquet",
+      "passed": true,
+      "actual": "4d1f86dcb082e58f161944e1b1813fda353ba26ad8e2ea34fcf5073e5ade3d32",
+      "expected": "4d1f86dcb082e58f161944e1b1813fda353ba26ad8e2ea34fcf5073e5ade3d32"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:manifest.json",
+      "passed": true,
+      "actual": "ab0df8ba2b1e53ab07a6b54d00995e8be7c7cf304cd3ba53c725abacccf02e22",
+      "expected": "ab0df8ba2b1e53ab07a6b54d00995e8be7c7cf304cd3ba53c725abacccf02e22"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:pair_changes.csv",
+      "passed": true,
+      "actual": "fbcb53f88786761ca0d6a4ef4b03c744267ba7d7b66ef1589596b8edf440a368",
+      "expected": "fbcb53f88786761ca0d6a4ef4b03c744267ba7d7b66ef1589596b8edf440a368"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:pair_changes.parquet",
+      "passed": true,
+      "actual": "343c3ddfd639dd077e9cfa0ca9dd29322e792ef35b3fd00057e57ba06cdb15a5",
+      "expected": "343c3ddfd639dd077e9cfa0ca9dd29322e792ef35b3fd00057e57ba06cdb15a5"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:rules.json",
+      "passed": true,
+      "actual": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa",
+      "expected": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:summary.json",
+      "passed": true,
+      "actual": "af2123e6716f747971b742157fc1904230f1ff3b560ba0973028da085d66d51b",
+      "expected": "af2123e6716f747971b742157fc1904230f1ff3b560ba0973028da085d66d51b"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:tag_declarations.csv",
+      "passed": true,
+      "actual": "6da02f13f7d36c61b4468f546f5a87c3f4718b5d5c923440c2b0a730e06480bc",
+      "expected": "6da02f13f7d36c61b4468f546f5a87c3f4718b5d5c923440c2b0a730e06480bc"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:tag_declarations.parquet",
+      "passed": true,
+      "actual": "be2efb979052d81b1769f933bf9038198e59d6554c4c2a2855c5538641e77820",
+      "expected": "be2efb979052d81b1769f933bf9038198e59d6554c4c2a2855c5538641e77820"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:transformations.csv",
+      "passed": true,
+      "actual": "98960b8e4c05f95813a634f0f91b896b55c402b86261a01a45f9fd257691dae0",
+      "expected": "98960b8e4c05f95813a634f0f91b896b55c402b86261a01a45f9fd257691dae0"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:transformations.parquet",
+      "passed": true,
+      "actual": "cfdeb962bd9fffc96767d3287217ee2ea7952544d4024b187e54bf2a6158617a",
+      "expected": "cfdeb962bd9fffc96767d3287217ee2ea7952544d4024b187e54bf2a6158617a"
+    },
+    {
+      "check": "gitskills-keywords-v1:SHA256SUMS:validation.json",
+      "passed": true,
+      "actual": "569037f759239893b1515d0d66cdeaf59964690d791a031a5efdeaed7b1e355a",
+      "expected": "569037f759239893b1515d0d66cdeaf59964690d791a031a5efdeaed7b1e355a"
+    },
+    {
+      "check": "gitskills-keywords-v1:code:__init__.py",
+      "passed": true,
+      "actual": "08cb7c6d0d0aeaf73ab4ba989983c16d9c0afa6c1b15e6488c0f3ed24d7ec692",
+      "expected": "08cb7c6d0d0aeaf73ab4ba989983c16d9c0afa6c1b15e6488c0f3ed24d7ec692"
+    },
+    {
+      "check": "gitskills-keywords-v1:code:__main__.py",
+      "passed": true,
+      "actual": "75f727f9e9dd1e7f9e5bfc231d9c11ae2ab74e740eabb4bde8f6bf369321d64e",
+      "expected": "75f727f9e9dd1e7f9e5bfc231d9c11ae2ab74e740eabb4bde8f6bf369321d64e"
+    },
+    {
+      "check": "gitskills-keywords-v1:code:aggregate.py",
+      "passed": true,
+      "actual": "ba4bc371cc3490bc14f6502cff47785caae8455f1f32b509c3d23e221d49fade",
+      "expected": "ba4bc371cc3490bc14f6502cff47785caae8455f1f32b509c3d23e221d49fade"
+    },
+    {
+      "check": "gitskills-keywords-v1:code:export.py",
+      "passed": true,
+      "actual": "34c96fc2760826ae6c8c2c8787de421990e0d0d3d5732ceea3fc81ea3613d5ed",
+      "expected": "34c96fc2760826ae6c8c2c8787de421990e0d0d3d5732ceea3fc81ea3613d5ed"
+    },
+    {
+      "check": "gitskills-keywords-v1:code:extract.py",
+      "passed": true,
+      "actual": "f59ad7bf49e76cdb3d5ccf0300ff14d547d4badd2872f802fbba0ca2eda6068a",
+      "expected": "f59ad7bf49e76cdb3d5ccf0300ff14d547d4badd2872f802fbba0ca2eda6068a"
+    },
+    {
+      "check": "gitskills-keywords-v1:code:inputs.py",
+      "passed": true,
+      "actual": "caf874d4cf6d8bda44857656df1f4bd4ec2e16df82c855c5bb4f9a0dbb04d5db",
+      "expected": "caf874d4cf6d8bda44857656df1f4bd4ec2e16df82c855c5bb4f9a0dbb04d5db"
+    },
+    {
+      "check": "gitskills-keywords-v1:code:rules.py",
+      "passed": true,
+      "actual": "97fec12e843de5373bc9d44cc6b51265f6d2077eb33ff77dbae3d6207605a797",
+      "expected": "97fec12e843de5373bc9d44cc6b51265f6d2077eb33ff77dbae3d6207605a797"
+    },
+    {
+      "check": "gitskills-keywords-v1:code:validate.py",
+      "passed": true,
+      "actual": "d0e5fc974e7b2db4330850ce8b2092899979d51559c036fefdc2aaedf39dca76",
+      "expected": "d0e5fc974e7b2db4330850ce8b2092899979d51559c036fefdc2aaedf39dca76"
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:tag_declarations",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:tag_declarations",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:transformations",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:transformations",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:content_keywords",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:content_keywords",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:keyword_statistics",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:keyword_statistics",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:pair_changes",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-v1:csv_parquet_equivalence:pair_changes",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:content_keywords.csv:checksum",
+      "passed": true,
+      "actual": "68fccad49ad03728aee573ecc37f3685598d79f7ef8e735efdfed0dadebd41d3",
+      "expected": "68fccad49ad03728aee573ecc37f3685598d79f7ef8e735efdfed0dadebd41d3"
+    },
+    {
+      "check": "gitskills-keywords-sample:content_keywords.parquet:checksum",
+      "passed": true,
+      "actual": "f2d1b424d420a2466d22feccbaf557d4038bceb7db2993fc6c84b48a620f43d5",
+      "expected": "f2d1b424d420a2466d22feccbaf557d4038bceb7db2993fc6c84b48a620f43d5"
+    },
+    {
+      "check": "gitskills-keywords-sample:input_manifest.json:checksum",
+      "passed": true,
+      "actual": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+      "expected": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f"
+    },
+    {
+      "check": "gitskills-keywords-sample:keyword_statistics.csv:checksum",
+      "passed": true,
+      "actual": "1610f1308d8f60ead6de8d852e3cc0ee4ae7d5df8e45d92d21aca7bea452adfa",
+      "expected": "1610f1308d8f60ead6de8d852e3cc0ee4ae7d5df8e45d92d21aca7bea452adfa"
+    },
+    {
+      "check": "gitskills-keywords-sample:keyword_statistics.parquet:checksum",
+      "passed": true,
+      "actual": "cdab690c89e04566ec13d77179f70ee49e4c65b087ebb371a73536d0b4165c94",
+      "expected": "cdab690c89e04566ec13d77179f70ee49e4c65b087ebb371a73536d0b4165c94"
+    },
+    {
+      "check": "gitskills-keywords-sample:pair_changes.csv:checksum",
+      "passed": true,
+      "actual": "d5d8e71a1ef51cfc53e63c566e23b617af3b6db31852653842ba8a82375a3733",
+      "expected": "d5d8e71a1ef51cfc53e63c566e23b617af3b6db31852653842ba8a82375a3733"
+    },
+    {
+      "check": "gitskills-keywords-sample:pair_changes.parquet:checksum",
+      "passed": true,
+      "actual": "8233ecfe5f9c5aecc775cb945b2bf518217af18c49e58164dd284dd78723313f",
+      "expected": "8233ecfe5f9c5aecc775cb945b2bf518217af18c49e58164dd284dd78723313f"
+    },
+    {
+      "check": "gitskills-keywords-sample:rules.json:checksum",
+      "passed": true,
+      "actual": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa",
+      "expected": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa"
+    },
+    {
+      "check": "gitskills-keywords-sample:summary.json:checksum",
+      "passed": true,
+      "actual": "13b87e553d6bedf33c71abe5af65dd5b068b59c38fa5dcfdf67e9ade863bdc9c",
+      "expected": "13b87e553d6bedf33c71abe5af65dd5b068b59c38fa5dcfdf67e9ade863bdc9c"
+    },
+    {
+      "check": "gitskills-keywords-sample:tag_declarations.csv:checksum",
+      "passed": true,
+      "actual": "3df63aa5ef98928b197277a280b5cd1d95a97cd1dfa1e8641f8dd7c47dcd81e6",
+      "expected": "3df63aa5ef98928b197277a280b5cd1d95a97cd1dfa1e8641f8dd7c47dcd81e6"
+    },
+    {
+      "check": "gitskills-keywords-sample:tag_declarations.parquet:checksum",
+      "passed": true,
+      "actual": "ff3aeb4a5a90a4e82b03460cf23708949e1c7a5ebc001a8f96001f5940072ea5",
+      "expected": "ff3aeb4a5a90a4e82b03460cf23708949e1c7a5ebc001a8f96001f5940072ea5"
+    },
+    {
+      "check": "gitskills-keywords-sample:transformations.csv:checksum",
+      "passed": true,
+      "actual": "163dcf09ca6965e548f8f89d38ab0da934b04d0731677680c03b1791edb6fc68",
+      "expected": "163dcf09ca6965e548f8f89d38ab0da934b04d0731677680c03b1791edb6fc68"
+    },
+    {
+      "check": "gitskills-keywords-sample:transformations.parquet:checksum",
+      "passed": true,
+      "actual": "f992b473d082f1c63b76c59d483f65035822edce2f04d65c6bb768c2ef6eef87",
+      "expected": "f992b473d082f1c63b76c59d483f65035822edce2f04d65c6bb768c2ef6eef87"
+    },
+    {
+      "check": "gitskills-keywords-sample:validation.json:checksum",
+      "passed": true,
+      "actual": "9996f5531e42d9c53ec8980dcf5c8aece6098f4d07c5484cc9ac5586f34dda11",
+      "expected": "9996f5531e42d9c53ec8980dcf5c8aece6098f4d07c5484cc9ac5586f34dda11"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:content_keywords.csv",
+      "passed": true,
+      "actual": "68fccad49ad03728aee573ecc37f3685598d79f7ef8e735efdfed0dadebd41d3",
+      "expected": "68fccad49ad03728aee573ecc37f3685598d79f7ef8e735efdfed0dadebd41d3"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:content_keywords.parquet",
+      "passed": true,
+      "actual": "f2d1b424d420a2466d22feccbaf557d4038bceb7db2993fc6c84b48a620f43d5",
+      "expected": "f2d1b424d420a2466d22feccbaf557d4038bceb7db2993fc6c84b48a620f43d5"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:input_manifest.json",
+      "passed": true,
+      "actual": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+      "expected": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:keyword_statistics.csv",
+      "passed": true,
+      "actual": "1610f1308d8f60ead6de8d852e3cc0ee4ae7d5df8e45d92d21aca7bea452adfa",
+      "expected": "1610f1308d8f60ead6de8d852e3cc0ee4ae7d5df8e45d92d21aca7bea452adfa"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:keyword_statistics.parquet",
+      "passed": true,
+      "actual": "cdab690c89e04566ec13d77179f70ee49e4c65b087ebb371a73536d0b4165c94",
+      "expected": "cdab690c89e04566ec13d77179f70ee49e4c65b087ebb371a73536d0b4165c94"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:manifest.json",
+      "passed": true,
+      "actual": "4b22ebf8fadbc59a8298758c9bfb274c41fd4c2f1fa825d0f06c410bdc2ebf5e",
+      "expected": "4b22ebf8fadbc59a8298758c9bfb274c41fd4c2f1fa825d0f06c410bdc2ebf5e"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:pair_changes.csv",
+      "passed": true,
+      "actual": "d5d8e71a1ef51cfc53e63c566e23b617af3b6db31852653842ba8a82375a3733",
+      "expected": "d5d8e71a1ef51cfc53e63c566e23b617af3b6db31852653842ba8a82375a3733"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:pair_changes.parquet",
+      "passed": true,
+      "actual": "8233ecfe5f9c5aecc775cb945b2bf518217af18c49e58164dd284dd78723313f",
+      "expected": "8233ecfe5f9c5aecc775cb945b2bf518217af18c49e58164dd284dd78723313f"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:rules.json",
+      "passed": true,
+      "actual": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa",
+      "expected": "96baa1bdadc4e5f6a050fca445ac3dda8cd5df44d837e8f3a394906bba238daa"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:summary.json",
+      "passed": true,
+      "actual": "13b87e553d6bedf33c71abe5af65dd5b068b59c38fa5dcfdf67e9ade863bdc9c",
+      "expected": "13b87e553d6bedf33c71abe5af65dd5b068b59c38fa5dcfdf67e9ade863bdc9c"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:tag_declarations.csv",
+      "passed": true,
+      "actual": "3df63aa5ef98928b197277a280b5cd1d95a97cd1dfa1e8641f8dd7c47dcd81e6",
+      "expected": "3df63aa5ef98928b197277a280b5cd1d95a97cd1dfa1e8641f8dd7c47dcd81e6"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:tag_declarations.parquet",
+      "passed": true,
+      "actual": "ff3aeb4a5a90a4e82b03460cf23708949e1c7a5ebc001a8f96001f5940072ea5",
+      "expected": "ff3aeb4a5a90a4e82b03460cf23708949e1c7a5ebc001a8f96001f5940072ea5"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:transformations.csv",
+      "passed": true,
+      "actual": "163dcf09ca6965e548f8f89d38ab0da934b04d0731677680c03b1791edb6fc68",
+      "expected": "163dcf09ca6965e548f8f89d38ab0da934b04d0731677680c03b1791edb6fc68"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:transformations.parquet",
+      "passed": true,
+      "actual": "f992b473d082f1c63b76c59d483f65035822edce2f04d65c6bb768c2ef6eef87",
+      "expected": "f992b473d082f1c63b76c59d483f65035822edce2f04d65c6bb768c2ef6eef87"
+    },
+    {
+      "check": "gitskills-keywords-sample:SHA256SUMS:validation.json",
+      "passed": true,
+      "actual": "9996f5531e42d9c53ec8980dcf5c8aece6098f4d07c5484cc9ac5586f34dda11",
+      "expected": "9996f5531e42d9c53ec8980dcf5c8aece6098f4d07c5484cc9ac5586f34dda11"
+    },
+    {
+      "check": "gitskills-keywords-sample:code:__init__.py",
+      "passed": true,
+      "actual": "08cb7c6d0d0aeaf73ab4ba989983c16d9c0afa6c1b15e6488c0f3ed24d7ec692",
+      "expected": "08cb7c6d0d0aeaf73ab4ba989983c16d9c0afa6c1b15e6488c0f3ed24d7ec692"
+    },
+    {
+      "check": "gitskills-keywords-sample:code:__main__.py",
+      "passed": true,
+      "actual": "75f727f9e9dd1e7f9e5bfc231d9c11ae2ab74e740eabb4bde8f6bf369321d64e",
+      "expected": "75f727f9e9dd1e7f9e5bfc231d9c11ae2ab74e740eabb4bde8f6bf369321d64e"
+    },
+    {
+      "check": "gitskills-keywords-sample:code:aggregate.py",
+      "passed": true,
+      "actual": "ba4bc371cc3490bc14f6502cff47785caae8455f1f32b509c3d23e221d49fade",
+      "expected": "ba4bc371cc3490bc14f6502cff47785caae8455f1f32b509c3d23e221d49fade"
+    },
+    {
+      "check": "gitskills-keywords-sample:code:export.py",
+      "passed": true,
+      "actual": "34c96fc2760826ae6c8c2c8787de421990e0d0d3d5732ceea3fc81ea3613d5ed",
+      "expected": "34c96fc2760826ae6c8c2c8787de421990e0d0d3d5732ceea3fc81ea3613d5ed"
+    },
+    {
+      "check": "gitskills-keywords-sample:code:extract.py",
+      "passed": true,
+      "actual": "f59ad7bf49e76cdb3d5ccf0300ff14d547d4badd2872f802fbba0ca2eda6068a",
+      "expected": "f59ad7bf49e76cdb3d5ccf0300ff14d547d4badd2872f802fbba0ca2eda6068a"
+    },
+    {
+      "check": "gitskills-keywords-sample:code:inputs.py",
+      "passed": true,
+      "actual": "caf874d4cf6d8bda44857656df1f4bd4ec2e16df82c855c5bb4f9a0dbb04d5db",
+      "expected": "caf874d4cf6d8bda44857656df1f4bd4ec2e16df82c855c5bb4f9a0dbb04d5db"
+    },
+    {
+      "check": "gitskills-keywords-sample:code:rules.py",
+      "passed": true,
+      "actual": "97fec12e843de5373bc9d44cc6b51265f6d2077eb33ff77dbae3d6207605a797",
+      "expected": "97fec12e843de5373bc9d44cc6b51265f6d2077eb33ff77dbae3d6207605a797"
+    },
+    {
+      "check": "gitskills-keywords-sample:code:validate.py",
+      "passed": true,
+      "actual": "d0e5fc974e7b2db4330850ce8b2092899979d51559c036fefdc2aaedf39dca76",
+      "expected": "d0e5fc974e7b2db4330850ce8b2092899979d51559c036fefdc2aaedf39dca76"
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:tag_declarations",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:tag_declarations",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:transformations",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:transformations",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:content_keywords",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:content_keywords",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:keyword_statistics",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:keyword_statistics",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:pair_changes",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "gitskills-keywords-sample:csv_parquet_equivalence:pair_changes",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "sample_deterministic:keyword_statistics.parquet",
+      "passed": true,
+      "actual": "cdab690c89e04566ec13d77179f70ee49e4c65b087ebb371a73536d0b4165c94",
+      "expected": "cdab690c89e04566ec13d77179f70ee49e4c65b087ebb371a73536d0b4165c94"
+    },
+    {
+      "check": "sample_deterministic:transformations.csv",
+      "passed": true,
+      "actual": "163dcf09ca6965e548f8f89d38ab0da934b04d0731677680c03b1791edb6fc68",
+      "expected": "163dcf09ca6965e548f8f89d38ab0da934b04d0731677680c03b1791edb6fc68"
+    },
+    {
+      "check": "sample_deterministic:content_keywords.parquet",
+      "passed": true,
+      "actual": "f2d1b424d420a2466d22feccbaf557d4038bceb7db2993fc6c84b48a620f43d5",
+      "expected": "f2d1b424d420a2466d22feccbaf557d4038bceb7db2993fc6c84b48a620f43d5"
+    },
+    {
+      "check": "sample_deterministic:tag_declarations.csv",
+      "passed": true,
+      "actual": "3df63aa5ef98928b197277a280b5cd1d95a97cd1dfa1e8641f8dd7c47dcd81e6",
+      "expected": "3df63aa5ef98928b197277a280b5cd1d95a97cd1dfa1e8641f8dd7c47dcd81e6"
+    },
+    {
+      "check": "sample_deterministic:transformations.parquet",
+      "passed": true,
+      "actual": "f992b473d082f1c63b76c59d483f65035822edce2f04d65c6bb768c2ef6eef87",
+      "expected": "f992b473d082f1c63b76c59d483f65035822edce2f04d65c6bb768c2ef6eef87"
+    },
+    {
+      "check": "sample_deterministic:keyword_statistics.csv",
+      "passed": true,
+      "actual": "1610f1308d8f60ead6de8d852e3cc0ee4ae7d5df8e45d92d21aca7bea452adfa",
+      "expected": "1610f1308d8f60ead6de8d852e3cc0ee4ae7d5df8e45d92d21aca7bea452adfa"
+    },
+    {
+      "check": "sample_deterministic:tag_declarations.parquet",
+      "passed": true,
+      "actual": "ff3aeb4a5a90a4e82b03460cf23708949e1c7a5ebc001a8f96001f5940072ea5",
+      "expected": "ff3aeb4a5a90a4e82b03460cf23708949e1c7a5ebc001a8f96001f5940072ea5"
+    },
+    {
+      "check": "sample_deterministic:content_keywords.csv",
+      "passed": true,
+      "actual": "68fccad49ad03728aee573ecc37f3685598d79f7ef8e735efdfed0dadebd41d3",
+      "expected": "68fccad49ad03728aee573ecc37f3685598d79f7ef8e735efdfed0dadebd41d3"
+    },
+    {
+      "check": "sample_deterministic:pair_changes.csv",
+      "passed": true,
+      "actual": "d5d8e71a1ef51cfc53e63c566e23b617af3b6db31852653842ba8a82375a3733",
+      "expected": "d5d8e71a1ef51cfc53e63c566e23b617af3b6db31852653842ba8a82375a3733"
+    },
+    {
+      "check": "sample_deterministic:pair_changes.parquet",
+      "passed": true,
+      "actual": "8233ecfe5f9c5aecc775cb945b2bf518217af18c49e58164dd284dd78723313f",
+      "expected": "8233ecfe5f9c5aecc775cb945b2bf518217af18c49e58164dd284dd78723313f"
+    },
+    {
+      "check": "remote_release_digest:contents.parquet",
+      "passed": true,
+      "actual": "sha256:21f9769629d5ef67929a8e130da9c999751faf4952a80bd7559c4defef13af58",
+      "expected": "sha256:21f9769629d5ef67929a8e130da9c999751faf4952a80bd7559c4defef13af58"
+    },
+    {
+      "check": "remote_release_digest:manifest.json",
+      "passed": true,
+      "actual": "sha256:da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+      "expected": "sha256:da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f"
+    },
+    {
+      "check": "remote_release_digest:metadata_fields.parquet",
+      "passed": true,
+      "actual": "sha256:df5d4c2eca51aa2661dfe4dbd90f3cd5a846d1d372e58fdf4cdcd45fb26bf935",
+      "expected": "sha256:df5d4c2eca51aa2661dfe4dbd90f3cd5a846d1d372e58fdf4cdcd45fb26bf935"
+    },
+    {
+      "check": "remote_release_digest:occurrences.parquet",
+      "passed": true,
+      "actual": "sha256:c67a8fc57e0b909b411c7d8aa900d4655a273bba760574d21b908421a3f5b2d7",
+      "expected": "sha256:c67a8fc57e0b909b411c7d8aa900d4655a273bba760574d21b908421a3f5b2d7"
+    },
+    {
+      "check": "remote_release_digest:repositories.parquet",
+      "passed": true,
+      "actual": "sha256:de24f4bd1b437d1bf296681d6452a3ec1598159bb216a904235521132b4612b5",
+      "expected": "sha256:de24f4bd1b437d1bf296681d6452a3ec1598159bb216a904235521132b4612b5"
+    },
+    {
+      "check": "remote_release_digest:SHA256SUMS",
+      "passed": true,
+      "actual": "sha256:18efe9d51b41ef70e1087d86a04ac30d4c74a229568561e5734fa97f7a6f74f9",
+      "expected": "sha256:18efe9d51b41ef70e1087d86a04ac30d4c74a229568561e5734fa97f7a6f74f9"
+    },
+    {
+      "check": "old_baseline_pairs",
+      "passed": true,
+      "actual": 697479,
+      "expected": 697479
+    },
+    {
+      "check": "old_baseline_keywords",
+      "passed": true,
+      "actual": 82761,
+      "expected": 82761
+    },
+    {
+      "check": "before_after_arithmetic",
+      "passed": true,
+      "actual": 748264,
+      "expected": 748264
+    },
+    {
+      "check": "main_unchanged",
+      "passed": true,
+      "actual": "b6464c9c5bada8caf045c4d3ad8bef65e7de35d4",
+      "expected": "b6464c9c5bada8caf045c4d3ad8bef65e7de35d4"
+    },
+    {
+      "check": "real_fixture:0000e45054402785f95f8bfc454b1774dd8b839e:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "0000e45054402785f95f8bfc454b1774dd8b839e",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"iam\",\"identity\",\"access-control\",\"governance\",\"sailpoint\",\"iga\",\"lifecycle\"]"
+      },
+      "expected": {
+        "file_sha": "0000e45054402785f95f8bfc454b1774dd8b839e",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"iam\",\"identity\",\"access-control\",\"governance\",\"sailpoint\",\"iga\",\"lifecycle\"]"
+      }
+    },
+    {
+      "check": "real_fixture:00044402dc0bc6d612d79cd52f9d6b51febf3570:metadata",
+      "passed": true,
+      "actual": {
+        "file_sha": "00044402dc0bc6d612d79cd52f9d6b51febf3570",
+        "scope": "metadata",
+        "field": "tags",
+        "value_type": "string",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "\"github, pull-request, code-review, thread-management\""
+      },
+      "expected": {
+        "file_sha": "00044402dc0bc6d612d79cd52f9d6b51febf3570",
+        "scope": "metadata",
+        "field": "tags",
+        "value_type": "string",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "\"github, pull-request, code-review, thread-management\""
+      }
+    },
+    {
+      "check": "real_fixture:000ae3d6c059cc82489f65945027a8fb4626bae3:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "000ae3d6c059cc82489f65945027a8fb4626bae3",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "empty",
+        "value_encoding": "json",
+        "value_json": "[]"
+      },
+      "expected": {
+        "file_sha": "000ae3d6c059cc82489f65945027a8fb4626bae3",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "empty",
+        "value_encoding": "json",
+        "value_json": "[]"
+      }
+    },
+    {
+      "check": "real_fixture:0015a406fcea859ab80b6e26f6d604f2ebc58c8d:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "0015a406fcea859ab80b6e26f6d604f2ebc58c8d",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"domain/skills\",\"artifact/skill\",\"source/skills-everything-cc\"]"
+      },
+      "expected": {
+        "file_sha": "0015a406fcea859ab80b6e26f6d604f2ebc58c8d",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"domain/skills\",\"artifact/skill\",\"source/skills-everything-cc\"]"
+      }
+    },
+    {
+      "check": "real_fixture:0056f7d2baa89c9e665b33d64455843ae4be61ea:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "0056f7d2baa89c9e665b33d64455843ae4be61ea",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"data\",\"skill\",64]"
+      },
+      "expected": {
+        "file_sha": "0056f7d2baa89c9e665b33d64455843ae4be61ea",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"data\",\"skill\",64]"
+      }
+    },
+    {
+      "check": "real_fixture:0067dc9333aba16bb7c0b615aaf8766f39f7233c:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "0067dc9333aba16bb7c0b615aaf8766f39f7233c",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"cis\",\"ubuntu\",\"linux\",\"ubuntu-20.04\",\"file-permissions\"]"
+      },
+      "expected": {
+        "file_sha": "0067dc9333aba16bb7c0b615aaf8766f39f7233c",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"cis\",\"ubuntu\",\"linux\",\"ubuntu-20.04\",\"file-permissions\"]"
+      }
+    },
+    {
+      "check": "real_fixture:007eb7b0b0d761d04a9f0462d5363a4b5e04ab44:metadata",
+      "passed": true,
+      "actual": {
+        "file_sha": "007eb7b0b0d761d04a9f0462d5363a4b5e04ab44",
+        "scope": "metadata",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"typescript\",\"javascript\",\"frontend\",\"backend\",\"nodejs\"]"
+      },
+      "expected": {
+        "file_sha": "007eb7b0b0d761d04a9f0462d5363a4b5e04ab44",
+        "scope": "metadata",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"typescript\",\"javascript\",\"frontend\",\"backend\",\"nodejs\"]"
+      }
+    },
+    {
+      "check": "real_fixture:007eb7b0b0d761d04a9f0462d5363a4b5e04ab44:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "007eb7b0b0d761d04a9f0462d5363a4b5e04ab44",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"typescript\",\"javascript\",\"web\",\"programming\",\"types\"]"
+      },
+      "expected": {
+        "file_sha": "007eb7b0b0d761d04a9f0462d5363a4b5e04ab44",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"typescript\",\"javascript\",\"web\",\"programming\",\"types\"]"
+      }
+    },
+    {
+      "check": "real_fixture:00ae2d86230f77ab5cbe464b826b3faea234566b:metadata",
+      "passed": true,
+      "actual": {
+        "file_sha": "00ae2d86230f77ab5cbe464b826b3faea234566b",
+        "scope": "metadata",
+        "field": "tags",
+        "value_type": "string",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "\"accessibility stress-management checklist step-by-step advanced javascript testing automation\""
+      },
+      "expected": {
+        "file_sha": "00ae2d86230f77ab5cbe464b826b3faea234566b",
+        "scope": "metadata",
+        "field": "tags",
+        "value_type": "string",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "\"accessibility stress-management checklist step-by-step advanced javascript testing automation\""
+      }
+    },
+    {
+      "check": "real_fixture:0248b8101b457871ed77fb86a766d2361727d4b5:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "0248b8101b457871ed77fb86a766d2361727d4b5",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "null",
+        "value_state": "empty",
+        "value_encoding": "json",
+        "value_json": "null"
+      },
+      "expected": {
+        "file_sha": "0248b8101b457871ed77fb86a766d2361727d4b5",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "null",
+        "value_state": "empty",
+        "value_encoding": "json",
+        "value_json": "null"
+      }
+    },
+    {
+      "check": "real_fixture:06234912b90c877b1d550afccf7694dd8865a31a:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "06234912b90c877b1d550afccf7694dd8865a31a",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"风险评估，波动率，下行风险，集中度，仓位管理\"]"
+      },
+      "expected": {
+        "file_sha": "06234912b90c877b1d550afccf7694dd8865a31a",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"风险评估，波动率，下行风险，集中度，仓位管理\"]"
+      }
+    },
+    {
+      "check": "real_fixture:133de7071be8862191b16c10010a0e6c41d224ad:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "133de7071be8862191b16c10010a0e6c41d224ad",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "string",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "\"- grafana\\n- dashboards\\n- visualization\\n- monitoring\\n- observability\\n- alerting\""
+      },
+      "expected": {
+        "file_sha": "133de7071be8862191b16c10010a0e6c41d224ad",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "string",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "\"- grafana\\n- dashboards\\n- visualization\\n- monitoring\\n- observability\\n- alerting\""
+      }
+    },
+    {
+      "check": "real_fixture:178580ea537e2374d2fe8f5cea9722d18ae5fbed:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "178580ea537e2374d2fe8f5cea9722d18ae5fbed",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"[\",\"\\\"\",\"c\",\"o\",\"m\",\"p\",\"l\",\"y\",\",\",\"s\",\"e\",\"u\",\"r\",\"i\",\"t\",\"]\"]"
+      },
+      "expected": {
+        "file_sha": "178580ea537e2374d2fe8f5cea9722d18ae5fbed",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"[\",\"\\\"\",\"c\",\"o\",\"m\",\"p\",\"l\",\"y\",\",\",\"s\",\"e\",\"u\",\"r\",\"i\",\"t\",\"]\"]"
+      }
+    },
+    {
+      "check": "real_fixture:2d01cb5b45f9d929078695f87c787389ed336890:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "2d01cb5b45f9d929078695f87c787389ed336890",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"命理学、占卜、占星学、心理学、血型、星座\"]"
+      },
+      "expected": {
+        "file_sha": "2d01cb5b45f9d929078695f87c787389ed336890",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"命理学、占卜、占星学、心理学、血型、星座\"]"
+      }
+    },
+    {
+      "check": "real_fixture:6cf70c8caac4ab457f578f5dc329b74b0a8fd5f2:metadata",
+      "passed": true,
+      "actual": {
+        "file_sha": "6cf70c8caac4ab457f578f5dc329b74b0a8fd5f2",
+        "scope": "metadata",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"Summary\",\"TL;DR\",\"Key-Points\",\"Meeting-Notes\",\"Condensation\",\"Extraction\"]"
+      },
+      "expected": {
+        "file_sha": "6cf70c8caac4ab457f578f5dc329b74b0a8fd5f2",
+        "scope": "metadata",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "json",
+        "value_json": "[\"Summary\",\"TL;DR\",\"Key-Points\",\"Meeting-Notes\",\"Condensation\",\"Extraction\"]"
+      }
+    },
+    {
+      "check": "real_fixture:83255c6978ce70373ac00ea8df7badad533f6c06:top",
+      "passed": true,
+      "actual": {
+        "file_sha": "83255c6978ce70373ac00ea8df7badad533f6c06",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "typed_json",
+        "value_json": "{\"type\":\"list\",\"id\":0,\"items\":[{\"type\":\"string\",\"value\":\"log\"},{\"type\":\"string\",\"value\":\"daily\"},{\"type\":\"string\",\"value\":\"hermes\"},{\"type\":\"string\",\"value\":\"config\"},{\"type\":\"date\",\"value\":\"2026-05-08\"}]}"
+      },
+      "expected": {
+        "file_sha": "83255c6978ce70373ac00ea8df7badad533f6c06",
+        "scope": "top",
+        "field": "tags",
+        "value_type": "list",
+        "value_state": "present",
+        "value_encoding": "typed_json",
+        "value_json": "{\"type\":\"list\",\"id\":0,\"items\":[{\"type\":\"string\",\"value\":\"log\"},{\"type\":\"string\",\"value\":\"daily\"},{\"type\":\"string\",\"value\":\"hermes\"},{\"type\":\"string\",\"value\":\"config\"},{\"type\":\"date\",\"value\":\"2026-05-08\"}]}"
+      }
+    }
+  ]
+}

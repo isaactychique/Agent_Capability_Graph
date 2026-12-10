@@ -1,0 +1,2324 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "attempts.csv:sha256",
+      "actual": "67bcb021642e4437b1a5b87064b926ac3b21aa4cd973885004fdaf481e7d1919",
+      "expected": "67bcb021642e4437b1a5b87064b926ac3b21aa4cd973885004fdaf481e7d1919",
+      "passed": true
+    },
+    {
+      "check": "attempts.csv:bytes",
+      "actual": 53647059,
+      "expected": 53647059,
+      "passed": true
+    },
+    {
+      "check": "attempts.parquet:sha256",
+      "actual": "04ef6e70d73637db3889a82fcb0f1fa9d2ff855548dade50a369bcf2a4f8916f",
+      "expected": "04ef6e70d73637db3889a82fcb0f1fa9d2ff855548dade50a369bcf2a4f8916f",
+      "passed": true
+    },
+    {
+      "check": "attempts.parquet:bytes",
+      "actual": 14790694,
+      "expected": 14790694,
+      "passed": true
+    },
+    {
+      "check": "attempts.parquet:rows",
+      "actual": 56311,
+      "expected": 56311,
+      "passed": true
+    },
+    {
+      "check": "attempts:parquet_to_csv_sha256",
+      "actual": "67bcb021642e4437b1a5b87064b926ac3b21aa4cd973885004fdaf481e7d1919",
+      "expected": "67bcb021642e4437b1a5b87064b926ac3b21aa4cd973885004fdaf481e7d1919",
+      "passed": true
+    },
+    {
+      "check": "collection_complete.json:sha256",
+      "actual": "dda6d04367e21d42bd28c23fb8d4e9e48a7a6e5f7b1c801a279185d75b9607aa",
+      "expected": "dda6d04367e21d42bd28c23fb8d4e9e48a7a6e5f7b1c801a279185d75b9607aa",
+      "passed": true
+    },
+    {
+      "check": "collection_complete.json:bytes",
+      "actual": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "check": "collection_config.json:sha256",
+      "actual": "5f56c4c187a73fc245b79b5b4705733b0863a0f7946ee5fe2dfe5085e6f3eb61",
+      "expected": "5f56c4c187a73fc245b79b5b4705733b0863a0f7946ee5fe2dfe5085e6f3eb61",
+      "passed": true
+    },
+    {
+      "check": "collection_config.json:bytes",
+      "actual": 965,
+      "expected": 965,
+      "passed": true
+    },
+    {
+      "check": "collection_results.csv:sha256",
+      "actual": "9bd7c10f6b27ef16579fa4826b8cdd5fdc4f04050ca9424508e7163f20df3f9e",
+      "expected": "9bd7c10f6b27ef16579fa4826b8cdd5fdc4f04050ca9424508e7163f20df3f9e",
+      "passed": true
+    },
+    {
+      "check": "collection_results.csv:bytes",
+      "actual": 27039217,
+      "expected": 27039217,
+      "passed": true
+    },
+    {
+      "check": "collection_results.parquet:sha256",
+      "actual": "66739c16ca0def6319f3f214ed3c6b67fec7581a576240310d010fd508c6f3aa",
+      "expected": "66739c16ca0def6319f3f214ed3c6b67fec7581a576240310d010fd508c6f3aa",
+      "passed": true
+    },
+    {
+      "check": "collection_results.parquet:bytes",
+      "actual": 10881910,
+      "expected": 10881910,
+      "passed": true
+    },
+    {
+      "check": "collection_results.parquet:rows",
+      "actual": 89881,
+      "expected": 89881,
+      "passed": true
+    },
+    {
+      "check": "collection_results:parquet_to_csv_sha256",
+      "actual": "9bd7c10f6b27ef16579fa4826b8cdd5fdc4f04050ca9424508e7163f20df3f9e",
+      "expected": "9bd7c10f6b27ef16579fa4826b8cdd5fdc4f04050ca9424508e7163f20df3f9e",
+      "passed": true
+    },
+    {
+      "check": "collection_runs.json:sha256",
+      "actual": "7f324dcee05c1375bacdedd1976646887ec3430d9afaf530d29981ddc36b1cb9",
+      "expected": "7f324dcee05c1375bacdedd1976646887ec3430d9afaf530d29981ddc36b1cb9",
+      "passed": true
+    },
+    {
+      "check": "collection_runs.json:bytes",
+      "actual": 6945,
+      "expected": 6945,
+      "passed": true
+    },
+    {
+      "check": "field_completeness.csv:sha256",
+      "actual": "89b16fa379e3283572cf048c8b90b96626debbaafb2bea27cddc6aa3bbcbb373",
+      "expected": "89b16fa379e3283572cf048c8b90b96626debbaafb2bea27cddc6aa3bbcbb373",
+      "passed": true
+    },
+    {
+      "check": "field_completeness.csv:bytes",
+      "actual": 257,
+      "expected": 257,
+      "passed": true
+    },
+    {
+      "check": "field_completeness.parquet:sha256",
+      "actual": "6dedc911d2572f7846da13a7793c1e9a54acd10a9b79bd32befa7e0e993e7e83",
+      "expected": "6dedc911d2572f7846da13a7793c1e9a54acd10a9b79bd32befa7e0e993e7e83",
+      "passed": true
+    },
+    {
+      "check": "field_completeness.parquet:bytes",
+      "actual": 1069,
+      "expected": 1069,
+      "passed": true
+    },
+    {
+      "check": "field_completeness.parquet:rows",
+      "actual": 5,
+      "expected": 5,
+      "passed": true
+    },
+    {
+      "check": "field_completeness:parquet_to_csv_sha256",
+      "actual": "89b16fa379e3283572cf048c8b90b96626debbaafb2bea27cddc6aa3bbcbb373",
+      "expected": "89b16fa379e3283572cf048c8b90b96626debbaafb2bea27cddc6aa3bbcbb373",
+      "passed": true
+    },
+    {
+      "check": "package_readiness.csv:sha256",
+      "actual": "b43fd38c03686b0d72fd390c791225794003f09844353f9603a26656cf053965",
+      "expected": "b43fd38c03686b0d72fd390c791225794003f09844353f9603a26656cf053965",
+      "passed": true
+    },
+    {
+      "check": "package_readiness.csv:bytes",
+      "actual": 17512294,
+      "expected": 17512294,
+      "passed": true
+    },
+    {
+      "check": "package_readiness.parquet:sha256",
+      "actual": "4cafff992215e5b3851a48e7348f53cb79925b10558da352808662a00c3444d3",
+      "expected": "4cafff992215e5b3851a48e7348f53cb79925b10558da352808662a00c3444d3",
+      "passed": true
+    },
+    {
+      "check": "package_readiness.parquet:bytes",
+      "actual": 4323900,
+      "expected": 4323900,
+      "passed": true
+    },
+    {
+      "check": "package_readiness.parquet:rows",
+      "actual": 32337,
+      "expected": 32337,
+      "passed": true
+    },
+    {
+      "check": "package_readiness:parquet_to_csv_sha256",
+      "actual": "b43fd38c03686b0d72fd390c791225794003f09844353f9603a26656cf053965",
+      "expected": "b43fd38c03686b0d72fd390c791225794003f09844353f9603a26656cf053965",
+      "passed": true
+    },
+    {
+      "check": "packages.csv:sha256",
+      "actual": "a71b540d97b20d12fba2b979a1d26fcee72180d056b40e7ec00154ce7d46194e",
+      "expected": "a71b540d97b20d12fba2b979a1d26fcee72180d056b40e7ec00154ce7d46194e",
+      "passed": true
+    },
+    {
+      "check": "packages.csv:bytes",
+      "actual": 19435089,
+      "expected": 19435089,
+      "passed": true
+    },
+    {
+      "check": "packages.parquet:sha256",
+      "actual": "4b186366d005702ea311c4d3e56c21e527bb70d131ad90499d850e9fbcae80b9",
+      "expected": "4b186366d005702ea311c4d3e56c21e527bb70d131ad90499d850e9fbcae80b9",
+      "passed": true
+    },
+    {
+      "check": "packages.parquet:bytes",
+      "actual": 4825966,
+      "expected": 4825966,
+      "passed": true
+    },
+    {
+      "check": "packages.parquet:rows",
+      "actual": 32337,
+      "expected": 32337,
+      "passed": true
+    },
+    {
+      "check": "packages:parquet_to_csv_sha256",
+      "actual": "a71b540d97b20d12fba2b979a1d26fcee72180d056b40e7ec00154ce7d46194e",
+      "expected": "a71b540d97b20d12fba2b979a1d26fcee72180d056b40e7ec00154ce7d46194e",
+      "passed": true
+    },
+    {
+      "check": "redactions.csv:sha256",
+      "actual": "66ad50b8bf8db538225ff472c8c850c1f8b5bd47c23f51b4d072201ec1664072",
+      "expected": "66ad50b8bf8db538225ff472c8c850c1f8b5bd47c23f51b4d072201ec1664072",
+      "passed": true
+    },
+    {
+      "check": "redactions.csv:bytes",
+      "actual": 608623,
+      "expected": 608623,
+      "passed": true
+    },
+    {
+      "check": "redactions.parquet:sha256",
+      "actual": "d5d48ba81894319d15a0dfbc8921e6aad406e9d61786ad878ecac577bf4a51ae",
+      "expected": "d5d48ba81894319d15a0dfbc8921e6aad406e9d61786ad878ecac577bf4a51ae",
+      "passed": true
+    },
+    {
+      "check": "redactions.parquet:bytes",
+      "actual": 137497,
+      "expected": 137497,
+      "passed": true
+    },
+    {
+      "check": "redactions.parquet:rows",
+      "actual": 3285,
+      "expected": 3285,
+      "passed": true
+    },
+    {
+      "check": "redactions:parquet_to_csv_sha256",
+      "actual": "66ad50b8bf8db538225ff472c8c850c1f8b5bd47c23f51b4d072201ec1664072",
+      "expected": "66ad50b8bf8db538225ff472c8c850c1f8b5bd47c23f51b4d072201ec1664072",
+      "passed": true
+    },
+    {
+      "check": "registry_manifest.json:sha256",
+      "actual": "f94776ad9800e45fa7d8780b6b5152206cd9c5b7d0ffc080457d019f5e8310c7",
+      "expected": "f94776ad9800e45fa7d8780b6b5152206cd9c5b7d0ffc080457d019f5e8310c7",
+      "passed": true
+    },
+    {
+      "check": "registry_manifest.json:bytes",
+      "actual": 1217,
+      "expected": 1217,
+      "passed": true
+    },
+    {
+      "check": "remotes.csv:sha256",
+      "actual": "663d9c7d257d17be4f964a9d7a54114f08beafb17e5315502e65498db4236fe7",
+      "expected": "663d9c7d257d17be4f964a9d7a54114f08beafb17e5315502e65498db4236fe7",
+      "passed": true
+    },
+    {
+      "check": "remotes.csv:bytes",
+      "actual": 17787250,
+      "expected": 17787250,
+      "passed": true
+    },
+    {
+      "check": "remotes.parquet:sha256",
+      "actual": "0b4429a96819fa07dbdea35ee466939344a98fe1bd0b7e3f0de5a307334c7d42",
+      "expected": "0b4429a96819fa07dbdea35ee466939344a98fe1bd0b7e3f0de5a307334c7d42",
+      "passed": true
+    },
+    {
+      "check": "remotes.parquet:bytes",
+      "actual": 5621136,
+      "expected": 5621136,
+      "passed": true
+    },
+    {
+      "check": "remotes.parquet:rows",
+      "actual": 56796,
+      "expected": 56796,
+      "passed": true
+    },
+    {
+      "check": "remotes:parquet_to_csv_sha256",
+      "actual": "663d9c7d257d17be4f964a9d7a54114f08beafb17e5315502e65498db4236fe7",
+      "expected": "663d9c7d257d17be4f964a9d7a54114f08beafb17e5315502e65498db4236fe7",
+      "passed": true
+    },
+    {
+      "check": "server_coverage.csv:sha256",
+      "actual": "985c94d22c602ae7def3b42d3611d5d3d6345a085054e201c63dbda842f987bf",
+      "expected": "985c94d22c602ae7def3b42d3611d5d3d6345a085054e201c63dbda842f987bf",
+      "passed": true
+    },
+    {
+      "check": "server_coverage.csv:bytes",
+      "actual": 11942704,
+      "expected": 11942704,
+      "passed": true
+    },
+    {
+      "check": "server_coverage.parquet:sha256",
+      "actual": "be02da3a19b4276d256613aa7bceea4d255e4d2ba2081cd4be775c5071d5dbb6",
+      "expected": "be02da3a19b4276d256613aa7bceea4d255e4d2ba2081cd4be775c5071d5dbb6",
+      "passed": true
+    },
+    {
+      "check": "server_coverage.parquet:bytes",
+      "actual": 4077134,
+      "expected": 4077134,
+      "passed": true
+    },
+    {
+      "check": "server_coverage.parquet:rows",
+      "actual": 80165,
+      "expected": 80165,
+      "passed": true
+    },
+    {
+      "check": "server_coverage:parquet_to_csv_sha256",
+      "actual": "985c94d22c602ae7def3b42d3611d5d3d6345a085054e201c63dbda842f987bf",
+      "expected": "985c94d22c602ae7def3b42d3611d5d3d6345a085054e201c63dbda842f987bf",
+      "passed": true
+    },
+    {
+      "check": "servers.csv:sha256",
+      "actual": "651c7fe73ece5abb4d4291109b96d133c502a7620a0a9d1869d5ceefa12920cc",
+      "expected": "651c7fe73ece5abb4d4291109b96d133c502a7620a0a9d1869d5ceefa12920cc",
+      "passed": true
+    },
+    {
+      "check": "servers.csv:bytes",
+      "actual": 101541628,
+      "expected": 101541628,
+      "passed": true
+    },
+    {
+      "check": "servers.parquet:sha256",
+      "actual": "7bd49ee41f5232eca9a441bf64fbad2053938205c2bd4fd70a5a887472523603",
+      "expected": "7bd49ee41f5232eca9a441bf64fbad2053938205c2bd4fd70a5a887472523603",
+      "passed": true
+    },
+    {
+      "check": "servers.parquet:bytes",
+      "actual": 19041916,
+      "expected": 19041916,
+      "passed": true
+    },
+    {
+      "check": "servers.parquet:rows",
+      "actual": 80165,
+      "expected": 80165,
+      "passed": true
+    },
+    {
+      "check": "servers:parquet_to_csv_sha256",
+      "actual": "651c7fe73ece5abb4d4291109b96d133c502a7620a0a9d1869d5ceefa12920cc",
+      "expected": "651c7fe73ece5abb4d4291109b96d133c502a7620a0a9d1869d5ceefa12920cc",
+      "passed": true
+    },
+    {
+      "check": "source_pages.csv:sha256",
+      "actual": "ff04279ec7231cf187935011e7d64c51c1e30128ce02377de0c0f7f9076afc3c",
+      "expected": "ff04279ec7231cf187935011e7d64c51c1e30128ce02377de0c0f7f9076afc3c",
+      "passed": true
+    },
+    {
+      "check": "source_pages.csv:bytes",
+      "actual": 204668,
+      "expected": 204668,
+      "passed": true
+    },
+    {
+      "check": "source_pages.parquet:sha256",
+      "actual": "491c47e1fdab61e3299c1a8f3f5a45301353982fb26a55694e1fe9d7db79d6ad",
+      "expected": "491c47e1fdab61e3299c1a8f3f5a45301353982fb26a55694e1fe9d7db79d6ad",
+      "passed": true
+    },
+    {
+      "check": "source_pages.parquet:bytes",
+      "actual": 59947,
+      "expected": 59947,
+      "passed": true
+    },
+    {
+      "check": "source_pages.parquet:rows",
+      "actual": 802,
+      "expected": 802,
+      "passed": true
+    },
+    {
+      "check": "source_pages:parquet_to_csv_sha256",
+      "actual": "ff04279ec7231cf187935011e7d64c51c1e30128ce02377de0c0f7f9076afc3c",
+      "expected": "ff04279ec7231cf187935011e7d64c51c1e30128ce02377de0c0f7f9076afc3c",
+      "passed": true
+    },
+    {
+      "check": "summary.json:sha256",
+      "actual": "2c6c86b4e951a44f78d816b91061b744bcf1867c60383b284adf12ff795922ac",
+      "expected": "2c6c86b4e951a44f78d816b91061b744bcf1867c60383b284adf12ff795922ac",
+      "passed": true
+    },
+    {
+      "check": "summary.json:bytes",
+      "actual": 2993,
+      "expected": 2993,
+      "passed": true
+    },
+    {
+      "check": "targets.csv:sha256",
+      "actual": "74219c9cfa592e11034ace47032a0b34be5a15f9a7726b38d66b426e7c4d3bed",
+      "expected": "74219c9cfa592e11034ace47032a0b34be5a15f9a7726b38d66b426e7c4d3bed",
+      "passed": true
+    },
+    {
+      "check": "targets.csv:bytes",
+      "actual": 26211249,
+      "expected": 26211249,
+      "passed": true
+    },
+    {
+      "check": "targets.parquet:sha256",
+      "actual": "1abb86fae585b5afff2a512633a93492b1f45c8f256c0e275a0662693d2733b3",
+      "expected": "1abb86fae585b5afff2a512633a93492b1f45c8f256c0e275a0662693d2733b3",
+      "passed": true
+    },
+    {
+      "check": "targets.parquet:bytes",
+      "actual": 9562435,
+      "expected": 9562435,
+      "passed": true
+    },
+    {
+      "check": "targets.parquet:rows",
+      "actual": 89881,
+      "expected": 89881,
+      "passed": true
+    },
+    {
+      "check": "targets:parquet_to_csv_sha256",
+      "actual": "74219c9cfa592e11034ace47032a0b34be5a15f9a7726b38d66b426e7c4d3bed",
+      "expected": "74219c9cfa592e11034ace47032a0b34be5a15f9a7726b38d66b426e7c4d3bed",
+      "passed": true
+    },
+    {
+      "check": "tool_count_distribution.csv:sha256",
+      "actual": "528e492880c72149c00b6208a41b647afa490194c75c428d5e6d022a683171e5",
+      "expected": "528e492880c72149c00b6208a41b647afa490194c75c428d5e6d022a683171e5",
+      "passed": true
+    },
+    {
+      "check": "tool_count_distribution.csv:bytes",
+      "actual": 3527,
+      "expected": 3527,
+      "passed": true
+    },
+    {
+      "check": "tool_count_distribution.parquet:sha256",
+      "actual": "20348a7c870c77bb486ff256136a50874b6b63bb24c5c956a7ce5d991d0c9758",
+      "expected": "20348a7c870c77bb486ff256136a50874b6b63bb24c5c956a7ce5d991d0c9758",
+      "passed": true
+    },
+    {
+      "check": "tool_count_distribution.parquet:bytes",
+      "actual": 1398,
+      "expected": 1398,
+      "passed": true
+    },
+    {
+      "check": "tool_count_distribution.parquet:rows",
+      "actual": 246,
+      "expected": 246,
+      "passed": true
+    },
+    {
+      "check": "tool_count_distribution:parquet_to_csv_sha256",
+      "actual": "528e492880c72149c00b6208a41b647afa490194c75c428d5e6d022a683171e5",
+      "expected": "528e492880c72149c00b6208a41b647afa490194c75c428d5e6d022a683171e5",
+      "passed": true
+    },
+    {
+      "check": "tool_name_statistics.csv:sha256",
+      "actual": "530edd025c024cc5412d982399cc2d47efe9558b355df8f93de965f1902ec721",
+      "expected": "530edd025c024cc5412d982399cc2d47efe9558b355df8f93de965f1902ec721",
+      "passed": true
+    },
+    {
+      "check": "tool_name_statistics.csv:bytes",
+      "actual": 5501611,
+      "expected": 5501611,
+      "passed": true
+    },
+    {
+      "check": "tool_name_statistics.parquet:sha256",
+      "actual": "45d45ef68dfd35c6566baabd48b4350dfbb89fc9a229fa6ee44cbb0e0e107c73",
+      "expected": "45d45ef68dfd35c6566baabd48b4350dfbb89fc9a229fa6ee44cbb0e0e107c73",
+      "passed": true
+    },
+    {
+      "check": "tool_name_statistics.parquet:bytes",
+      "actual": 1622004,
+      "expected": 1622004,
+      "passed": true
+    },
+    {
+      "check": "tool_name_statistics.parquet:rows",
+      "actual": 194716,
+      "expected": 194716,
+      "passed": true
+    },
+    {
+      "check": "tool_name_statistics:parquet_to_csv_sha256",
+      "actual": "530edd025c024cc5412d982399cc2d47efe9558b355df8f93de965f1902ec721",
+      "expected": "530edd025c024cc5412d982399cc2d47efe9558b355df8f93de965f1902ec721",
+      "passed": true
+    },
+    {
+      "check": "tool_pages.csv:sha256",
+      "actual": "0e493e46648e0e59383193bc7bdd9f19d42dd193af2a8e050d532c0a48dd6e7b",
+      "expected": "0e493e46648e0e59383193bc7bdd9f19d42dd193af2a8e050d532c0a48dd6e7b",
+      "passed": true
+    },
+    {
+      "check": "tool_pages.csv:bytes",
+      "actual": 730644096,
+      "expected": 730644096,
+      "passed": true
+    },
+    {
+      "check": "tool_pages.parquet:sha256",
+      "actual": "389bd6bcf294ba4cceee4fe89059f6db350748411aede9d033551f8b3685bd2f",
+      "expected": "389bd6bcf294ba4cceee4fe89059f6db350748411aede9d033551f8b3685bd2f",
+      "passed": true
+    },
+    {
+      "check": "tool_pages.parquet:bytes",
+      "actual": 99537805,
+      "expected": 99537805,
+      "passed": true
+    },
+    {
+      "check": "tool_pages.parquet:rows",
+      "actual": 27104,
+      "expected": 27104,
+      "passed": true
+    },
+    {
+      "check": "tool_pages:parquet_to_csv_sha256",
+      "actual": "0e493e46648e0e59383193bc7bdd9f19d42dd193af2a8e050d532c0a48dd6e7b",
+      "expected": "0e493e46648e0e59383193bc7bdd9f19d42dd193af2a8e050d532c0a48dd6e7b",
+      "passed": true
+    },
+    {
+      "check": "tools.csv:sha256",
+      "actual": "ce1bfd569af98680e05df61af196a678b9dfc93c3488ad6fca6e42ec1d6bffe0",
+      "expected": "ce1bfd569af98680e05df61af196a678b9dfc93c3488ad6fca6e42ec1d6bffe0",
+      "passed": true
+    },
+    {
+      "check": "tools.csv:bytes",
+      "actual": 1610006034,
+      "expected": 1610006034,
+      "passed": true
+    },
+    {
+      "check": "tools.parquet:sha256",
+      "actual": "bd9e0b08d8bfb353eaee15e3bcc8a1591768f97c71a6806b48e6bb1890e2a091",
+      "expected": "bd9e0b08d8bfb353eaee15e3bcc8a1591768f97c71a6806b48e6bb1890e2a091",
+      "passed": true
+    },
+    {
+      "check": "tools.parquet:bytes",
+      "actual": 216102699,
+      "expected": 216102699,
+      "passed": true
+    },
+    {
+      "check": "tools.parquet:rows",
+      "actual": 399073,
+      "expected": 399073,
+      "passed": true
+    },
+    {
+      "check": "tools:parquet_to_csv_sha256",
+      "actual": "ce1bfd569af98680e05df61af196a678b9dfc93c3488ad6fca6e42ec1d6bffe0",
+      "expected": "ce1bfd569af98680e05df61af196a678b9dfc93c3488ad6fca6e42ec1d6bffe0",
+      "passed": true
+    },
+    {
+      "check": "validation.json:sha256",
+      "actual": "1137488517c1fda97138061fdc294ea43cbbac835a6d6c90751b64ef41cdd843",
+      "expected": "1137488517c1fda97138061fdc294ea43cbbac835a6d6c90751b64ef41cdd843",
+      "passed": true
+    },
+    {
+      "check": "validation.json:bytes",
+      "actual": 496,
+      "expected": 496,
+      "passed": true
+    },
+    {
+      "check": "sums:attempts.csv",
+      "actual": "67bcb021642e4437b1a5b87064b926ac3b21aa4cd973885004fdaf481e7d1919",
+      "expected": "67bcb021642e4437b1a5b87064b926ac3b21aa4cd973885004fdaf481e7d1919",
+      "passed": true
+    },
+    {
+      "check": "sums:attempts.parquet",
+      "actual": "04ef6e70d73637db3889a82fcb0f1fa9d2ff855548dade50a369bcf2a4f8916f",
+      "expected": "04ef6e70d73637db3889a82fcb0f1fa9d2ff855548dade50a369bcf2a4f8916f",
+      "passed": true
+    },
+    {
+      "check": "sums:collection_complete.json",
+      "actual": "dda6d04367e21d42bd28c23fb8d4e9e48a7a6e5f7b1c801a279185d75b9607aa",
+      "expected": "dda6d04367e21d42bd28c23fb8d4e9e48a7a6e5f7b1c801a279185d75b9607aa",
+      "passed": true
+    },
+    {
+      "check": "sums:collection_config.json",
+      "actual": "5f56c4c187a73fc245b79b5b4705733b0863a0f7946ee5fe2dfe5085e6f3eb61",
+      "expected": "5f56c4c187a73fc245b79b5b4705733b0863a0f7946ee5fe2dfe5085e6f3eb61",
+      "passed": true
+    },
+    {
+      "check": "sums:collection_results.csv",
+      "actual": "9bd7c10f6b27ef16579fa4826b8cdd5fdc4f04050ca9424508e7163f20df3f9e",
+      "expected": "9bd7c10f6b27ef16579fa4826b8cdd5fdc4f04050ca9424508e7163f20df3f9e",
+      "passed": true
+    },
+    {
+      "check": "sums:collection_results.parquet",
+      "actual": "66739c16ca0def6319f3f214ed3c6b67fec7581a576240310d010fd508c6f3aa",
+      "expected": "66739c16ca0def6319f3f214ed3c6b67fec7581a576240310d010fd508c6f3aa",
+      "passed": true
+    },
+    {
+      "check": "sums:collection_runs.json",
+      "actual": "7f324dcee05c1375bacdedd1976646887ec3430d9afaf530d29981ddc36b1cb9",
+      "expected": "7f324dcee05c1375bacdedd1976646887ec3430d9afaf530d29981ddc36b1cb9",
+      "passed": true
+    },
+    {
+      "check": "sums:field_completeness.csv",
+      "actual": "89b16fa379e3283572cf048c8b90b96626debbaafb2bea27cddc6aa3bbcbb373",
+      "expected": "89b16fa379e3283572cf048c8b90b96626debbaafb2bea27cddc6aa3bbcbb373",
+      "passed": true
+    },
+    {
+      "check": "sums:field_completeness.parquet",
+      "actual": "6dedc911d2572f7846da13a7793c1e9a54acd10a9b79bd32befa7e0e993e7e83",
+      "expected": "6dedc911d2572f7846da13a7793c1e9a54acd10a9b79bd32befa7e0e993e7e83",
+      "passed": true
+    },
+    {
+      "check": "sums:manifest.json",
+      "actual": "8afd8d73f46d4183612853af0fc0d385b27a37569a0783245cf9f7cc85bac3ec",
+      "expected": "8afd8d73f46d4183612853af0fc0d385b27a37569a0783245cf9f7cc85bac3ec",
+      "passed": true
+    },
+    {
+      "check": "sums:package_readiness.csv",
+      "actual": "b43fd38c03686b0d72fd390c791225794003f09844353f9603a26656cf053965",
+      "expected": "b43fd38c03686b0d72fd390c791225794003f09844353f9603a26656cf053965",
+      "passed": true
+    },
+    {
+      "check": "sums:package_readiness.parquet",
+      "actual": "4cafff992215e5b3851a48e7348f53cb79925b10558da352808662a00c3444d3",
+      "expected": "4cafff992215e5b3851a48e7348f53cb79925b10558da352808662a00c3444d3",
+      "passed": true
+    },
+    {
+      "check": "sums:packages.csv",
+      "actual": "a71b540d97b20d12fba2b979a1d26fcee72180d056b40e7ec00154ce7d46194e",
+      "expected": "a71b540d97b20d12fba2b979a1d26fcee72180d056b40e7ec00154ce7d46194e",
+      "passed": true
+    },
+    {
+      "check": "sums:packages.parquet",
+      "actual": "4b186366d005702ea311c4d3e56c21e527bb70d131ad90499d850e9fbcae80b9",
+      "expected": "4b186366d005702ea311c4d3e56c21e527bb70d131ad90499d850e9fbcae80b9",
+      "passed": true
+    },
+    {
+      "check": "sums:redactions.csv",
+      "actual": "66ad50b8bf8db538225ff472c8c850c1f8b5bd47c23f51b4d072201ec1664072",
+      "expected": "66ad50b8bf8db538225ff472c8c850c1f8b5bd47c23f51b4d072201ec1664072",
+      "passed": true
+    },
+    {
+      "check": "sums:redactions.parquet",
+      "actual": "d5d48ba81894319d15a0dfbc8921e6aad406e9d61786ad878ecac577bf4a51ae",
+      "expected": "d5d48ba81894319d15a0dfbc8921e6aad406e9d61786ad878ecac577bf4a51ae",
+      "passed": true
+    },
+    {
+      "check": "sums:registry_manifest.json",
+      "actual": "f94776ad9800e45fa7d8780b6b5152206cd9c5b7d0ffc080457d019f5e8310c7",
+      "expected": "f94776ad9800e45fa7d8780b6b5152206cd9c5b7d0ffc080457d019f5e8310c7",
+      "passed": true
+    },
+    {
+      "check": "sums:remotes.csv",
+      "actual": "663d9c7d257d17be4f964a9d7a54114f08beafb17e5315502e65498db4236fe7",
+      "expected": "663d9c7d257d17be4f964a9d7a54114f08beafb17e5315502e65498db4236fe7",
+      "passed": true
+    },
+    {
+      "check": "sums:remotes.parquet",
+      "actual": "0b4429a96819fa07dbdea35ee466939344a98fe1bd0b7e3f0de5a307334c7d42",
+      "expected": "0b4429a96819fa07dbdea35ee466939344a98fe1bd0b7e3f0de5a307334c7d42",
+      "passed": true
+    },
+    {
+      "check": "sums:server_coverage.csv",
+      "actual": "985c94d22c602ae7def3b42d3611d5d3d6345a085054e201c63dbda842f987bf",
+      "expected": "985c94d22c602ae7def3b42d3611d5d3d6345a085054e201c63dbda842f987bf",
+      "passed": true
+    },
+    {
+      "check": "sums:server_coverage.parquet",
+      "actual": "be02da3a19b4276d256613aa7bceea4d255e4d2ba2081cd4be775c5071d5dbb6",
+      "expected": "be02da3a19b4276d256613aa7bceea4d255e4d2ba2081cd4be775c5071d5dbb6",
+      "passed": true
+    },
+    {
+      "check": "sums:servers.csv",
+      "actual": "651c7fe73ece5abb4d4291109b96d133c502a7620a0a9d1869d5ceefa12920cc",
+      "expected": "651c7fe73ece5abb4d4291109b96d133c502a7620a0a9d1869d5ceefa12920cc",
+      "passed": true
+    },
+    {
+      "check": "sums:servers.parquet",
+      "actual": "7bd49ee41f5232eca9a441bf64fbad2053938205c2bd4fd70a5a887472523603",
+      "expected": "7bd49ee41f5232eca9a441bf64fbad2053938205c2bd4fd70a5a887472523603",
+      "passed": true
+    },
+    {
+      "check": "sums:source_pages.csv",
+      "actual": "ff04279ec7231cf187935011e7d64c51c1e30128ce02377de0c0f7f9076afc3c",
+      "expected": "ff04279ec7231cf187935011e7d64c51c1e30128ce02377de0c0f7f9076afc3c",
+      "passed": true
+    },
+    {
+      "check": "sums:source_pages.parquet",
+      "actual": "491c47e1fdab61e3299c1a8f3f5a45301353982fb26a55694e1fe9d7db79d6ad",
+      "expected": "491c47e1fdab61e3299c1a8f3f5a45301353982fb26a55694e1fe9d7db79d6ad",
+      "passed": true
+    },
+    {
+      "check": "sums:summary.json",
+      "actual": "2c6c86b4e951a44f78d816b91061b744bcf1867c60383b284adf12ff795922ac",
+      "expected": "2c6c86b4e951a44f78d816b91061b744bcf1867c60383b284adf12ff795922ac",
+      "passed": true
+    },
+    {
+      "check": "sums:targets.csv",
+      "actual": "74219c9cfa592e11034ace47032a0b34be5a15f9a7726b38d66b426e7c4d3bed",
+      "expected": "74219c9cfa592e11034ace47032a0b34be5a15f9a7726b38d66b426e7c4d3bed",
+      "passed": true
+    },
+    {
+      "check": "sums:targets.parquet",
+      "actual": "1abb86fae585b5afff2a512633a93492b1f45c8f256c0e275a0662693d2733b3",
+      "expected": "1abb86fae585b5afff2a512633a93492b1f45c8f256c0e275a0662693d2733b3",
+      "passed": true
+    },
+    {
+      "check": "sums:tool_count_distribution.csv",
+      "actual": "528e492880c72149c00b6208a41b647afa490194c75c428d5e6d022a683171e5",
+      "expected": "528e492880c72149c00b6208a41b647afa490194c75c428d5e6d022a683171e5",
+      "passed": true
+    },
+    {
+      "check": "sums:tool_count_distribution.parquet",
+      "actual": "20348a7c870c77bb486ff256136a50874b6b63bb24c5c956a7ce5d991d0c9758",
+      "expected": "20348a7c870c77bb486ff256136a50874b6b63bb24c5c956a7ce5d991d0c9758",
+      "passed": true
+    },
+    {
+      "check": "sums:tool_name_statistics.csv",
+      "actual": "530edd025c024cc5412d982399cc2d47efe9558b355df8f93de965f1902ec721",
+      "expected": "530edd025c024cc5412d982399cc2d47efe9558b355df8f93de965f1902ec721",
+      "passed": true
+    },
+    {
+      "check": "sums:tool_name_statistics.parquet",
+      "actual": "45d45ef68dfd35c6566baabd48b4350dfbb89fc9a229fa6ee44cbb0e0e107c73",
+      "expected": "45d45ef68dfd35c6566baabd48b4350dfbb89fc9a229fa6ee44cbb0e0e107c73",
+      "passed": true
+    },
+    {
+      "check": "sums:tool_pages.csv",
+      "actual": "0e493e46648e0e59383193bc7bdd9f19d42dd193af2a8e050d532c0a48dd6e7b",
+      "expected": "0e493e46648e0e59383193bc7bdd9f19d42dd193af2a8e050d532c0a48dd6e7b",
+      "passed": true
+    },
+    {
+      "check": "sums:tool_pages.parquet",
+      "actual": "389bd6bcf294ba4cceee4fe89059f6db350748411aede9d033551f8b3685bd2f",
+      "expected": "389bd6bcf294ba4cceee4fe89059f6db350748411aede9d033551f8b3685bd2f",
+      "passed": true
+    },
+    {
+      "check": "sums:tools.csv",
+      "actual": "ce1bfd569af98680e05df61af196a678b9dfc93c3488ad6fca6e42ec1d6bffe0",
+      "expected": "ce1bfd569af98680e05df61af196a678b9dfc93c3488ad6fca6e42ec1d6bffe0",
+      "passed": true
+    },
+    {
+      "check": "sums:tools.parquet",
+      "actual": "bd9e0b08d8bfb353eaee15e3bcc8a1591768f97c71a6806b48e6bb1890e2a091",
+      "expected": "bd9e0b08d8bfb353eaee15e3bcc8a1591768f97c71a6806b48e6bb1890e2a091",
+      "passed": true
+    },
+    {
+      "check": "sums:validation.json",
+      "actual": "1137488517c1fda97138061fdc294ea43cbbac835a6d6c90751b64ef41cdd843",
+      "expected": "1137488517c1fda97138061fdc294ea43cbbac835a6d6c90751b64ef41cdd843",
+      "passed": true
+    },
+    {
+      "check": "eligible_remote_targets_not_observed",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "all_registrations_retained",
+      "actual": 80165,
+      "expected": 80165,
+      "passed": true
+    },
+    {
+      "check": "all_source_targets_retained",
+      "actual": 89881,
+      "expected": 89881,
+      "passed": true
+    },
+    {
+      "check": "packages_not_executed",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "servers:remaining_pattern_redactions",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "packages:remaining_pattern_redactions",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "remotes:remaining_pattern_redactions",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "targets:remaining_pattern_redactions",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "tools:remaining_pattern_redactions",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "attempts:remaining_pattern_redactions",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "tool_pages:remaining_pattern_redactions",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "package_readiness:remaining_pattern_redactions",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00003f9dc297c777e564c3c9cacb7ec984e3b7c95bd69f28ff070dd3007939a2",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00005add83967b13461c93ad421f9b6cde22b807942655dfac1f9ac825e2142e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000079f5eeeb1d556653ef66189da82fc16e7f92878ebb193f39346b390e07ca",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0000951003683f64b31540387b8ed139a749ba0db8e99cce348b0b9101a6843e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0000dffbcc16dbaba4d3bfa7f4d2e04c2df4d4bf2c191c73b9dd72c2305f4178",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0000f49a0f0af4a6fbfe138d8534096c6bff8be1f6bceaa391c15420475df0c3",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0001ab431d10ef51c2e270ad22c6db2d8edd890e1fe5fb9f03393e12db7ba5ad",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0001c5b42c5f46850544e20a9d849d0ebe84970b57fd67a323e54f462b05be2b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00020cea1e9c710a5d88b7fdcc5851dc8f29f124614aefbf5f4007bb6f9f18c1",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000222098df186cd82d31937e485b63a54c0d184596447c0e94d5e11764dc2aa",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000223e9b1a5a91fb8784a5874c8ef480107ae122ec6ebbb0e696d726893b58a",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00029f124eb7837b62f206ad77ea3edb188fc20d8a35ada025bce62914bd3db7",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0002ae0446fee35175f8105abd778ab0d6ce9db31f12a10933a3cf0b2e5759b3",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0002b4c1ad4e7ca58db1d10ef7022b37cb783fa85a614ee65f258e9cc60ad4ea",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0002ca0f95e472f1806a0b77034a6907779e6a82ace0a7ab73a7e91a05f078ec",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0002caa4f8d5c6c58d06e335d84dbc87b2657a9c332ef47f274503190b283d8b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0002d7b9d6fcb1783a59c846e856b6efdc63608500750c1220144d65ab67fd31",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00032fdd1f3925e9366a495b3b3ab6811c08fbaa1cbecb52255185445a88ad57",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000372ec70cbf0945a2b675b8d9150e342dd78397c0a394cd89a889500c1ae4f",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0003803b465c00249dfa23509b8c5ec4c1e3362ed800f8939ce08b29c9fe6382",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0003adda2ca61a0d47f0cf1da244e4ad48cbf29d6558717cbfaf962694e827d4",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0003cc374e04ace133aec0a1887260663854853b0748e4e919a6c1c3176ad243",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0003fe95e9404ae547cf9a8778c23716aaee04debd6fa2ec558fff31f0e04b9b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00041d6a876bcd31c89eb96c18f6eeaeef668869a2d905399fbc5194dfc912e2",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000434bdbb64c1bbdb7931f5b4befae72a348fe4e80bf6da6330bcc0071def5d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00044c8f5cafbd1f0a562bdff865464b28f5f9237c98f9391058966157dd7e74",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0004538ec5ad77e175830d3b04793cdd6c10dff02cd73284c16023ba676ed4d8",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0004624850f98d0bba4f5ed4488b470db5676f15dc0d11cab6eca635cf578864",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00046e4be8eca6899cfc32aea819ddd45bc6715e373440271a8eb5d38e812682",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00047119467b455a924b741ae8b4f8a06c773cb875e3eb17151e1305a8ae732d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000478bc35f4fecd5db797102eb6898ded8640c38b73a3c984f36c50d3199dc0",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00048f8c75fafaeeca877a0463ced508fc4477b2d93bcba062b918ca9fbcf7ad",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00054c2307c857812373db37e0353e30837a4058f4b60e360fc4feea73f994df",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00057ce75c4246f13c173f23b0090cd8670f2a9b02a7a0f907dfa18542b80489",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00059fc65ee7e6d1a59634198a9cc9fa6c92ccabf6f539d221fc1979e315bc88",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0005ecd6d2182f31dfb2f3aeb7005ddad05308f01ee9f0fb0c5af2fc26b91a13",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00062fa87573b1882b8f1c2eb1a6397977d36b90d1151869853c77f5909e0e3b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00069bbf7169358079ee22f15271bf35db28a4d8ca00f5b8a69afc46fc9b004e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0006a363928c969b8b158d120aebbf999f8802b4b6841abb8a886f8a0085c80d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0006c360d7d4fc9cca0c8bf87bfb614741b2f4fdec79f9393d04a49a1603a89d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0006c7500603fe6a07c160691b53a18094913277534430c39d3d072fdf93c211",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0006c98de0c91b4596924a8d9afb03bfa6b1336b68363bc6e9492cadc29b8fe7",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0006cf03c987f6b22a79cd9485ca1be8e7b7cb1d01885f1641ba21b5df4e2ebd",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0007113873abb7ee3f83bbc527e36be45451154393bd01429551371b0eb965e5",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000742b23741941ecba7ce4b6fd38acf630710144cc749141e07fa81a835422d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000758ece5913c6d7cd33d4ad987f6c9c75d6f0c2fab484f9a393593501c00a8",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00077ab799eee0988955fda248cc8a508a47acb94c51db99e35c18cc7ebffb3d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00078be69fe6a08de867fb54bc10e846ed4b7112ffaab824aa1ffaca6d2af245",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0007a2603005bfec9259b9fc8615bfd809a60df2317b26ff03b287e1a2e3044c",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0007b1b0ac682fb58bcc30fd87dbc514f2eb662b834925ffb99546326ab4f146",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0007d9298b71c68c68ffccfe86491f3ba5f222e117a3178049c4b298c273013b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0007dab3858691f069af6bf40362a146df3122525a7fa7f7fae92b3b8fd953d6",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000862699b6c70f070f4b8b91420b1edcc3b9bc429c9c50c34633274b214ef66",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00087e4e02661c97d9aedfde5efa72e07425a8707a48bc409d38007d3b7c206d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00087fbcf9ad744220d15c805c151bfbb48e358f9e9ca1e52c29929e7bebb555",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0008b34a149c0c2ee9e94a2d88cdf7dbf736a20d1b267964a68f34c28f384eb4",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0008bed309cd59d9dfaf61ba4185b7e6b6e54f5d027b63aacae1c452f752eef8",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0008c4450ec941e35f381efbfcb68f507678b9dd4147b32abd5e24d87eb1983f",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0008cdbab9c2dd77654549e43f5fc11fff5b9f816b5a9cc9847f07d01b62f505",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0008e1332cc85fde49b778d05ef5ef20686f0afb58c86769fc29c7cce0174704",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000903d42e4499eba4f1288ac46cc28f77a16a1a10df042be7f69596ec36c859",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000921acc49890731990821026a78ac4abb888851c015e84d508896e9ce77672",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000980ca1de4aa76e20d5a394bf09a4fbbdd4660f1e98add610e73e7a728f121",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00098584e348dfd2922d4166111c4c8669fd5ba0fc3fb5e4386242ef9dc17d42",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0009d4c51e7eb5e18d299229aa9406e40f9e7c57ef16a736a1be6f25e355fbe5",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0009ea8ed76a45eceba0907c215372c557f5be7fa7cca26be67bc5f137a84649",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000a9087cd51c6ed4f354bc0864ae5000edc914e542ac423d56ea1a571f6decf",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000a912bb17d59a606656c9dd6d4b6c2b3414f0a9dcc26b105bc3bb18b8ccaf5",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000ac2582aa561f1b9ecf99fc1924af9420e1978a841679d2c5657638b3e858a",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000b0ae7724d98acf25734c943d995f85c728e00b7a1015675813318020ad8e6",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000b362c3d68933ab1b365f77389644aa639410069b9adfa4477948fb4a96bb1",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000b47913e908ab794c234856c4fc3e5391173f61c1e8bc9f60be4bd4da4d068",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000bdab05a8ebe997f80365f209d7d6c43dbcc9297b4f7179ae561b8960f982d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000c0b10aaee3278bb62caab5233e51c2c318ab41f6c9d21474812cf5cd369aa",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000c3f379a8f71a20ad96ff0256fed9b484a4f195a95fca98a153823cb16d25c",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000c52aef04d7656f8c2e1e1bd4245dc44376148427b4a00ef7dcd56b42a37f3",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000c5599460912a7dc8f6f78d659f7e7b7f909ad856fab97b46e810a21cbc8c8",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000c7b4777f75fde7a56ffa63dec596fbbf2c207d61f0b79b668ce0e9e5adcc6",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000c898b4acbb43ad8f36b91f3d1f3ac9ff9994c6dbbc1bc2518a3994984bb02",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000ca2dbc5528d0baea49f3796c16e0d4cc08c4e4b3837a6c7dd2ebc0e262b5f",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000cabc7572ff151b4b28ee21ad1795d8afd98861771619638e70002b2fd5ea7",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000cd1da3575294616ea9ef146e154e279a44569c06f7af7d9f2bdfd0704603c",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000cdeb84226ddff0a217946546ae2d9079c6eaa1ba7188d8ac6482c6672c648",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000d1aa57ef2d023ced62aba3aa873fbb05973f3143f1c0b322cdf2e0de761ae",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000d42c25373b6bd8952a07fd7bd6649bec8030716612e46eb8b8ee9dc548565",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000d4b76b036ae68e5b77042e9fac5579e5f71c57d62a9b0b0b458d0e892f0c0",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000d5d6a591d13761beff8284b8fdba4be290537e399b22fecbe246146a7b015",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000d6038e10cfbfec90061a3a3b23fb16cf6a4d10be28ec9e84d0cb1288dcd4e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000d996e13cc9b81ba77ad5c10783475ffcaf94abd1a212cd5d2126abf8f322a",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000e00575c6a42a688102356e6d54eadaedbc8da5ccfaabf9fe8b3cdebd60b19",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000e717bb2f6eba70221e543dac10c1b04f3c854e43cf4c08fd45460181475f6",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000e97de85d5f83b7a6cd9c83951f979b4ef4c4402dea80ead538cca7dffff15",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000ec1c92a1464214ad9bf86a11e55ff758c713d683421c1d838b60501ab3cfd",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000ec93c18e7124feb4a3827ddbe60bb6cb112d87cc1da0b92ff15c30f523d4c",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000ee00e159252cf5b4d0bc176b6a9d51fdb6d7ab8603e8241310bc2b0d757f9",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000ee8a6f2bef731676bcc110426741af61a935c4b859085a433304d8323702e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000f2bc2dc55b7c35e63aec31382b00ea4660ce73160a9da2f31a03d505e6d59",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000f484f339d9d9973c6246aefeb2b234c195d71eef6c2925cb7b114f5daf05e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000f6b621475b6da13758b4970b4f53d1976ca5076eba4ef17801eb90cf186f8",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000f85f9d3da90aa09f458eb3e191b91a946beb0e8deb6becf845a2d06693c1d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000fc5289b8fb97648a038f9d291ec42fc1009af69c85676f33ceca747110a21",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000fdd7688b4fa6106c51d423fdce419825436a92ebe724702867ddc4bf86e19",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000fe15cf87a724e6ccc51435ead7d08df1c76a7a4fd727b65e0018ad29db4d6",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:000fe231c1fa8692c304ef414dd7bfb7637824821b24edf3cfe4f10317ed9e94",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001004daa12a612ba7ed1d35db591d14911de9da090f1ea318ccaafa5a592039",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0010157be579371bb6a2531a9f2d595020718b1937f773838b31c82624c57ffa",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0010187218c85559a15cd3439828cdec16868cf465bcaa78cd7b6f013fb0710f",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001030ee9ffb1b799e832cb1cfb29d0b44b3f23228c8afb43d3477d559d42de0",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00103391d1ca737fd45dd95147dee7a06ce1927aeb28ca67f70aff87e63893bf",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0010382c11b4f2305c283ec8889c7a06c80b6e5448521577c01e7a2deb619607",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0010c9a950618c3645bfdc04f0e4ae2bace61e5456113bd51ec61b9b23416943",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0010dab37a88e7d194ff5cdf11c456aea7c0d25445ec2f21d53283492726ff00",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0010f9b5fdbe1bd8f2f74b369581c9d63748c0c0edc33cc763ffd8f86c083359",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00116d3145b564e76cd6b36685767969dacc18e4bde19d5941ad8ea1482f8f64",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00118f272e6d9308a9456c82fa30f172633760d19e503c50aa4b72f7b18acaed",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00119574837c76c3033c44747b987cd4e4c4969b6f070ed92b1cc19b8ea39942",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0011cdd8e742f4443d37059057edb549edf903e90f71bc86fa495b3f90c8bdb0",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0011d6d26bb2f849ff2553f1be4b1035f1482583b5ce8b05eef90a33965dbc80",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001202df4414a3fd3ab9ffed0fda7054e938a6ea79d772102c4b64280d9a3086",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001204b7f8ef07d0c1d732e2df79f6926ad3e8341dc76d3824128d2641178d18",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00124f089aee5753e45e8edae024cf35290e8da903a275cf0a09ef2c8b4f2ef8",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0012ba53dd5d2764dc4cfb6ddae685467c450567012cae18c3ab891fc9ed551a",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0012d3187bb8d464158ff9822bd547cc807317bcf16d71525a8c1a11cd07ca9c",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0012d3eac1dccc80cade2cb514b6c64b8e1223cf8735920f835ed20701c0605a",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0012d89cb61ed9b3162e1567aaa78d3606d39805a4e67eb99ae2f8f98af71168",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0012f735a3fce24821c01684ee7145c27f298f5543c2998ddd6b2536d8fb3b3b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0013137e421d68a1315eb9373370395904fea6e44e21a95e2b2aa5c71520436a",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001333ba957bcb9284ae942bc9bc22a231359257ab936b1b195e9014c7b235f9",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0013608b1f05d6af86b13d7e31de99a87ee2d93f2223c34549a4f764dd148a31",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00136e1621d3c198cdfcad4f6e803c9245298398d4d3642d98e43e162c33bed6",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0013a731cb784de17c464dcfcfb4dee63195d8a4cc9a458da93c400b40e5f5db",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0013d087c353e90aed4529638934d3c62f7577beac9fc68d26e14670861380a9",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0013d216aa0a95c48b3fab96cf931367f5cda035dabf5ee83c1eaa71736b01c2",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0013d90c0ef9aad941ba79a1abbdeb38ea33508e1fca430527f73ba41e0d7d85",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001428fc3c4b5f3dcc5a2393858ff200d23c405ab150421017c5bdc983f360ce",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001429a65d9bceaa658c4d84f580b44909b48ec9c6f1ac46f743d73925ed77c1",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00144c30ce6880421c41c7645b6fc5e75a0bab0dd5218cbc1a2c5691ed4f4bb1",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0014771098d8f6b33ef16b5e284fad5606c92697faa8ba56971ceca8ee21730b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00150c21c34444f9e2a80bec56e0b328a1e0465e0bfbf749358aed408d5a5463",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0015191b768a89807c9a0c18bef1bc88daf81ae54f49df51963bd0d17f0f2a9b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0015312ec2d334e3919e44a6bfff8f6505940204f9fe73e2c6f46d3746328469",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001549696dcbe37e5edf875d66ba094ec183f36aba16a7cf8fb2a597d4484f77",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001593df921dac50a20505edb4e022f1127f41eb432223d7c212c598446f3054",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0015e6bef68ef4cb251dfcc107fe0c8662ae72f50ec96017fabbeba60100467b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00161486def9082c5095dc219e0563662e4d7cb83cca88a306ebb85bc992b696",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001700ef1accfb042d59d8fc96f371858c2d32d95e464f3f3b5ed8b37d726989",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001713510c81c14564de449ac0813ba748937cf8e8620cf3265109231983341e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0017360da689b56f8960193f66b3f0b43abc4932df4e5e5496b111e4b0514d7c",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00175e4eb075842cc7ef20feaafa3fe8efa87dad64e06692e6c6854a4b53e569",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00179249b5ecbd6635fca7906349683da56eb0fc0b0fdcb98ff10b454f321a6b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00179baa44f0c9474241e273a82189de6d55b46c10a42420f5d6556f0e43e817",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0017a4d7706816fa3203e2de6eb52e66578c0a51de99580fa82b2ab7fe19426a",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0017d41186c510b0b0c01a29dc6b69ab91ed3f8cd83115815b676ad09b5ca9dd",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001811173ace9d4382c5b24c20b2e4c899da6aff2a9b59622dd547cace761c87",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001831c7e361560676a27e411249177c6ab4b29d1c6493f5a528a18e610ec61f",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001863a21ff58d9484de520b2be54992015cb28bc044af8f03c9479a8f6c948a",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001870212370e6f7930914233df36bdd15d21c9659744e464589945719794a84",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00188b680ecb855c312033664c55325a07a818e68840362a0cf1e656178e01c8",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0018997dee3aec54b0bfb36e95ac3f6936e7677f8b688277be612b804237a9f8",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:00189f4932bdef3848a014a7e6ed1f4b0300a3c12e869a2095720ae8e5894159",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0018be0e3797fba209e93674640ebfbc01d95fcff3c87405af0a1a7e49305fa9",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0018f1a01fa26ff4f8efabaf6c5f24c98e699768b731818f6c83fe151f53b6e9",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0018ff749bbb60f973987b82069de1d85882f1a191413452f2a6c256ab9dd115",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0019ad673398b2f985229bf91fc6cb11f0e007cb3490aad0422aa82fe547d011",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:0019cd42d1d168c9d58725aa97d90acf0b4c3fdda914f0f4cea18b97334a6a43",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001a22ee62b433f32e6f19da5dbae874cc291674aaec9ca3f1cf1503e365a176",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001a2a8c5de0172ddae6919fddab8b5424e0402a549544c944f80f14ebaf5bf0",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001a57e0bb491f195c1485127fc08f0573cf83ba55d67aa44c32c1aa1277537e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001a58e5fca3ae682927c64ae2d95013adfd4c69958fa82245d2435e256e817b",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001a7951932fe00baafd81f1b72c1004e1ae4957229458d686eb2ab59a491e42",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001a94661d759269307becd626c4845c8df10f2f223c6397bc5631e7189b4946",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001ae8a747cffa63259199888c06d2c04ce5eee15567bb928b6674cc361f320d",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001ae9e586fbe3f8386c4aa05b65661c11c3bfa08ceb90cc42250d41f5822f51",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001b2b1b589cb968910994bfab3792b5897b5b2c8a83c78bd2754c2d94e7647e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001b2c9bb7149a60aec4c436b16cf65d156bd0869c24b84044b35b469f36377e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001b2d9098fe354a3033e0c2a2e154eec8c9505f9b30b19162af3a86b32a4f2f",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001b37f5488a5a69cc7febb3e67c52fc47aa8fbbee25a3e67d9f9354d2790410",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001b47bbc8bf7789c11c3fafa76de46fe8463cce98aa9572fdab2555fc77c9d8",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001b9ae38cacec625e5d729d20bcc3c6b2ef44738a7f75de8f81911add1b7f15",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001baaef8fff82a3fa697fdf756332ffed083f83d574924331dbbfef5877348c",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001bbc2ab6d9182692c1dd843c1e546e09021c88e2c536ba1e0f9f8b7bd012e3",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001c19aada7e34c43d0585871ce3df27cd9f4e5d8de7ae419b6aae4686cea206",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001c4f307800aa8fdc8b03452a1275b7ac56782a9673dc98abe5e3a10720b535",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001c5b61f494f38880ce15cf0c5861a84f52fc984b9b339dcf20dca4b340567e",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001c777fdaea9562189533089fba510fd21d7be87536f67fa4297ae629260c80",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001c83ea1880e4388714e93df89cab1d40c2e34ecf30d2fee313346e0e4add43",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001ca8e63b2da4a9eca4c9c709aa4128976922aa6faf45f0ca9775227f1e88be",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001cf8e3e969129d387ebd89edae51cfb8a875429da7c535726b32245cd89cc5",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001d107012662ff0d90c595f08d88f24d3fedcffc68cc9c42a541979d47b5e20",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001d355a3cea448d8bf94f01fa879e3368d9ed13474ea1eca049df41fd9700f6",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001d9f34ed95da4e7ee65d8ca32426f67807bf9c76023a3383c5386fa7a2dc88",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001df4b7f5b17e560d248e5bb20dfb493341973838c3fe41892a1e3800c34902",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001e278e91db28e3aa1405c6ccf3a4c5f39aed49ffd13bb27d0959aa28c5cc38",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001e476d5a7d918c66509087ae552bf42f1a70ee181dc95aec737de316b4c489",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001e70b57c3a9bde2956e171f26ceb3514b8584dd78620f762107a82c099a863",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001e8a7bfc7e98273f8a5e3bebccdf193b0bad87933513bcf270c9920a5d1477",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001e9efd7358136bca11dfe848dd6e24cc22dffd849576fe4e971816ae7b7790",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001ec21ac32bb3446c884897a3193c63d1397fda75d3fb5dafcdeeae532965bf",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001ec3073d4d939dcd0d791b8d0e33fe330119eddcffe491222a262e4ca58255",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "tool_provenance:001eec947e18a39150a26896d4b288f1aedd861d4ac1b2ad0628b79e6911f50f",
+      "actual": "matches sanitized source object",
+      "expected": "matches sanitized source object",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:__init__.py",
+      "actual": "2d76609819ad09600af2fe411349d030653d547edda6ba54c0d2f3ad23e86055",
+      "expected": "2d76609819ad09600af2fe411349d030653d547edda6ba54c0d2f3ad23e86055",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:__main__.py",
+      "actual": "71ce01b004c2448117154cd096aafe2f5a986c5ecec70667d9ffc09e40965a4e",
+      "expected": "71ce01b004c2448117154cd096aafe2f5a986c5ecec70667d9ffc09e40965a4e",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:collect.py",
+      "actual": "7f6f0f39ae266c40341bb86ab77d56636448eadb7ca92cab01e2fb9b69c01028",
+      "expected": "7f6f0f39ae266c40341bb86ab77d56636448eadb7ca92cab01e2fb9b69c01028",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:common.py",
+      "actual": "b6052105e9b0fc1768c7e8cceed54d1e6ebf0e9cde9cfb7f7f49b9d8b0a301cb",
+      "expected": "b6052105e9b0fc1768c7e8cceed54d1e6ebf0e9cde9cfb7f7f49b9d8b0a301cb",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:packages.py",
+      "actual": "2f99fc286d3fe17d28c1e3db74c334d416adba765b586238800fc6f29b4bd6c8",
+      "expected": "2f99fc286d3fe17d28c1e3db74c334d416adba765b586238800fc6f29b4bd6c8",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:privacy.py",
+      "actual": "2078627570a8567d5c2b1858909e6f54b4e716cf31657e1e467f07caae2daa7e",
+      "expected": "2078627570a8567d5c2b1858909e6f54b4e716cf31657e1e467f07caae2daa7e",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:publish.py",
+      "actual": "5c437cee01d86e235812857b93ce38e73f5ebbb24064c74e539130bb665f6e15",
+      "expected": "5c437cee01d86e235812857b93ce38e73f5ebbb24064c74e539130bb665f6e15",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:registry.py",
+      "actual": "ace148bf8d774c2891bffa5670cbc31cad63714aa8ea4367dfc592b342c120e0",
+      "expected": "ace148bf8d774c2891bffa5670cbc31cad63714aa8ea4367dfc592b342c120e0",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:targets.py",
+      "actual": "f165ca16c3ac3cc8126ec542721e7f8edabace4437225937bcd6419e080af58f",
+      "expected": "f165ca16c3ac3cc8126ec542721e7f8edabace4437225937bcd6419e080af58f",
+      "passed": true
+    },
+    {
+      "check": "implementation_sha256:transport.py",
+      "actual": "cdb58627bc4f8206c776c8de43c919ddbb4a2521632e7e52603b881ac0c686dc",
+      "expected": "cdb58627bc4f8206c776c8de43c919ddbb4a2521632e7e52603b881ac0c686dc",
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "connection_statuses": [
+      [
+        "success",
+        26876
+      ],
+      [
+        "needs_authentication",
+        13847
+      ],
+      [
+        "failed",
+        9421
+      ],
+      [
+        "partial",
+        33
+      ],
+      [
+        "empty_list",
+        25
+      ],
+      [
+        "unsupported_tools",
+        23
+      ],
+      [
+        "needs_configuration",
+        1
+      ]
+    ],
+    "tool_rows_unique_connection_observations": 389639,
+    "target_tool_rows": 399073,
+    "registration_count_with_tools": 27037,
+    "unfinished_attempt_markers": 138,
+    "collection_time_window": [
+      "2026-12-04T00:13:53.391057+00:00",
+      "2026-12-04T09:56:45.946265+00:00"
+    ],
+    "field_completeness": [
+      [
+        "annotations",
+        399073,
+        274907,
+        274888,
+        274888
+      ],
+      [
+        "description",
+        399073,
+        399012,
+        399012,
+        398986
+      ],
+      [
+        "inputSchema",
+        399073,
+        399037,
+        399037,
+        399037
+      ],
+      [
+        "name",
+        399073,
+        399073,
+        399073,
+        399073
+      ],
+      [
+        "outputSchema",
+        399073,
+        85427,
+        85405,
+        85405
+      ]
+    ],
+    "target_statuses": [
+      [
+        "not_attempted",
+        32337
+      ],
+      [
+        "success",
+        27322
+      ],
+      [
+        "needs_authentication",
+        19324
+      ],
+      [
+        "failed",
+        9520
+      ],
+      [
+        "needs_configuration",
+        1294
+      ],
+      [
+        "partial",
+        35
+      ],
+      [
+        "empty_list",
+        26
+      ],
+      [
+        "unsupported_tools",
+        23
+      ]
+    ],
+    "failure_reasons": [
+      [
+        "dns_resolution",
+        2121
+      ],
+      [
+        "protocol_or_connection_error",
+        2057
+      ],
+      [
+        "http_error",
+        1889
+      ],
+      [
+        "timeout",
+        1273
+      ],
+      [
+        "rate_limited",
+        1110
+      ],
+      [
+        "server_http_error",
+        654
+      ],
+      [
+        "redirect_not_followed",
+        276
+      ],
+      [
+        "access_denied_403",
+        141
+      ],
+      [
+        "invalid_or_duplicate_tool_declarations",
+        33
+      ],
+      [
+        "invalid_tools_list",
+        1
+      ]
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+test_copies_licenses_and_denominators (test_gitskills.EndToEnd.test_copies_licenses_and_denominators) ... Loaded occurrence columns (without bodies)
+Parsed part-00000.parquet: 3 representatives
+{
+  "occurrences": 4,
+  "unique_contents": 3,
+  "representative_rows": 3,
+  "repositories_table": 2,
+  "repositories_in_artifacts": 2,
+  "exact_SKILL_md_occurrences": 4,
+  "parsed_frontmatter_contents": 2,
+  "nonrepresentative_rows": 1,
+  "both_name_description_contents": 2,
+  "unmatched_content_rows": 0,
+  "excess_copy_occurrences": 1,
+  "names_with_different_contents": 1,
+  "named_contents_in_conflicts": 2
+}
+Completed: /var/folders/w6/wblnd4sn7yz0wnk_nhxkjw3m0000gn/T/tmpj6xavxq5/results
+Loaded occurrence columns (without bodies)
+Reuse parsed part-00000.parquet
+{
+  "occurrences": 4,
+  "unique_contents": 3,
+  "representative_rows": 3,
+  "repositories_table": 2,
+  "repositories_in_artifacts": 2,
+  "exact_SKILL_md_occurrences": 4,
+  "parsed_frontmatter_contents": 2,
+  "nonrepresentative_rows": 1,
+  "both_name_description_contents": 2,
+  "unmatched_content_rows": 0,
+  "excess_copy_occurrences": 1,
+  "names_with_different_contents": 1,
+  "named_contents_in_conflicts": 2
+}
+Completed: /var/folders/w6/wblnd4sn7yz0wnk_nhxkjw3m0000gn/T/tmpj6xavxq5/results
+ok
+test_crlf_and_nonmapping (test_gitskills.Frontmatter.test_crlf_and_nonmapping) ... ok
+test_duplicate_and_merge (test_gitskills.Frontmatter.test_duplicate_and_merge) ... ok
+test_states_and_hash (test_gitskills.Frontmatter.test_states_and_hash) ... ok
+test_dates_and_nonstring_keys_are_not_silently_coerced (test_gitskills_export.MetadataExportTests.test_dates_and_nonstring_keys_are_not_silently_coerced) ... ok
+test_json_quotes_unicode_and_false_are_lossless (test_gitskills_export.MetadataExportTests.test_json_quotes_unicode_and_false_are_lossless) ... ok
+test_recursive_yaml_is_explicit (test_gitskills_export.MetadataExportTests.test_recursive_yaml_is_explicit) ... ok
+test_types_and_scopes_are_preserved (test_gitskills_export.MetadataExportTests.test_types_and_scopes_are_preserved) ... ok
+test_global_totals_reconcile (test_gitskills_results.Results.test_global_totals_reconcile) ... ok
+test_commas_in_scalar_and_list (test_gitskills_tags.TagsTest.test_commas_in_scalar_and_list) ... ok
+test_cross_scope_dedup_and_evidence (test_gitskills_tags.TagsTest.test_cross_scope_dedup_and_evidence) ... ok
+test_empty_list_and_null_declaration (test_gitskills_tags.TagsTest.test_empty_list_and_null_declaration) ... ok
+test_empty_segments_preserve_positions (test_gitskills_tags.TagsTest.test_empty_segments_preserve_positions) ... ok
+test_failed_checks_stop_processing (test_gitskills_tags.TagsTest.test_failed_checks_stop_processing) ... ok
+test_non_strings_never_coerced (test_gitskills_tags.TagsTest.test_non_strings_never_coerced) ... ok
+test_punctuation_preserved (test_gitskills_tags.TagsTest.test_punctuation_preserved) ... ok
+test_real_source_regression_fixture (test_gitskills_tags.TagsTest.test_real_source_regression_fixture) ... ok
+test_rule_changes_require_version (test_gitskills_tags.TagsTest.test_rule_changes_require_version) ... ok
+test_source_number_declaration (test_gitskills_tags.TagsTest.test_source_number_declaration) ... ok
+test_type_mismatch_and_unknown_encoding (test_gitskills_tags.TagsTest.test_type_mismatch_and_unknown_encoding) ... ok
+test_typed_date_and_reference_preserved (test_gitskills_tags.TagsTest.test_typed_date_and_reference_preserved) ... ok
+test_unicode_casefold (test_gitskills_tags.TagsTest.test_unicode_casefold) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.177s
+
+OK
