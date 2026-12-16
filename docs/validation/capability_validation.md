@@ -1,7 +1,12 @@
 # Capability vocabulary and rule validation
 
-Status, December 3, 2026: **structural checks passed; semantic validation pending**.
+Updated December 16, 2026: **structural checks passed; independent semantic validation pending**.
 No reviewer approval or retrieval accuracy is implied by a SHACL PASS.
+
+Human review is optional following the user's decision to avoid a manual
+annotation campaign. Technical validation remains active. Automatic-reference
+retrieval scores are available for one Web task and retain their unreviewed
+origin; see the [evaluation workflow](../evaluation/discovery_workflow.md).
 
 ## What exists and what it proves
 
@@ -11,9 +16,9 @@ No reviewer approval or retrieval accuracy is implied by a SHACL PASS.
 | Annotation presence | `reports/validation/unified/coverage.txt` | Coverage of retained resources only |
 | Source matching and offsets | Import/builder checks, source hashes and quotes | A quote exists; its interpretation may be wrong |
 | SPARQL execution | `reports/queries/competency_coverage.csv` | Executable query examples, not relevance judgments |
-| Vocabulary review | `data/evaluation/capability_vocabulary_review.csv` | Pending human decisions |
-| Description-rule review | `data/evaluation/skill_capability_rule_review.csv` | Pending human decisions and examples |
-| Semantic benchmark | Not conducted | No precision, recall or top-k accuracy reported |
+| Optional vocabulary review | `data/evaluation/capability_vocabulary_review.csv` | Pending human decisions; not a pipeline prerequisite |
+| Optional description-rule review | `data/evaluation/skill_capability_rule_review.csv` | Pending human decisions and examples |
+| Exploratory retrieval comparison | Web-run `metrics.assistant-proposal.json` | Agreement with assistant references, not independent relevance validation |
 
 ## Vocabulary origin and approval
 
@@ -22,8 +27,8 @@ meeting request for 15–25 domain-scoped categories. It contains 20 SKOS concep
 The original roughly 149 detailed tasks motivated reducing label diversity;
 the 20 categories are not the result of a validated clustering experiment.
 
-Isaac and Lin should review each concept's definition, scope, overlap and relevance
-to the competency questions, then request supervisor review. The CSV lists all
+If human review is undertaken, examine each concept's definition, scope, overlap
+and relevance to the competency questions. The optional CSV lists all
 concepts and their source-file hash. Reviewer, decision, date and rationale start
 empty or pending: generating the worksheet is not an approval.
 
@@ -39,15 +44,15 @@ fixed categories using description patterns, not trained parameters. Rules such
 as `Azure -> cloud-management` are deliberately broad and can confuse topic
 mentions with a performed task. Their present status is candidate.
 
-For every rule, complete the linked worksheet with:
+An optional rule review records:
 
 1. A source-backed justification tied to the concept definition.
 2. A positive description quote and its source identity.
 3. A negative/counterexample, including incidental mentions or negated tasks.
 4. Reviewer's decision, date and rationale.
 
-Check every fixed-category assertion using the rule against its full source
-context when feasible. Otherwise draw a fixed, documented stratified sample
+For a human audit, examine fixed-category assertions against their full source
+context when feasible. A smaller audit can use a fixed, documented stratified sample
 covering every triggered concept, both source origins, existing and newly
 classified Skills, and ambiguous/multi-category cases. Report sample sizes per
 stratum; do not generalize a convenience sample to the whole corpus.
@@ -62,14 +67,17 @@ or revised in config; a rejected CSV row alone does not disable them.
 Freeze the graph hash, source snapshot, vocabulary hash, rule hash, prompt/model
 configuration and the task-oriented query set before evaluating.
 
-- Independently label the 275 candidate Skills with zero or more allowed concepts,
-  or an explicit insufficient-evidence/out-of-scope state. Keep source evidence.
+- Prefer external benchmark reference resources and executable verifiers with
+  verified identity/version mappings. Retain their source and exact revision.
+- Exploratory assistant/LLM labels must record evidence, origin and uncertainty.
+  Do not construct reference labels from the KG predictions being evaluated.
 - Include all six currently excluded Skills and review the 17 recovered candidates.
   Exclusion is missing supported mapping, not a negative gold label. The original
   23-Skill LLM follow-up produced four suggestion-only results and two abstentions.
-- Have two reviewers label a shared subset independently, retain disagreements,
-  measure agreement using a specified multi-label method, and adjudicate.
-- Report multi-label precision, recall and F1, per-concept support, plus extracted
+- If human review is resumed, two reviewers can label a shared subset independently,
+  retain disagreements, measure agreement and adjudicate. This is optional.
+- Report multi-label precision, recall and F1 only when an appropriate independent
+  concept reference exists. Separately report extracted
   coverage (currently 269/275 = 97.8%), the six exclusions and the two actual model
   abstentions as separate measures. Coverage is not
   accuracy. State which gold labels are unknown and how they are handled.
@@ -80,8 +88,12 @@ configuration and the task-oriented query set before evaluating.
   examples. Record false positives, false negatives, incidental mentions,
   overlaps and source limitations.
 
-A semantic validation report can be published only after those judgments and
-measurements exist. No such completed benchmark is claimed today.
+Every evaluation report must identify its reference source and validation scope.
+The current assistant-reference metrics are exploratory; no independent concept
+classification benchmark is claimed. Native-task success is now measured on one
+adapted task per framework with automatic checks; see the
+[native workflow](../evaluation/native_workflow.md). This does not validate all
+capability annotations or constitute general benchmark accuracy.
 
 ## Reproducible technical checks
 

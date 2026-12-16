@@ -1,0 +1,10 @@
+{
+  "condition": "bm25",
+  "selected_resources": [
+    "urn:acg:data:entity/docx"
+  ],
+  "status": "environment_error",
+  "error_type": "HTTPError",
+  "error_code": 429,
+  "task_success": null
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "condition": "none",
+    "selected_resources": [],
+    "actor_status": "turn_limit",
+    "task_success": false,
+    "verifier": {
+      "exit_code": 1,
+      "counts": {
+        "tests": 18,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "isolation": "Fresh checker container, original input fixtures, output artifact only",
+      "success": false,
+      "output_sha256": "d916db5dfd7b0de16214d06359a01a7b5dd011db4862beae2d9f2dd6ceff9a96",
+      "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+    },
+    "usage": {
+      "prompt_tokens": 9229,
+      "total_tokens": 10206,
+      "completion_tokens": 977
+    },
+    "status": "completed"
+  },
+  {
+    "condition": "bm25",
+    "selected_resources": [
+      "urn:acg:data:entity/docx"
+    ],
+    "actor_status": "turn_limit",
+    "task_success": false,
+    "verifier": {
+      "exit_code": 1,
+      "counts": {
+        "tests": 18,
+        "failures": 8,
+        "errors": 0,
+        "skipped": 0
+      },
+      "isolation": "Fresh checker container, original input fixtures, output artifact only",
+      "success": false,
+      "output_sha256": "fa6aa46f1d55c88418e237edd25d22deab3b49b129f3ea720ab32ee1e6ca86eb",
+      "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+    },
+    "usage": {
+      "prompt_tokens": 23865,
+      "total_tokens": 24708,
+      "completion_tokens": 843
+    },
+    "status": "completed"
+  },
+  {
+    "condition": "declared_tags",
+    "selected_resources": [],
+    "actor_status": "turn_limit",
+    "task_success": false,
+    "verifier": {
+      "exit_code": 1,
+      "counts": {
+        "tests": 18,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "isolation": "Fresh checker container, original input fixtures, output artifact only",
+      "success": false,
+      "output_sha256": "78ac91f9b32ab85cd993e504f05e5c2bda071b8aed82134f60a9641d01e65d45",
+      "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+    },
+    "usage": {
+      "prompt_tokens": 18377,
+      "total_tokens": 19991,
+      "completion_tokens": 1614
+    },
+    "status": "completed"
+  },
+  {
+    "condition": "graph_manual_intent",
+    "selected_resources": [
+      "urn:acg:data:entity/docx"
+    ],
+    "actor_status": "turn_limit",
+    "task_success": false,
+    "verifier": {
+      "exit_code": 1,
+      "counts": {
+        "tests": 18,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "isolation": "Fresh checker container, original input fixtures, output artifact only",
+      "success": false,
+      "output_sha256": "2acc44dd2eb8c8bcbf721a331099f0b9e0fdb44c8be25841e2b015c5b740c459",
+      "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+    },
+    "usage": {
+      "prompt_tokens": 38720,
+      "total_tokens": 39526,
+      "completion_tokens": 806
+    },
+    "status": "completed"
+  },
+  {
+    "condition": "embedding_cosine",
+    "selected_resources": [
+      "urn:acg:data:entity/docx"
+    ],
+    "actor_status": "turn_limit",
+    "task_success": false,
+    "verifier": {
+      "exit_code": 1,
+      "counts": {
+        "tests": 18,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "isolation": "Fresh checker container, original input fixtures, output artifact only",
+      "success": false,
+      "output_sha256": "ee4f4e3b2349d55404119681d112d513a6b3f7ec2ab4764d0bfd17bf600a48f5",
+      "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+    },
+    "usage": {
+      "prompt_tokens": 35851,
+      "total_tokens": 37031,
+      "completion_tokens": 1180
+    },
+    "status": "completed"
+  },
+  {
+    "condition": "upstream_skill",
+    "selected_resources": [],
+    "actor_status": "finished",
+    "task_success": true,
+    "verifier": {
+      "exit_code": 0,
+      "counts": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "isolation": "Fresh checker container, original input fixtures, output artifact only",
+      "success": true,
+      "output_sha256": "c0f35334eb3ef6e8c8e51142c76c2485272892fdbcb196caa1c82f61fd154035",
+      "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+    },
+    "usage": {
+      "prompt_tokens": 11314,
+      "total_tokens": 11885,
+      "completion_tokens": 571
+    },
+    "status": "completed"
+  }
+]

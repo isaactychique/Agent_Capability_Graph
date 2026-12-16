@@ -1,0 +1,4 @@
+# Optional native pilots; reuse the single project environment.
+-r requirements-mcp.txt
+-r requirements-embeddings.txt
+duckdb>=1.5,<2

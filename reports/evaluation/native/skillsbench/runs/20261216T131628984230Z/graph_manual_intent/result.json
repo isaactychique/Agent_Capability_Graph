@@ -1,0 +1,27 @@
+{
+  "condition": "graph_manual_intent",
+  "selected_resources": [
+    "urn:acg:data:entity/docx"
+  ],
+  "actor_status": "turn_limit",
+  "task_success": false,
+  "verifier": {
+    "exit_code": 1,
+    "counts": {
+      "tests": 18,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "isolation": "Fresh checker container, original input fixtures, output artifact only",
+    "success": false,
+    "output_sha256": "2acc44dd2eb8c8bcbf721a331099f0b9e0fdb44c8be25841e2b015c5b740c459",
+    "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+  },
+  "usage": {
+    "prompt_tokens": 38720,
+    "total_tokens": 39526,
+    "completion_tokens": 806
+  },
+  "status": "completed"
+}

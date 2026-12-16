@@ -20,7 +20,9 @@
 | Inspect extraction results | [Initial pilot](llm/llm_pilot.md), [23-Skill follow-up](llm/excluded_experiment.md) |
 | Check ontology / graph | [Ontology guide](../ontology/README.md), [SHACL](validation/validation.md), [human review](validation/capability_validation.md) |
 | Ask competency questions | [Canonical catalogue](../queries/competency_questions.md), [query semantics](validation/query_semantics_review.md) |
-| Evaluate discovery | [Executable workflow](evaluation/discovery_workflow.md), [external benchmark protocol](evaluation/benchmark_adaptation.md) |
+| Evaluate discovery and plan the final report | [Executable workflow](evaluation/discovery_workflow.md), [evaluation protocol and report outline](evaluation/benchmark_adaptation.md) |
+| Execute native-task pilots | [SkillsBench and MCP-Atlas adapters, controls and results](evaluation/native_workflow.md) |
+| Connect an MCP client to the graph | [MCP capability discovery and demonstration](demos/mcp_discovery.md) |
 | Present the project | [Meeting brief](demos/meeting_brief.md), [commands](demos/demo_commands.md), [interview](demos/technical_interview.md), [viewer](demos/graph_visualization.md) |
 | Maintain the repository | [Cleanup and retention](maintenance/cleanup.md), [historical performance review](maintenance/project_review.md), [tests](../tests/README.md) |
 

@@ -1,6 +1,6 @@
 # Operational workflow
 
-Updated December 10, 2026. Design: [architecture](architecture.md).
+Updated December 16, 2026. Design: [architecture](architecture.md).
 Implementation navigation: [code map](code_map.md).
 
 ## 1. Normal offline work
@@ -106,18 +106,70 @@ filtered coverage is not extraction recall over all 275 candidate Skills.
 .venv/bin/python pipeline.py evaluate run
 # Small first human review: 55 tools, one Web-search task:
 .venv/bin/python pipeline.py evaluate run --task-id dev-tool-web
+# Add the optional CPU semantic baseline after its explicit setup:
+.venv/bin/python -m pip install -r requirements-embeddings.txt
+.venv/bin/python pipeline.py evaluate fetch-embedding-model
+.venv/bin/python pipeline.py evaluate run --with-embeddings
+.venv/bin/python pipeline.py evaluate run --task-id dev-tool-web --with-embeddings
 ```
 
 `reports/evaluation/current.json` points to current run folders. Each run stores
 its task copy, snapshot/implementation/ranking hashes and blank judgment worksheet.
 The corpus includes excluded Skills. The graph currently has richer evidence and
-manual intent adapters; same-information controls and embeddings are not complete.
-Scoring requires human-adjudicated relevance. See the
+manual intent adapters; full same-information controls remain incomplete. The
+optional embeddings use the same raw names/descriptions as BM25, with a pinned
+model, recorded token truncation and local vector cache.
+Scoring accepts explicit assistant references by default; human adjudication is
+optional. Automatic-reference scores are exploratory and labelled accordingly. See the
 [evaluation workflow](../evaluation/discovery_workflow.md) for snapshot/scoring
-commands and pinned SkillsBench/MCP-Atlas inventories. Native external tasks have
-not run; public metadata downloads are a separate operation.
+commands and pinned SkillsBench/MCP-Atlas inventories. Native-task pilots now run
+through separate explicit commands; public downloads alone are not scores.
 
-## 7. Files to keep in view
+An assistant-authored draft for the first 55-tool review is available at
+`data/evaluation/discovery/reviews/web-v1/judgments.proposed.csv`. Human grades
+and approval fields remain blank. Score the proposed labels without promoting them:
+
+```bash
+.venv/bin/python pipeline.py evaluate score --run-dir reports/evaluation/20261216T123224798053Z --judgments data/evaluation/discovery/reviews/web-v1/judgments.proposed.csv --reference-kind assistant-proposal
+```
+
+The run's `metrics.assistant-proposal.json` and `.csv` retain reference origin
+and both relevance thresholds. See the evaluation workflow for interpretation.
+
+### Adapted native-task evaluation
+
+```bash
+.venv/bin/python pipeline.py evaluate native-status
+# Explicit preparation/execution; requires Docker and private actor settings:
+.venv/bin/python pipeline.py evaluate native-prepare --framework skillsbench
+.venv/bin/python pipeline.py evaluate native-reference --framework skillsbench
+.venv/bin/python pipeline.py evaluate native-run --framework skillsbench
+# The same operations support --framework mcp-atlas.
+```
+
+The actor uses public task inputs and actual selected packages/tools. Original
+or deterministic published-claim checks replace a manual annotation campaign.
+See the [native guide](../evaluation/native_workflow.md) for precise adaptation
+limits. `reports/evaluation/native/current.json` and `summary.csv` locate outcomes.
+
+## 7. Discover capabilities through MCP
+
+```bash
+.venv/bin/python pipeline.py discover capabilities
+.venv/bin/python pipeline.py discover find --capability spreadsheet-processing --kind AgentSkill --top-k 5
+# Install optional SDK support once in the existing environment:
+.venv/bin/python -m pip install -r requirements-mcp.txt
+.venv/bin/python pipeline.py discover demo
+# A client can launch this long-running stdio server:
+.venv/bin/python pipeline.py discover serve
+```
+
+JSON inspection commands read the current RDF without the MCP SDK. `serve`
+loads one immutable session snapshot; restart it after a rebuild. `demo` writes
+an MCP exchange to `reports/discovery/demo.json`. It does not execute selected
+Skills/tools. See the [MCP guide](../demos/mcp_discovery.md).
+
+## 8. Files to keep in view
 
 | Need | File |
 | --- | --- |
@@ -127,6 +179,9 @@ not run; public metadata downloads are a separate operation.
 | Vocabulary / constraints | `ontology/` |
 | Questions | `queries/competency_questions.md` and numbered `.rq` files |
 | Evaluation navigation | `reports/evaluation/current.json` |
+| First relevance draft | `data/evaluation/discovery/reviews/web-v1/judgments.proposed.csv` |
+| MCP exchange | `reports/discovery/demo.json` |
+| Native task pilots | `reports/evaluation/native/current.json`, `summary.csv` |
 
 Historical tests/performance results remain dated evidence. No speedup, semantic
 accuracy or external benchmark result is implied by these operational checks.

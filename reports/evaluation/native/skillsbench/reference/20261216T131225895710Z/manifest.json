@@ -1,0 +1,76 @@
+{
+  "framework": "skillsbench",
+  "task": "offer-letter-generator",
+  "kind": "oracle_reference",
+  "image": "acg-skillsbench-offer-letter:46220e8f650b",
+  "image_id": "sha256:cb01c011e404756b339428673b69962cedd37eb1638e072915c997272def035d",
+  "oracle_exit_code": 0,
+  "verification": {
+    "exit_code": 0,
+    "counts": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "success": true,
+    "output_sha256": "510690628d32cf22a4bdd9168e34c4e294d14f4e7225376ae10baee18c867341",
+    "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+  },
+  "provenance": {
+    "source": {
+      "framework": "skillsbench",
+      "revision": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+      "task_id": "offer-letter-generator",
+      "source_tree_url": "https://api.github.com/repos/benchflow-ai/skillsbench/git/trees/c4fd665ad7221c9071263668fd77adf6ad3703d7?recursive=1",
+      "artifacts": {
+        "environment/Dockerfile": {
+          "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/environment/Dockerfile",
+          "sha256": "5ffb0d7fecb51602aad769604cf637b0de3411b8e983eb4bf202ff04838f539a",
+          "bytes": 453
+        },
+        "environment/employee_data.json": {
+          "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/environment/employee_data.json",
+          "sha256": "64dcb6aad2423051a638efefc85d1b47d306718e462342281553bf00082870c0",
+          "bytes": 774
+        },
+        "environment/offer_letter_template.docx": {
+          "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/environment/offer_letter_template.docx",
+          "sha256": "34a2fe42f5799f35b9543af63d712b9e28cc93f97847528c3fbfe76071f60d15",
+          "bytes": 38686
+        },
+        "environment/skills/docx/SKILL.md": {
+          "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/environment/skills/docx/SKILL.md",
+          "sha256": "65c3442f51953a6b987e8aefa9abcb458f110344e80cc16c7c7efb931a13efea",
+          "bytes": 7869
+        },
+        "oracle/solve.sh": {
+          "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/oracle/solve.sh",
+          "sha256": "ae9af522427866e0822ebfd820657be7741ac2b79b0132bcd698e13f0b639cd5",
+          "bytes": 2519
+        },
+        "task.md": {
+          "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/task.md",
+          "sha256": "a3ce086d3b605fcb45cfe553b31ce45071d95047ba839c6a67add358a40cb772",
+          "bytes": 1280
+        },
+        "verifier/test.sh": {
+          "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/verifier/test.sh",
+          "sha256": "cd7165610dcfe25434330d06c9e9de7b2ee2ea0f80d41865c5ad91e8d83a3cbb",
+          "bytes": 630
+        },
+        "verifier/test_outputs.py": {
+          "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/verifier/test_outputs.py",
+          "sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05",
+          "bytes": 4397
+        }
+      },
+      "cache": "data/evaluation/native/upstreams/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/offer-letter-generator",
+      "execution_status": "prepared_not_executed",
+      "prepared_at_utc": "2026-12-16T13:04:50.375541+00:00"
+    },
+    "adapter_dockerfile_sha256": "46220e8f650bb6451ac1bb2b9c20675c2abfce4fd68ba9e2244266358f73228f",
+    "adaptation": "Original task inputs/oracle/verifier Python unchanged; pytest preinstalled and invoked directly instead of the upstream apt/curl/uv shell wrapper."
+  },
+  "scope": "Adapted execution of pinned native task and unchanged verifier; not the BenchFlow runner or a leaderboard score."
+}

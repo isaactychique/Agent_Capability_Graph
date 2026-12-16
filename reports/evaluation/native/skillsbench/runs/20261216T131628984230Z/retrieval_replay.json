@@ -1,0 +1,5 @@
+{
+  "scope": "Offline replay of frozen inputs and original saved vectors; selected resources match recorded trial selections. No new actor calls.",
+  "ranking_sha256": "3084711ddb838dcd885a104c4976072af883ffbbe4b6b4679fd913e4974a14f3",
+  "baseline_source_sha256": "dbc574600cf01d8ce0f4d34b6ebf2c9fd88efd9ceb51d28f9d906d1c87103e9d"
+}

@@ -1,144 +1,152 @@
-# Agent Capability Graph technical interview preparation
+# Préparation à l’entretien technique — Agent Capability Graph
 
-Snapshot verified December 10, 2026. This briefing is for presenting the project
-to an experienced knowledge graph researcher or engineer. Separate implemented
-behavior, observed evidence and planned work throughout the discussion.
+État vérifié le 10 décembre 2026. Ce document prépare la présentation du projet
+à un chercheur ou ingénieur expérimenté en graphes de connaissances. Distinguer,
+tout au long de la discussion, le comportement implémenté, les résultats observés
+et les travaux prévus. Les chiffres ci-dessous décrivent cet instantané.
 
-## 1. Opening statement
+## 1. Présentation introductive
 
-> I am developing a source-backed knowledge graph for discovering MCP tools and
-> Agent Skills. The challenge is to integrate heterogeneous metadata without
-> confusing a description, a declared requirement and an inferred capability.
-> I consolidate sources in a canonical SQLite database, project RDF with explicit
-> capability assertions and provenance, validate application constraints with
-> SHACL, and answer competency questions through SPARQL. The prototype is working;
-> semantic annotation quality and retrieval effectiveness still require evaluation.
+> Je développe un graphe de connaissances fondé sur des sources pour découvrir
+> des outils MCP et des Agent Skills. La difficulté consiste à intégrer des
+> métadonnées hétérogènes sans confondre une description, une exigence déclarée
+> et une capacité inférée. Je consolide les sources dans une base SQLite
+> canonique, puis je produis un graphe RDF avec des assertions de capacités et
+> leur provenance. Je valide les contraintes applicatives avec SHACL et je réponds
+> à des questions de compétence avec SPARQL. Le prototype fonctionne ; la qualité
+> sémantique des annotations et l’efficacité de la recherche restent à évaluer.
 
-Do not start with the number of triples. Start with the problem, the evidence
-model and one question the graph answers.
+Ne pas commencer par le nombre de triplets. Présenter d’abord le problème,
+le modèle de preuve et une question à laquelle le graphe répond.
 
-## 2. Suggested presentation structure
+## 2. Déroulé de présentation proposé
 
-| Time | Topic | What to show |
+| Durée | Sujet | Éléments à montrer |
 | --- | --- | --- |
-| 0–2 min | Problem and scope | Tool discovery, Skill discovery, declaration versus inference |
-| 2–5 min | Sources and identity | One database, canonical identities, distinct source snapshots |
-| 5–9 min | RDF model | Resource → assertion → capability, supporting evidence |
-| 9–12 min | Extraction | Legacy patterns, fixed SKOS categories and live LLM experiment |
-| 12–15 min | Validation and SPARQL | A positive result, evidence, an empty query and its explanation |
-| 15–18 min | Results and evaluation | Current measurements, semantic review, planned baselines |
-| 18–20 min | Limits and roadmap | Publication URIs, corpus growth, evaluation and production concerns |
+| 0–2 min | Problème et périmètre | Découverte d’outils et de Skills, déclaration et inférence |
+| 2–5 min | Sources et identité | Base unique, identités canoniques, instantanés distincts des sources |
+| 5–9 min | Modèle RDF | Ressource → assertion → capacité, preuves associées |
+| 9–12 min | Extraction | Motifs historiques, catégories SKOS fixes et expérimentation LLM réelle |
+| 12–15 min | Validation et SPARQL | Un résultat positif, sa preuve, une requête vide et son explication |
+| 15–18 min | Résultats et évaluation | Mesures disponibles, revue sémantique, méthodes de référence prévues |
+| 18–20 min | Limites et prochaines étapes | URI de publication, extension du corpus, évaluation et mise en production |
 
-## 3. Exact current status
+## 3. État exact de l’instantané
 
-| Measure | Current value |
+| Mesure | Valeur |
 | --- | ---: |
-| Canonical database | 510 servers, 55 tools, 275 Skills |
-| Query RDF | 10 servers, 55 tools, 269 Skills |
-| Skills excluded from RDF | 6 |
-| RDF triples | 43,326 |
-| Capability concepts | 173: 154 legacy task concepts + 19 selected fixed concepts |
-| Fixed SKOS vocabulary | 20 draft concepts |
-| Capability assertions | 719 |
-| LLM-backed assertions | 32, including 6 from the first pilot |
-| Human-reviewed assertions | 0 |
-| Competency questions / executions | 27 atomic questions / 32 examples |
-| Executions with bindings / empty / errors | 25 / 7 / 0 |
-| SHACL structure / retained-resource coverage | PASS / PASS |
+| Base canonique | 510 serveurs, 55 outils, 275 Skills |
+| Graphe RDF de requêtage | 10 serveurs, 55 outils, 269 Skills |
+| Skills exclus du RDF | 6 |
+| Triplets RDF | 43 326 |
+| Concepts de capacités | 173 : 154 concepts de tâches historiques + 19 concepts fixes sélectionnés |
+| Vocabulaire SKOS fixe | 20 concepts provisoires |
+| Assertions de capacités | 719 |
+| Assertions issues du LLM | 32, dont 6 issues du premier pilote |
+| Assertions revues humainement | 0 |
+| Questions de compétence / exécutions | 27 questions atomiques / 32 exemples |
+| Exécutions avec résultats / vides / en erreur | 25 / 7 / 0 |
+| SHACL : structure / couverture des ressources retenues | PASS / PASS |
 
-Counts are tied to the current graph hash in `reports/corpus/summary.json`.
-The 20 selectable fixed concepts do not mean the whole graph has only 20
-capabilities. Not all 269 Skills were classified by an LLM.
+Les chiffres sont associés à l’empreinte du graphe dans `reports/corpus/summary.json`.
+Les 20 concepts fixes disponibles ne signifient pas que le graphe entier ne
+contient que 20 capacités. Les 269 Skills n’ont pas tous été classés par un LLM.
 
-Historical evidence: 52 tests and 8 query-contract checks passed on December 8,
-before the latest LLM persistence changes. The full suite has not been rerun for
-those latest changes. The local timing baseline was 35.66 seconds for sequential
-build, inventory, strict SHACL and competency execution on an earlier graph.
-It is one cached local sample, not the current graph's measured throughput.
+Résultats historiques : 52 tests et 8 vérifications des contrats de requêtes ont
+réussi le 8 décembre, avant les dernières modifications de persistance des
+résultats LLM. La suite complète n’a pas été relancée pour ces modifications.
+Une mesure locale antérieure donnait 35,66 secondes pour l’enchaînement de la
+construction, de l’inventaire, de SHACL strict et des questions de compétence.
+Il s’agit d’un échantillon local avec données en cache, pas d’une mesure du débit
+du graphe actuel.
 
-## 4. Architecture and implementation choices
+## 4. Architecture et choix d’implémentation
 
 ```mermaid
 flowchart TD
-  Inputs[Curated snapshots, registry records, Skill bodies, GitSkills release] --> Import[Normalize and reconcile identities]
-  Import --> DB[(Canonical SQLite)]
-  DB --> Build[RDF assembly]
-  DB --> Rules[Detailed task patterns and fixed-category description rules]
-  DB --> Prepare[Versioned LLM jobs]
-  Vocab[Draft fixed SKOS vocabulary] --> Prepare
-  Prepare --> Model[Explicit EURECOM model calls]
-  Model --> Check[Validate IDs, exact quotes and source identity]
-  Check --> Results[Durable merged results and immutable run history]
+  Inputs[Instantanés sélectionnés, registres, corps des Skills, version GitSkills] --> Import[Normalisation et rapprochement des identités]
+  Import --> DB[(SQLite canonique)]
+  DB --> Build[Construction RDF]
+  DB --> Rules[Motifs de tâches détaillées et règles de catégories fixes]
+  DB --> Prepare[Tâches LLM versionnées]
+  Vocab[Vocabulaire SKOS fixe provisoire] --> Prepare
+  Prepare --> Model[Appels explicites au modèle EURECOM]
+  Model --> Check[Vérification des identifiants, citations exactes et sources]
+  Check --> Results[Résultats fusionnés persistants et historique immuable]
   Rules --> Build
   Results --> Build
-  Build --> Filter[Filter Skills without an assertion]
-  Filter --> Graph[Query RDF]
-  Graph --> SHACL[Structure and coverage checks]
-  Graph --> SPARQL[Competency queries and evidence queries]
-  Graph --> Viewer[Offline focused graph explorer]
+  Build --> Filter[Filtrage des Skills sans assertion]
+  Filter --> Graph[Graphe RDF de requêtage]
+  Graph --> SHACL[Contrôles de structure et de couverture]
+  Graph --> SPARQL[Questions de compétence et requêtes de preuves]
+  Graph --> Viewer[Explorateur local ciblé du graphe]
 ```
 
-### Why SQLite and RDF coexist
+### Pourquoi faire coexister SQLite et RDF ?
 
-SQLite is the canonical operational store: entity identities, source records,
-observations, documents and verified release matches. Transactions and foreign
-keys support controlled imports. RDF is the semantic projection used for explicit
-relations, interoperable identifiers and graph queries. The builder does not
-independently merge separate source databases every time.
+SQLite est la base opérationnelle canonique : identités des entités,
+enregistrements sources, observations, documents et correspondances vérifiées
+avec la version du corpus. Les transactions et clés étrangères permettent de
+contrôler les imports. RDF est la projection sémantique utilisée pour les
+relations explicites, les identifiants interopérables et les requêtes de graphe.
+Le constructeur ne fusionne pas indépendamment plusieurs bases à chaque exécution.
 
-Trade-off: two representations must stay synchronized. `import` changes SQLite;
-`run` rebuilds RDF and validation; `competency-questions` refreshes execution
-reports. Generated artifacts are not the primary source of truth.
+Compromis : les deux représentations doivent rester synchronisées. `import`
+modifie SQLite ; `run` reconstruit le RDF et effectue la validation ;
+`competency-questions` actualise les rapports d’exécution. Les artefacts générés
+ne sont pas la source de vérité principale.
 
-### Why RDF rather than only SQL
+### Pourquoi RDF plutôt que seulement SQL ?
 
-RDF expresses typed relations across servers, tools, Skills, concepts and evidence
-using reusable vocabulary terms. SPARQL expresses joins and graph paths over
-that model. SQL could implement much of the same prototype; the rationale is
-interoperable modelling and explicit semantics, not an assertion that graph
-queries are inherently faster.
+RDF exprime des relations typées entre serveurs, outils, Skills, concepts et
+preuves, avec des termes de vocabulaire réutilisables. SPARQL permet des jointures
+et des parcours sur ce modèle. SQL pourrait implémenter une grande partie du
+prototype ; le choix repose sur l’interopérabilité du modèle et la sémantique
+explicite, pas sur l’idée que les requêtes de graphe seraient toujours plus rapides.
 
-### Why RDFLib rather than a triplestore
+### Pourquoi RDFLib plutôt qu’un triplestore ?
 
-The present graph fits an in-process Python workflow and a local demonstration.
-RDFLib minimizes infrastructure and makes rebuilding and inspecting artifacts
-straightforward. There is currently no public SPARQL service, distributed storage
-or demonstrated million-resource query performance. A future triplestore should
-be selected from workload measurements, access requirements and graph lifecycle
-needs rather than an arbitrary triple threshold.
+Le graphe actuel tient dans un traitement Python local et convient à une
+démonstration. RDFLib réduit l’infrastructure nécessaire et facilite la
+reconstruction et l’inspection des fichiers. Il n’existe actuellement ni service
+SPARQL public, ni stockage distribué, ni mesure démontrant les performances sur
+des millions de ressources. Le choix futur d’un triplestore doit dépendre des
+mesures de charge, des besoins d’accès et du cycle de vie du graphe, plutôt que
+d’un seuil arbitraire de triplets.
 
-Code path: `pipeline.py` → `cli.py` → `database.py` / `build.py` →
+Parcours du code : `pipeline.py` → `cli.py` → `database.py` / `build.py` →
 `capabilities.py` / `query.py` / `validation.py`.
 
-## 5. Conceptual model and vocabulary reuse
+## 5. Modèle conceptuel et réutilisation des vocabulaires
 
-| Entity | Meaning |
+| Entité | Signification |
 | --- | --- |
-| `MCPServer` | Server software description, not a live client session |
-| `MCPTool` | A declared operation attached to a canonical parent server |
-| `AgentSkill` | An instruction package, possibly with scripts, references and assets |
-| `Capability` | A normalized task/category concept, not an executable function |
-| `CapabilityAssertion` | A resource/category association with method, evidence and status |
-| `SourceDocument` | The source/evidence description used to support recorded information |
+| `MCPServer` | Description du logiciel serveur, pas d’une session cliente active |
+| `MCPTool` | Opération déclarée rattachée à un serveur parent canonique |
+| `AgentSkill` | Ensemble d’instructions pouvant inclure scripts, références et fichiers associés |
+| `Capability` | Concept normalisé de tâche ou de catégorie, pas une fonction exécutable |
+| `CapabilityAssertion` | Association entre ressource et capacité avec méthode, preuve et statut |
+| `SourceDocument` | Document source utilisé pour justifier l’information enregistrée |
 
-A Skill name, a tool name and a capability label are different things. A tag such
-as `OpenTelemetry` describes source-provided topic metadata; it is not itself
-proof that the resource performs tracing.
+Le nom d’un Skill, le nom d’un outil et le libellé d’une capacité sont différents.
+Une étiquette comme `OpenTelemetry` est une métadonnée thématique fournie par la
+source ; elle ne prouve pas que la ressource réalise du traçage.
 
-Vocabulary reuse: `schema:name`, `schema:description`, `schema:license`, SKOS
-concepts/labels/schemes, PROV derivation relations, and RDF/RDFS/OWL terms for the
-vocabulary. Local terms model domain-specific relationships and evidence.
-The ontology uses OWL vocabulary, but an OWL reasoning pipeline is not enabled.
+Réutilisation : `schema:name`, `schema:description`, `schema:license`, concepts,
+libellés et schémas SKOS, relations de dérivation PROV et termes RDF/RDFS/OWL.
+Les termes locaux décrivent les relations et preuves propres au domaine.
+L’ontologie utilise le vocabulaire OWL, mais aucun raisonnement OWL n’est activé
+dans le pipeline.
 
-## 6. Why use an assertion node
+## 6. Pourquoi utiliser un nœud d’assertion ?
 
-The implemented capability relation is an n-ary association:
+La relation de capacité implémentée est une association n-aire :
 
 ```turtle
 @prefix acg: <urn:acg:ontology:> .
 @prefix ex: <https://example.org/interview/> .
 
-# Illustrative identifiers; this is a model explanation, not a copied graph slice.
+# Identifiants illustratifs : explication du modèle, pas extrait du graphe réel.
 ex:tool a acg:MCPTool ; acg:hasCapabilityAssertion ex:claim .
 ex:claim a acg:CapabilityAssertion ;
     acg:assertedCapability ex:webSearch ;
@@ -148,51 +156,55 @@ ex:claim a acg:CapabilityAssertion ;
     acg:reviewStatus "candidate_for_human_review" .
 ```
 
-One resource can have several concepts; one association can have different
-source-backed assertions. This gives a place for quotes, extraction method,
-status, source hash and offsets without presenting all annotations as equally
-trusted facts.
+Une ressource peut être associée à plusieurs concepts ; une même association
+peut avoir plusieurs assertions appuyées sur des sources différentes. Ce modèle
+permet d’attacher citations, méthode d’extraction, statut, empreinte du contenu
+source et positions textuelles, sans donner la même confiance à toutes les annotations.
 
-This pattern is not automatically equivalent to RDF reification. Capability
-assertions are application entities; direct standard-property provenance uses
-`rdf:Statement` with `rdf:subject`, `rdf:predicate`, `rdf:object` and source links.
-A reified statement alone does not assert its corresponding triple; the builder
-also materializes that direct triple.
+Ce modèle n’est pas automatiquement équivalent à la réification RDF. Les
+assertions de capacités sont des entités applicatives. Pour les propriétés
+standards directes, la provenance utilise `rdf:Statement`, `rdf:subject`,
+`rdf:predicate`, `rdf:object` et des liens vers les sources. Un énoncé réifié seul
+n’affirme pas le triplet correspondant ; le constructeur matérialise aussi ce triplet.
 
-Alternative designs include named graphs per source/activity and RDF-star-style
-statement annotations. The prototype uses an ordinary RDF graph and explicit
-nodes for compatibility with the current RDFLib/SHACL workflow. It does not
-implement named-graph lifecycle management or a full PROV activity/agent model.
+D’autres choix seraient des graphes nommés par source ou activité, ou des
+annotations d’énoncés de type RDF-star. Le prototype utilise un graphe RDF
+ordinaire et des nœuds explicites pour rester compatible avec RDFLib et SHACL.
+Il n’implémente pas la gestion du cycle de vie de graphes nommés ni un modèle
+PROV complet d’activités et d’agents.
 
-## 7. Identity resolution and source versioning
+## 7. Résolution des identités et versionnement des sources
 
-- Skills merge on repository plus `SKILL.md` path, not display name.
-- Servers merge using repository/package evidence or explicit reviewed aliases.
-  A shared monorepository alone is insufficient.
-- Tools merge on canonical parent plus exact tool name. Equal names under
-  different servers remain distinct tools.
-- Multiple source records remain attached to the canonical identity; sources
-  are not discarded just because their records merge.
+- Les Skills sont rapprochés par dépôt et chemin de `SKILL.md`, pas par nom affiché.
+- Les serveurs sont rapprochés par preuves de dépôt ou de paquet, ou par alias
+  explicitement revus. Un monorepo partagé ne suffit pas.
+- Les outils sont rapprochés par serveur parent canonique et nom exact. Deux
+  outils de même nom exposés par des serveurs différents restent distincts.
+- Les enregistrements des différentes sources restent liés à l’identité canonique ;
+  ils ne sont pas supprimés après rapprochement.
 
-This is conservative deterministic reconciliation, not probabilistic entity
-resolution. Renamed or moved packages can remain unresolved; name equality is
-not a safe replacement. Input hashing detects content identity, not semantic
-identity or correctness.
+Il s’agit d’un rapprochement déterministe prudent, pas d’une résolution
+probabiliste des entités. Les paquets renommés ou déplacés peuvent rester non
+résolus. L’égalité des noms n’est pas un remplacement fiable. Une empreinte
+identifie un contenu, pas une identité sémantique ni sa validité.
 
-GitSkills release: joins use file hashes and repository names. Matching to local
-Skills checks repository/path plus compatible content hashes. Repository/path
-alone does not justify importing another revision's fields. Git blob hashes,
-repository revisions and SHA-256 content checks have different meanings.
+Pour la version GitSkills, les jointures utilisent les empreintes des fichiers
+et les noms des dépôts. Les correspondances avec les Skills locaux vérifient
+le dépôt, le chemin et la compatibilité des empreintes de contenu. Dépôt et chemin
+ne suffisent pas à importer les champs d’une autre révision. Empreintes de blobs
+Git, révisions de dépôt et empreintes SHA-256 ont des significations différentes.
 
-Current identifiers use provisional URNs. A w3id-based HTTPS design is documented
-but not deployed or registered. Canonicalization rules do not yet constitute a
-persistent accession registry across every possible source change. Versioned
-source snapshots and stable resource identity must be separated in publication.
-Do not claim stable dereferenceable Linked Data publication today.
+Les identifiants actuels sont des URN provisoires. Une publication HTTPS avec
+w3id est documentée, mais ni déployée ni enregistrée. Les règles de
+canonicalisation ne constituent pas encore un registre d’identifiants persistants
+couvrant tous les changements de sources. Lors de la publication, il faudra
+distinguer l’identité stable de la ressource des instantanés versionnés de ses
+sources. Ne pas annoncer aujourd’hui une publication Linked Data déréférençable
+avec identifiants stables.
 
-## 8. Standard properties and custom metadata
+## 8. Propriétés standards et métadonnées personnalisées
 
-Core discovery uses direct values:
+La découverte utilise des valeurs directes :
 
 ```turtle
 @prefix acg: <urn:acg:ontology:> .
@@ -203,141 +215,153 @@ ex:skill schema:license "MIT" ;
          acg:allowedTool "Read" .
 ```
 
-These are illustrative declarations, not asserted facts about a particular Skill.
-Direct properties keep queries simple. Optional statement provenance records
-where values came from. Custom `metadata.*` declarations retain scope and raw
-values; they are not silently promoted to authoritative standard declarations.
+Ces déclarations sont illustratives et ne concernent pas un Skill réel précis.
+Les propriétés directes simplifient les requêtes. Des énoncés de provenance
+facultatifs indiquent l’origine des valeurs. Les déclarations `metadata.*`
+conservent leur périmètre et leurs valeurs brutes ; elles ne deviennent pas
+silencieusement des déclarations standards faisant autorité.
 
-Important interpretation boundaries:
+Limites d’interprétation :
 
-- A repository's license does not become a Skill's license by inheritance.
-- License strings can name licenses or reference files; SPDX normalization and
-  legal verification have not been completed.
-- `allowedTool` is a declaration string/list member, not permission enforcement
-  or a verified link to an MCP tool instance.
-- Compatibility is a declaration, not a tested environment guarantee.
-- Missing booleans are unknown, not automatically false.
+- La licence d’un dépôt n’est pas héritée automatiquement par un Skill.
+- Une chaîne de licence peut nommer une licence ou renvoyer à un fichier ; la
+  normalisation SPDX et la vérification juridique ne sont pas terminées.
+- `allowedTool` est une déclaration, pas un mécanisme d’autorisation ni un lien
+  vérifié vers une instance d’outil MCP.
+- La compatibilité est déclarée, pas garantie par un test d’environnement.
+- Un booléen absent est inconnu, pas automatiquement faux.
 
-The interview review identified 20 residual generic `MetadataObservation` nodes
-from the original curated mapper. The December 10 cleanup extended migration and
-the audit to both generic and Skill-specific observations. The rebuilt graph has
-zero generic top-level observations for these standard Skill fields and 595
-source-linked property statements, each backed by its direct triple. Raw
-declarations remain in SQLite; custom nested metadata retains its own scope.
+La revue de préparation à l’entretien a identifié 20 nœuds génériques résiduels
+`MetadataObservation` issus de l’ancien mapping. Le nettoyage du 10 décembre a
+étendu la migration et l’audit aux observations génériques et spécifiques aux
+Skills. Le graphe reconstruit ne contient plus d’observations génériques de
+premier niveau pour ces champs standards et contient 595 énoncés de propriétés
+liés à leurs sources, chacun accompagné de son triplet direct. Les déclarations
+brutes restent dans SQLite ; les métadonnées personnalisées imbriquées conservent
+leur propre périmètre.
 
-## 9. Capability extraction and the fixed SKOS vocabulary
+## 9. Extraction des capacités et vocabulaire SKOS fixe
 
-### Three different artefacts
+### Trois artefacts différents
 
-1. `capability_vocabulary.json`: patterns for detailed task extraction.
-2. `capabilities_v1.ttl`: 20 broad, selectable SKOS concepts.
-3. `skill_capability_rules.json`: lexical description patterns proposing those
-   fixed categories; not learned rules or validated semantic classifiers.
+1. `capability_vocabulary.json` : motifs pour extraire des tâches détaillées.
+2. `capabilities_v1.ttl` : 20 concepts SKOS larges et sélectionnables.
+3. `skill_capability_rules.json` : motifs lexicaux proposant ces catégories à
+   partir des descriptions ; ce ne sont ni des règles apprises ni des
+   classifieurs sémantiques validés.
 
-The fixed vocabulary is an AI-assisted modelling proposal following the meeting
-request to control label proliferation. It was not provided by GitSkills and
-was not obtained through a validated statistical clustering experiment.
+Le vocabulaire fixe est une proposition de modélisation assistée par IA, élaborée
+à la suite de la demande de limiter la multiplication des libellés. Il ne vient
+pas de GitSkills et ne résulte pas d’une expérience validée de clustering statistique.
 
-All 20 concepts are top concepts. There are currently no `skos:broader` or
-`skos:narrower` links. SKOS supports labelled concepts and concept schemes;
-merely serializing a list in SKOS does not validate its coverage or granularity.
-See the [W3C SKOS Reference](https://www.w3.org/TR/skos-reference/).
+Les 20 concepts sont tous des concepts de premier niveau. Il n’existe pas encore
+de liens `skos:broader` ou `skos:narrower`. SKOS permet de représenter des concepts
+avec des libellés et des schémas ; écrire une liste en SKOS ne valide ni sa
+couverture ni sa granularité. Voir la [référence SKOS du W3C](https://www.w3.org/TR/skos-reference/).
 
-Legacy fine-grained tasks coexist with broad categories. LLM categories use
-`capabilityAction = perform` and a category label as their object. Therefore a
-fine action/object query such as `search` + `web` does not automatically retrieve
-all resources classified under `information-retrieval`. This is a real modelling
-and query-alignment issue, not an inference feature already solved by SKOS.
+Les tâches historiques détaillées coexistent avec les catégories larges. Les
+catégories LLM utilisent `capabilityAction = perform` et le libellé de catégorie
+comme objet. Une requête fine sur `search` + `web` ne retrouve donc pas
+automatiquement toutes les ressources classées dans `information-retrieval`.
+C’est un problème réel d’alignement du modèle et des requêtes, pas une inférence
+déjà résolue par SKOS.
 
-### Current assertion composition
+### Composition des assertions
 
-| Evidence type | Capability assertions |
+| Type de preuve | Assertions de capacités |
 | --- | ---: |
-| Fixed-category lexical rules | 464 |
-| Direct Skill description mappings | 102 |
-| Curated description mappings | 47 |
-| Tool-derived server assertions | 47 |
-| LLM selections | 32 |
-| Static registration evidence | 17 |
-| Skill-body task matches | 5 |
-| Secondary description mappings | 5 |
+| Règles lexicales de catégories fixes | 464 |
+| Mappings directs de descriptions de Skills | 102 |
+| Mappings de descriptions du corpus sélectionné | 47 |
+| Assertions de serveurs dérivées des outils | 47 |
+| Sélections LLM | 32 |
+| Preuves statiques d’enregistrement | 17 |
+| Correspondances de tâches dans les corps des Skills | 5 |
+| Mappings de descriptions secondaires | 5 |
 
-These sum to 719. `curatorMapped` is an extraction/mapping method and does not
-mean `reviewed`; all current assertions remain candidates.
+Total : 719. `curatorMapped` désigne une méthode de mapping, pas une approbation
+`reviewed` ; toutes les assertions actuelles restent candidates.
 
-## 10. LLM experiment and reliability controls
+## 10. Expérimentation LLM et contrôles de fiabilité
 
-Sources come from cached full bodies, otherwise descriptions, split into
-non-overlapping 8,000-character chunks. Each job contains the fixed vocabulary,
-source identity/hash, chunk offset and versioned prompt. The model selects up to
-five allowed concept IDs, supplies exact quotes, or abstains/suggests a category.
+Les sources sont les corps complets en cache ou, à défaut, les descriptions,
+découpés en segments de 8 000 caractères sans chevauchement. Chaque tâche contient
+le vocabulaire fixe, l’identité et l’empreinte de la source, la position du segment
+et un prompt versionné. Le modèle sélectionne jusqu’à cinq identifiants de
+concepts autorisés et fournit des citations exactes, ou s’abstient ou propose
+une catégorie.
 
-Validation checks schema, allowed IDs, duplicate selections, source identity and
-quote offsets. Python can resolve an incorrectly located quote only through a
-unique exact substring match. It does not repair paraphrased quotations.
-Technically valid output can still be semantically wrong.
+La validation contrôle le schéma, les identifiants autorisés, les doublons,
+l’identité de la source et les positions des citations. Python peut corriger une
+position erronée uniquement si la citation exacte apparaît une seule fois dans
+le texte. Il ne corrige pas les citations paraphrasées. Une sortie techniquement
+valide peut rester sémantiquement incorrecte.
 
-The EURECOM adapter uses an explicit API call. Saved responses are merged by job
-ID and checkpointed, and compatible successes are reused on resume. Failed jobs
-do not erase prior successes. Historical responses use their archived original
-prompt; current source/vocabulary compatibility remains checked. This is
-provenance-aware reuse, not a claim of deterministic model generation.
+L’adaptateur EURECOM utilise un appel API explicite. Les réponses enregistrées
+sont fusionnées par identifiant de tâche et sauvegardées progressivement ; les
+succès compatibles sont réutilisés à la reprise. Un échec ne supprime pas les
+succès précédents. Les réponses historiques utilisent leur prompt original
+archivé, avec contrôle de compatibilité des sources et du vocabulaire. C’est une
+réutilisation tenant compte de la provenance, pas une génération déterministe du modèle.
 
-The 23-Skill follow-up produced 17 fixed-category candidates, four suggestion-only
-cases and two abstentions. There are five suggestions in total, because one
-classified Skill also suggested a missing domain category. Two full-body outputs
-for `wiki-architect` were rejected for an inexact citation; a separately recorded
-description request succeeded. Nothing was silently patched into the raw output.
+L’expérience complémentaire sur 23 Skills a produit 17 classifications candidates,
+4 cas avec suggestions uniquement et 2 abstentions. Il y a 5 suggestions au total,
+car un Skill classé a aussi proposé une catégorie de domaine manquante. Deux
+sorties sur le corps complet de `wiki-architect` ont été rejetées pour citation
+inexacte ; une requête distincte sur sa description a réussi. Aucune correction
+silencieuse n’a été apportée à la sortie brute.
 
-Six resources remain excluded: `zero-wfc`, `csj-reproducibility`, `era-guide`,
-`template-skill`, `specialist-jira-analyst` and `defi-amm-security`.
-Suggestions are pending human review; no automatic vocabulary expansion occurred.
+Six ressources restent exclues : `zero-wfc`, `csj-reproducibility`, `era-guide`,
+`template-skill`, `specialist-jira-analyst` et `defi-amm-security`.
+Les suggestions attendent une revue humaine ; aucune extension automatique du
+vocabulaire n’a eu lieu.
 
-## 11. Server capability derivation
+## 11. Dérivation des capacités des serveurs
 
-The builder computes an existential projection of tool assertions to the server:
-if an exposed tool has an assertion for concept C, the server receives a derived
-assertion for C, linked to the supporting tool assertions and sources.
+Le constructeur projette les assertions des outils sur leur serveur : si un
+outil exposé possède une assertion pour le concept C, le serveur reçoit une
+assertion dérivée pour C, liée aux assertions et sources justificatives des outils.
 
-This is materialized in Python, not OWL inference. It means “available through
-at least one recorded exposed tool”, not “every tool does this” or “the server
-was executed successfully”. The server's status is still candidate; validation
-checks that the supporting tool belongs to that server and uses the same concept.
-A future approval policy must propagate reviewed/rejected supporting evidence
-rather than assuming candidate derivation is itself approval.
+Cette dérivation est matérialisée en Python, pas par raisonnement OWL. Elle
+signifie « disponible via au moins un outil exposé enregistré », pas « tous les
+outils le font » ni « le serveur a été exécuté avec succès ». Le statut reste
+candidat ; la validation vérifie que l’outil justificatif appartient au serveur
+et utilise le même concept. Une future politique d’approbation devra propager
+les statuts de revue ou de rejet des preuves, sans assimiler dérivation et approbation.
 
-## 12. Validation semantics and their limits
+## 12. Sens et limites de la validation
 
-The pipeline passes the graph and shapes to pySHACL with `inference='none'` and
-`meta_shacl=True`. Meta-SHACL checks the shape graph. The current call does not
-supply the ontology as an inference graph; RDFS/OWL domain/range declarations
-must not be described as if the validator materialized all inferred types.
+Le pipeline transmet le graphe et les contraintes à pySHACL avec
+`inference='none'` et `meta_shacl=True`. Meta-SHACL vérifie le graphe de contraintes.
+L’appel actuel ne fournit pas l’ontologie comme graphe d’inférence ; il ne faut
+pas présenter les déclarations de domaine et de portée RDFS/OWL comme si le
+validateur matérialisait tous les types inférés.
 
-| Layer | What it establishes | What remains unknown |
+| Niveau | Ce qu’il établit | Ce qui reste inconnu |
 | --- | --- | --- |
-| Parsing and joins | Accepted syntax, identities and hash-compatible source matches | Meaning and truth of descriptions |
-| Evidence checks | Exact quotes and valid locations in recorded text | Whether a quote entails the selected category |
-| Structural SHACL | Application constraints on types, links and cardinalities | Classification accuracy |
-| Coverage SHACL | An assertion exists for every targeted retained resource | Recall over all original candidates |
-| Query execution | SPARQL is executable on this snapshot | Correctness/completeness of expected answers |
-| Human/task evaluation | Still pending | Semantic accuracy and practical discovery benefit |
+| Analyse syntaxique et jointures | Syntaxe acceptée, identités et sources compatibles par empreinte | Sens et véracité des descriptions |
+| Contrôles de preuves | Citations exactes et positions valides dans le texte enregistré | La citation justifie-t-elle réellement la catégorie ? |
+| SHACL structurel | Respect des contraintes sur les types, liens et cardinalités | Exactitude de la classification |
+| SHACL de couverture | Présence d’une assertion pour chaque ressource retenue ciblée | Rappel sur tous les candidats d’origine |
+| Exécution des requêtes | SPARQL exécutable sur cet instantané | Exactitude et exhaustivité des réponses attendues |
+| Évaluation humaine et par tâches | Encore à réaliser | Qualité sémantique et bénéfice pratique pour la découverte |
 
-RDF graph absence does not itself imply real-world falsehood. The application
-uses explicit presence constraints and filtering over a finite snapshot. Do not
-say that running SHACL globally turns RDF into a closed-world knowledge system.
-The SHACL standard defines graph validation against conditions, not factual truth:
-[W3C SHACL](https://www.w3.org/TR/shacl/).
+L’absence dans le graphe RDF ne signifie pas que l’information est fausse dans
+le monde réel. L’application applique des contraintes explicites de présence et
+un filtrage sur un instantané fini. Exécuter SHACL ne transforme pas globalement
+RDF en système à monde fermé. SHACL valide un graphe par rapport à des conditions,
+pas la vérité des faits : [standard SHACL du W3C](https://www.w3.org/TR/shacl/).
 
-Constraints are not automatically comprehensive: the current shapes do not prove
-lexical evidence correctness, full SKOS integrity, publication identifier stability
-or operational tool behavior.
+Les contraintes ne couvrent pas automatiquement tout : elles ne prouvent ni
+l’exactitude lexicale des preuves, ni l’intégrité SKOS complète, ni la stabilité
+des identifiants de publication, ni le comportement réel des outils.
 
-## 13. SPARQL explanation and a live example
+## 13. Explication SPARQL et exemple de démonstration
 
-CQ01 traverses assertion nodes, restricts action to `search`, and checks whether
-the recorded object contains `web`. It does not require server membership or
-source bindings to establish answer membership. Labels are optional and DISTINCT
-prevents multiple supporting assertions producing duplicate answer bindings.
+CQ01 parcourt les nœuds d’assertion, limite l’action à `search` et vérifie que
+l’objet enregistré contient `web`. L’appartenance au résultat ne dépend ni d’un
+serveur associé ni d’une source liée. Les libellés sont facultatifs et DISTINCT
+évite les doublons dus à plusieurs assertions justificatives.
 
 ```sparql
 PREFIX acg: <urn:acg:ontology:>
@@ -352,212 +376,229 @@ SELECT DISTINCT ?tool ?toolName WHERE {
 }
 ```
 
-Current answer: `brave_web_search`. The recorded object match is a lexical
-operationalization, not proof of unrestricted Web scope. A restricted web
-collection or an unrelated substring is a potential false positive. A refined
-controlled object model would improve this boundary.
+Réponse dans cet instantané : `brave_web_search`. La correspondance sur l’objet
+est une traduction lexicale du besoin, pas une preuve de recherche sur tout le
+Web. Une collection Web restreinte ou une sous-chaîne sans rapport peut produire
+un faux positif. Un modèle contrôlé plus précis de l’objet améliorerait ce point.
 
-CQ02 currently asks about format mentions in descriptions. Its PDF rows are not
-five verified PDF-capable packages. Keep that wording precise during the demo.
-Current license CQ11 has 239 bindings across typed resources; a separate audit
-counts 219 distinct licensed Skills. Bindings, resources, observations and
-assertions are different counting units.
+CQ02 recherche des mentions de formats dans les descriptions. Ses lignes PDF ne
+correspondent pas à cinq paquets dont la capacité PDF serait vérifiée. Conserver
+cette distinction en démonstration. CQ11 sur les licences donne 239 résultats
+sur les ressources typées ; un audit distinct compte 219 Skills licenciés
+uniques. Résultats, ressources, observations et assertions sont des unités différentes.
 
-The seven empty executions are output schemas, resources, prompts,
-authentication requirements, risk signals, unclassified retained resources, and
-the disable-model-invocation parameter. The unclassified query is intentionally
-empty after filtering. Other gaps are recorded source/mapping gaps; predicates
-already exist. Unknown authentication signals must not be promoted to known
-entity requirements.
+Les sept exécutions vides concernent les schémas de sortie, les ressources, les
+prompts, les exigences d’authentification, les signaux de risque, les ressources
+retenues non classées et le paramètre disable-model-invocation. La requête sur
+les ressources non classées est volontairement vide après filtrage. Les autres
+cas reflètent des lacunes de données ou de mapping ; les prédicats existent déjà.
+Des signaux d’authentification inconnus ne doivent pas devenir des exigences
+connues des entités.
 
-## 14. Difficult questions and defensible answers
+## 14. Questions difficiles et réponses défendables
 
-**What is your contribution beyond a JSON-to-RDF converter?**
-Canonical identity reconciliation, distinction between source declarations and
-capability candidates, evidence/version tracking, controlled extraction,
-question-driven modelling and an auditable validation/query workflow. Improved
-retrieval over simpler baselines remains a hypothesis, not a measured result.
+**Quelle est ta contribution au-delà d’un convertisseur JSON vers RDF ?**
+Le rapprochement des identités canoniques, la distinction entre déclarations
+sources et capacités candidates, le suivi des preuves et versions, l’extraction
+contrôlée, la modélisation guidée par les questions et un workflow vérifiable de
+validation et de requêtage. Une amélioration par rapport à des méthodes plus
+simples reste une hypothèse, pas un résultat mesuré.
 
-**Why not use embeddings alone?**
-Embeddings can recover paraphrases missed by lexical rules. RDF supports explicit
-relations and inspectable constraints/provenance. Their practical strengths must
-be compared on the same held-out tasks; a hybrid may perform better.
+**Pourquoi ne pas utiliser uniquement des embeddings ?**
+Les embeddings peuvent retrouver des paraphrases manquées par les règles
+lexicales. RDF apporte des relations explicites, des contraintes et une provenance
+inspectables. Il faut comparer les approches sur les mêmes tâches de test ; une
+approche hybride pourrait être meilleure.
 
-**What is the real meaning of a capability?**
-A task/category concept associated with a resource under recorded evidence and a
-specified extraction method. The association is conditional knowledge about
-recorded support, not an executable guarantee.
+**Que signifie réellement une capacité ?**
+Un concept de tâche ou de catégorie associé à une ressource selon une preuve
+enregistrée et une méthode d’extraction donnée. Cette association exprime une
+information conditionnelle issue des sources, pas une garantie d’exécution.
 
-**Why SKOS instead of modelling every capability as an OWL class?**
-The current need is controlled classification with labels, definitions and scope,
-without claiming necessary/sufficient operational conditions. An expressive OWL
-model is justified only by reasoning requirements that the project can formalize
-and evaluate. SKOS does not eliminate the need for semantic review.
+**Pourquoi SKOS plutôt que des classes OWL pour chaque capacité ?**
+Le besoin actuel est une classification contrôlée avec libellés, définitions et
+périmètre, sans affirmer de conditions opérationnelles nécessaires et suffisantes.
+Un modèle OWL plus expressif doit être justifié par des besoins de raisonnement
+formalisables et évaluables. SKOS ne remplace pas la revue sémantique.
 
-**Why not `owl:sameAs` for duplicates?**
-Reconciliation maps source records to canonical entities. It is not safe to assert
-universal semantic identity from equal labels or repository membership. Explicit
-canonicalization is easier to audit under the current identity evidence.
+**Pourquoi ne pas utiliser `owl:sameAs` pour les doublons ?**
+Le rapprochement associe des enregistrements sources à des entités canoniques.
+Des libellés égaux ou un dépôt partagé ne suffisent pas à affirmer une identité
+sémantique universelle. La canonicalisation explicite est plus facile à auditer
+avec les preuves d’identité disponibles.
 
-**Can you claim complete provenance?**
-The project records considerable source/extraction provenance, but that is not
-universal completeness. Legacy rule authorship is partly unknown; named activity
-provenance, all external collection effects and persistent publication versions
-are not fully modelled. State exactly which fields each path records.
+**Peux-tu affirmer que la provenance est complète ?**
+Le projet enregistre beaucoup d’éléments sur les sources et l’extraction, mais
+pas une provenance universellement complète. L’auteur de certaines règles
+historiques est partiellement inconnu ; les activités nommées, tous les effets
+des collectes externes et les versions persistantes de publication ne sont pas
+entièrement modélisés. Préciser les champs enregistrés pour chaque méthode.
 
-**Why filter unclassified Skills? Does that inflate quality?**
-It makes the discovery view actionable but can hide relevant resources. All
-candidates remain in SQLite and the exclusion report. Evaluation must use all
-275 candidates and score excluded relevant Skills as missed retrievals. A coverage
-PASS on the retained graph is not evidence of full extraction recall.
+**Pourquoi filtrer les Skills non classés ? Cela ne gonfle-t-il pas la qualité ?**
+Le filtrage rend la vue de découverte exploitable, mais peut masquer des
+ressources pertinentes. Tous les candidats restent dans SQLite et dans le rapport
+d’exclusion. L’évaluation doit considérer les 275 Skills et compter les Skills
+pertinents exclus comme des résultats manqués. Un PASS de couverture sur le
+graphe retenu ne mesure pas le rappel global de l’extraction.
 
-**How do you know the ontology is sufficient?**
-Each competency question has a formulation using existing predicates, which shows
-expressibility for the chosen operationalizations. It does not establish domain
-completeness, query correctness or adequate source coverage.
+**Comment sais-tu que l’ontologie est suffisante ?**
+Chaque question de compétence peut être formulée avec les prédicats existants.
+Cela montre l’expressibilité des besoins retenus, pas l’exhaustivité du domaine,
+la correction des requêtes ni la couverture suffisante des sources.
 
-**Is the graph really reasoning?**
-The current runtime mainly materializes deterministic application rules and LLM
-candidates; OWL/RDFS reasoning is disabled. A SPARQL property path is a query
-traversal, not automatically a new entailed fact.
+**Le graphe fait-il réellement du raisonnement ?**
+L’exécution actuelle matérialise surtout des règles applicatives déterministes
+et des candidats LLM ; le raisonnement OWL/RDFS est désactivé. Un chemin de
+propriétés SPARQL est un parcours de requête, pas automatiquement un nouveau fait inféré.
 
-**Are the URIs stable and dereferenceable?**
-They are provisional local URNs. HTTPS/w3id publication is designed but pending.
-Long-term identity persistence across reimports and renames needs strengthening.
+**Les URI sont-elles stables et déréférençables ?**
+Ce sont des URN locales provisoires. La publication HTTPS/w3id est conçue mais
+reste à réaliser. La persistance des identités après réimport ou renommage doit
+être renforcée.
 
-**Are hashes enough for reproducibility?**
-No. They identify content; reproducibility also needs accessible snapshots,
-versions, configuration and compatible runtime. File hashes are byte-level;
-RDF graph equivalence is not the same as Turtle serialization identity. One
-observed stable rebuild is not a guarantee of canonical serialization.
-The [RDF concepts specification](https://www.w3.org/TR/rdf11-concepts/) distinguishes
-graphs from their concrete serializations.
+**Les empreintes suffisent-elles à la reproductibilité ?**
+Non. Elles identifient le contenu ; il faut aussi des instantanés accessibles,
+des versions, une configuration et un environnement compatible. Les empreintes
+de fichiers portent sur les octets ; l’équivalence de graphes RDF n’est pas
+l’identité de leurs sérialisations Turtle. Une reconstruction stable observée
+ne garantit pas une sérialisation canonique. La
+[spécification des concepts RDF](https://www.w3.org/TR/rdf11-concepts/)
+distingue les graphes de leurs sérialisations concrètes.
 
-**Can it scale to the full GitSkills corpus?**
-The release has millions of contents but only a verified local subset is imported.
-No full-corpus RDF/triplestore load or sustained throughput benchmark has been
-performed. Streaming/batched imports and selective graph projections should be
-measured before making a scale claim.
+**Le système peut-il passer à l’échelle du corpus GitSkills complet ?**
+La version du corpus contient des millions de contenus, mais seul un sous-ensemble
+local vérifié est importé. Aucun chargement RDF complet ni benchmark de débit
+soutenu n’a été réalisé. Les imports par flux ou lots et les projections sélectives
+doivent être mesurés avant toute affirmation de passage à l’échelle.
 
-**What are your strongest current results?**
-A working end-to-end local pipeline, source-backed query answers, successful
-SHACL checks, a diagnostic account of exclusions and a live controlled-vocabulary
-LLM experiment with preserved successes and rejected evidence. Retrieval accuracy
-and downstream effectiveness have not yet been established.
+**Quels sont tes résultats les plus solides ?**
+Un pipeline local complet fonctionnel, des réponses reliées à leurs sources,
+des contrôles SHACL réussis, un diagnostic des exclusions et une expérimentation
+LLM avec vocabulaire contrôlé, conservation des succès et rejet de preuves
+invalides. La précision de la recherche et son efficacité sur des tâches réelles
+ne sont pas encore établies.
 
-## 15. Evaluation plan to defend
+## 15. Plan d’évaluation à défendre
 
-Maintenance follow-up: ontology v0.2.0 removes three overly restrictive shared
-property domains and aligns repository URL text with its datatype range. SHACL
-checks allowed subject alternatives. `pipeline.py ontology-check` complements
-SHACL with a bounded schema/data/SKOS audit; it is not an OWL consistency proof.
-See [ontology guide](../../ontology/README.md) for the modelling rationale.
+Maintenance : l’ontologie v0.2.0 supprime trois domaines trop restrictifs de
+propriétés partagées et aligne le texte des URL de dépôt avec leur type déclaré.
+SHACL vérifie les alternatives autorisées pour les types de sujets.
+`pipeline.py ontology-check` complète SHACL avec un audit local du schéma,
+des données et de SKOS ; ce n’est pas une preuve de cohérence OWL.
+Voir le [guide de l’ontologie](../../ontology/README.md).
 
-Separate three evaluations:
+Distinguer trois évaluations :
 
-1. **Extraction:** independently reviewed multi-label categories, exact source
-   evidence, agreement/adjudication, per-concept precision/recall/F1 and abstentions.
-2. **Discovery:** same candidate identities and information budget for graph,
-   keyword/BM25, source-tag and pinned embedding baselines; fixed development and
-   held-out tasks; precision@k, recall@k, MRR and nDCG where judgments permit them.
-3. **Task execution:** adapt public SkillsBench/MCP-Atlas tasks only after mapping
-   their resources to local identities. Hold agent/model/budget constant and vary
-   the retriever. Include no-retrieval and oracle-resource controls.
+1. **Extraction :** catégories multi-étiquettes revues indépendamment, preuves
+   sources exactes, accord entre évaluateurs et arbitrage, précision/rappel/F1
+   par concept et analyse des abstentions.
+2. **Découverte :** mêmes identités candidates et mêmes informations disponibles
+   pour le graphe et les références mots-clés/BM25, étiquettes sources et
+   embeddings à version fixée ; tâches de développement et de test distinctes ;
+   précision@k, rappel@k, MRR et nDCG lorsque les jugements le permettent.
+3. **Exécution des tâches :** adapter des tâches SkillsBench/MCP-Atlas après
+   rapprochement avec les identités locales. Fixer agent, modèle et budget, puis
+   faire varier le moteur de recherche. Inclure des conditions sans recherche
+   et avec sélection idéale des ressources par un oracle.
 
-A hand-written SPARQL oracle is not a complete natural-language discovery system.
-Task-to-concept/query translation must be specified and measured too. A Boolean
-SPARQL set needs an explicit ranking policy before top-k comparison.
-December 10 implementation: a frozen 330-resource pool and twelve development
-tasks now have BM25, declared-tag and manually adapted graph rankings. Six
-excluded Skills remain in the candidate pool. The graph currently uses richer
-evidence; the equal-information condition above remains a planned control.
-Human relevance sheets are pending; a one-task, 55-tool Web-search exercise
-provides a smaller first review. Only one candidate currently has declared tags.
+Un oracle SPARQL écrit manuellement n’est pas un système complet de découverte
+en langage naturel. La traduction du besoin en concepts et requêtes doit aussi
+être définie et mesurée. Un ensemble de résultats SPARQL non ordonnés nécessite
+une politique de classement explicite pour une comparaison des k premiers résultats.
 
-Public inventories are pinned for SkillsBench (87 task-definition paths and
-232 bundled Skill paths) and MCP-Atlas (36 server declarations). These counts
-do not establish verified local identity matches or native task execution.
-Embeddings, held-out judgments and native oracle runs remain pending.
-No accuracy or external execution score is available yet. See the
-[executable workflow](../evaluation/discovery_workflow.md) and
-[adaptation plan](../evaluation/benchmark_adaptation.md).
+Implémentation du 10 décembre : un ensemble figé de 330 ressources et douze
+tâches de développement disposent de classements BM25, par étiquettes déclarées
+et par graphe adapté manuellement. Les six Skills exclus restent candidats.
+Le graphe utilise actuellement des preuves plus riches ; la condition d’égalité
+des informations reste un contrôle prévu. Les jugements humains de pertinence
+sont en attente ; un exercice de recherche Web sur 55 outils et une tâche permet
+une première revue réduite. Un seul candidat possède des étiquettes déclarées.
 
-## 16. Demonstration sequence
+Les inventaires publics sont fixés à des révisions précises pour SkillsBench
+(87 chemins de définition de tâches et 232 chemins de Skills inclus) et MCP-Atlas
+(36 déclarations de serveurs). Ces nombres ne prouvent ni les correspondances
+avec les identités locales ni l’exécution native des tâches. Embeddings,
+jugements sur des tâches de test et exécutions natives avec oracle restent à faire.
+Aucun score de précision ni d’exécution externe n’est disponible. Voir le
+[workflow exécutable](../evaluation/discovery_workflow.md) et le
+[plan d’adaptation](../evaluation/benchmark_adaptation.md).
 
-Prepare the viewer before the interview; avoid a live network call as the only
-way to show evidence. All commands below use the current generated graph unless
-explicitly stated otherwise.
+## 16. Séquence de démonstration
+
+Préparer le visualiseur avant l’entretien ; ne pas dépendre uniquement d’un
+appel réseau en direct pour montrer les preuves. Sauf indication contraire,
+les commandes utilisent le graphe déjà généré.
 
 ```bash
-# 1. Resource counts and annotation coverage
+# 1. Nombre de ressources et couverture des annotations
 .venv/bin/python pipeline.py database
 .venv/bin/python pipeline.py inventory
-# 2. Minimal answer, then source-backed explanation
+# 2. Réponse minimale, puis explication avec preuve source
 .venv/bin/python pipeline.py query cq01_web_search.rq
 .venv/bin/python pipeline.py query cq06_assertion_evidence.rq --name brave_web_search
-# 3. Direct metadata and independent evidence helper
+# 3. Métadonnées directes et requête distincte de preuves
 .venv/bin/python pipeline.py query cq18_compatibility.rq
 .venv/bin/python pipeline.py query skill_standard_properties_evidence.rq
-# 4. A valid empty result and its documented gap
+# 4. Résultat vide valide et lacune documentée
 .venv/bin/python pipeline.py query cq08_tool_outputs.rq
-# 5. Candidate LLM evidence, not an asserted human approval
+# 5. Preuve LLM candidate, sans approbation humaine affirmée
 .venv/bin/python pipeline.py query llm_capability_evidence.rq --name refactoring-code
-# 6. Technical conformance
+# 6. Conformité technique
 .venv/bin/python pipeline.py validate --strict
 ```
 
-Viewer:
+Visualiseur :
 
 ```bash
 .venv/bin/python pipeline.py visualize
 .venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory reports/visualization
 ```
 
-Open `http://127.0.0.1:8000/graph.html`. Start with Brave, then inspect
-`refactoring-code` and `pdf`. The viewer is a focused projection, not every RDF
-triple. Stop the server with Ctrl+C.
+Ouvrir `http://127.0.0.1:8000/graph.html`. Commencer par Brave, puis examiner
+`refactoring-code` et `pdf`. Le visualiseur présente une projection ciblée,
+pas tous les triplets RDF. Arrêter le serveur avec Ctrl+C.
 
-If a demo question has an empty result, explain the recorded gap; do not claim
-that the real ecosystem has no corresponding functionality.
+Si une requête de démonstration ne renvoie rien, expliquer la lacune enregistrée ;
+ne pas affirmer que l’écosystème réel ne possède aucune fonctionnalité correspondante.
 
-## 17. Statements to avoid
+## 17. Formulations à éviter
 
-| Avoid | Say instead |
+| À éviter | À dire plutôt |
 | --- | --- |
-| “SHACL proves the capabilities are correct” | “SHACL validates explicit structural/application constraints” |
-| “All Skills were classified by the model” | “Annotations combine legacy rules, lexical patterns and LLM results” |
-| “The vocabulary has 20 hierarchical categories” | “The current fixed vocabulary has 20 top concepts; no broader/narrower hierarchy yet” |
-| “Curator mapped means reviewed” | “Method and review status are separate; current assertions are candidates” |
-| “The graph scales to millions” | “The upstream corpus has millions of records; the projected prototype is much smaller” |
-| “All metadata observations are gone” | “Standard Skill fields use direct properties; custom metadata still uses scoped observations” |
-| “We beat keyword search” | “The comparative evaluation protocol is prepared; results are pending” |
-| “The data is licensed because the repo says MIT” | “Skill and repository license declarations remain separate” |
+| « SHACL prouve que les capacités sont correctes » | « SHACL valide des contraintes structurelles et applicatives explicites » |
+| « Tous les Skills ont été classés par le modèle » | « Les annotations combinent règles historiques, motifs lexicaux et résultats LLM » |
+| « Le vocabulaire comporte 20 catégories hiérarchisées » | « Le vocabulaire fixe comporte 20 concepts de premier niveau, sans hiérarchie broader/narrower pour le moment » |
+| « Curator mapped signifie revu » | « Méthode et statut de revue sont distincts ; les assertions actuelles sont candidates » |
+| « Le graphe passe à l’échelle de millions de ressources » | « Le corpus amont contient des millions d’enregistrements ; le prototype projeté est beaucoup plus petit » |
+| « Toutes les observations de métadonnées ont disparu » | « Les champs standards des Skills utilisent des propriétés directes ; les métadonnées personnalisées conservent des observations contextualisées » |
+| « Nous faisons mieux que la recherche par mots-clés » | « Le protocole comparatif est préparé ; les résultats restent à établir » |
+| « Les données sont sous licence parce que le dépôt indique MIT » | « Les déclarations de licence du Skill et du dépôt restent distinctes » |
 
-## 18. Last preparation checklist
+## 18. Dernière vérification avant l’entretien
 
-- Explain one real resource → assertion → capability → source path without notes.
-- Know the distinction between schema, instances, vocabulary and shapes.
-- Explain direct properties, n-ary assertions and statement provenance separately.
-- Show a false-positive risk and a justified abstention, not only positive examples.
-- Keep one slide/section for what is implemented and one for planned evaluation.
-- Distinguish your integration work from Lin's upstream collection and analysis.
-- Explain the AI-assisted origin of modelling proposals and the pending validation.
-- Keep the current summary and saved viewer available if network access fails.
+- Expliquer sans notes un parcours réel ressource → assertion → capacité → source.
+- Distinguer schéma, instances, vocabulaire et contraintes SHACL.
+- Expliquer séparément propriétés directes, assertions n-aires et provenance des énoncés.
+- Montrer un risque de faux positif et une abstention justifiée, pas seulement des réussites.
+- Prévoir une diapositive ou section sur l’implémentation et une autre sur l’évaluation prévue.
+- Distinguer ton travail d’intégration de la collecte et de l’analyse amont de Lin.
+- Expliquer l’origine assistée par IA des propositions de modélisation et leur validation à venir.
+- Garder le résumé de l’instantané et le visualiseur enregistré accessibles en cas de panne réseau.
 
-## 19. Source code and evidence index
+## 19. Index du code et des preuves
 
-| Topic | Main file |
+| Sujet | Fichier principal |
 | --- | --- |
-| Canonical identities | `src/acg/database.py` |
-| RDF orchestration | `src/acg/build.py` |
-| Standard-property provenance | `src/acg/standard_properties.py` |
-| Capability methods and derivation | `src/acg/capabilities.py` |
-| Versioned/resumable LLM extraction | `src/acg/llm_extraction.py` |
-| Validation settings | `src/acg/validation.py` |
-| Main constraints | `ontology/shapes.ttl`, `ontology/coverage.ttl` |
-| Controlled concepts | `ontology/capabilities_v1.ttl` |
-| Question semantics | `queries/competency_questions.md`, `queries/cq01_web_search.rq` |
-| Current counts | `reports/corpus/summary.json` |
-| LLM follow-up | `reports/llm/excluded_experiment.json` |
-| Query evidence | `reports/queries/competency_coverage.csv` |
-| Historical tests/timing | `reports/validation/tests_summary.json`, `reports/benchmark/summary.json` |
+| Identités canoniques | `src/acg/database.py` |
+| Orchestration RDF | `src/acg/build.py` |
+| Provenance des propriétés standards | `src/acg/standard_properties.py` |
+| Méthodes de capacités et dérivation | `src/acg/capabilities.py` |
+| Extraction LLM versionnée et reprenable | `src/acg/llm_extraction.py` |
+| Paramètres de validation | `src/acg/validation.py` |
+| Contraintes principales | `ontology/shapes.ttl`, `ontology/coverage.ttl` |
+| Concepts contrôlés | `ontology/capabilities_v1.ttl` |
+| Sémantique des questions | `queries/competency_questions.md`, `queries/cq01_web_search.rq` |
+| Chiffres de l’instantané | `reports/corpus/summary.json` |
+| Expérimentation LLM complémentaire | `reports/llm/excluded_experiment.json` |
+| Preuves des requêtes | `reports/queries/competency_coverage.csv` |
+| Tests et durées historiques | `reports/validation/tests_summary.json`, `reports/benchmark/summary.json` |

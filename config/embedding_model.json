@@ -1,0 +1,30 @@
+{
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "backend": "onnxruntime",
+  "model_file": "onnx/model.onnx",
+  "artifacts": [
+    "onnx/model.onnx",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "config.json",
+    "sentence_bert_config.json",
+    "1_Pooling/config.json",
+    "modules.json",
+    "README.md"
+  ],
+  "cache_root": "data/models/embeddings",
+  "max_length": 256,
+  "dimensions": 384,
+  "pooling": "attention_mask_mean",
+  "normalize": true,
+  "output_name": "last_hidden_state",
+  "pad_token": "[PAD]",
+  "batch_size": 16,
+  "cpu_threads": 2,
+  "minimum_cosine": 0.0,
+  "model_card": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+  "license_declaration": "apache-2.0",
+  "selected_on": "2026-12-16",
+  "selection_reason": "Small English sentence encoder for a CPU retrieval baseline over names and descriptions; selected before inspecting its relevance scores. No task-specific fine-tuning."
+}

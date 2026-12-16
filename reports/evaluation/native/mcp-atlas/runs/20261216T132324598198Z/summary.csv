@@ -1,0 +1,7 @@
+condition,status,task_success,claim_coverage,selected_tools
+none,completed,False,0.0,
+bm25,completed,False,0.0,filesystem_directory_tree;filesystem_list_directory;filesystem_search_files;filesystem_read_multiple_files;git_git_add
+declared_tags,completed,False,0.0,
+graph_manual_intent,completed,True,1.0,filesystem_list_allowed_directories;git_git_log;filesystem_directory_tree;filesystem_list_directory;filesystem_list_directory_with_sizes
+embedding_cosine,completed,False,0.0,git_git_log;git_git_commit;git_git_show;git_git_status;git_git_diff
+reference_tools,completed,True,1.0,filesystem_directory_tree;filesystem_list_allowed_directories;git_git_log

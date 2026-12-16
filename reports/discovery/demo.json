@@ -1,0 +1,1214 @@
+{
+  "created_at_utc": "2026-12-16T11:50:48.298750+00:00",
+  "transport": "stdio",
+  "protocol_version": "2025-11-25",
+  "sdk_version": "1.30.0",
+  "implementation_sha256": "f28a7a64692100d63f0b56357035f558d8d36ef366bcc01b99632dfa40d0346f",
+  "server_info": {
+    "name": "Agent Capability Graph",
+    "title": null,
+    "version": "1.30.0",
+    "websiteUrl": null,
+    "icons": null
+  },
+  "tools": [
+    {
+      "name": "list_capabilities",
+      "description": "List capability IDs, definitions and coverage. Default: the fixed vocabulary.",
+      "inputSchema": {
+        "properties": {
+          "vocabulary": {
+            "default": "fixed",
+            "enum": [
+              "fixed",
+              "legacy",
+              "all"
+            ],
+            "title": "Vocabulary",
+            "type": "string"
+          }
+        },
+        "title": "list_capabilitiesArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_by_capability",
+      "description": "Find recorded resources with an exact capability ID or fixed notation. Returns evidence and review status; broad concepts do not establish format-specific support.",
+      "inputSchema": {
+        "properties": {
+          "capability_id": {
+            "title": "Capability Id",
+            "type": "string"
+          },
+          "resource_kind": {
+            "default": "AgentSkill",
+            "enum": [
+              "AgentSkill",
+              "MCPTool",
+              "MCPServer"
+            ],
+            "title": "Resource Kind",
+            "type": "string"
+          },
+          "top_k": {
+            "default": 10,
+            "title": "Top K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "capability_id"
+        ],
+        "title": "find_by_capabilityArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_resource",
+      "description": "Inspect a returned resource ID: declarations, tool schemas, assertions and sources.",
+      "inputSchema": {
+        "properties": {
+          "resource_id": {
+            "title": "Resource Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_id"
+        ],
+        "title": "get_resourceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "list_capabilities": {
+    "snapshot": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+      "triples": 43326
+    },
+    "vocabulary": "fixed",
+    "total": 20,
+    "capabilities": [
+      {
+        "id": "urn:acg:vocabulary:v1:cloud-management",
+        "label": "Cloud infrastructure management",
+        "definitions": [
+          "Provision, configure, manage, upgrade or deploy cloud infrastructure and hosted applications."
+        ],
+        "notations": [
+          "cloud-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Cloud infrastructure management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 184,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:code-quality",
+        "label": "Code and interface review",
+        "definitions": [
+          "Review code, interfaces or architecture and improve maintainability."
+        ],
+        "notations": [
+          "code-quality"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Code and interface review"
+        ],
+        "resource_counts": {
+          "AgentSkill": 7,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:communication",
+        "label": "Communication and messaging",
+        "definitions": [
+          "Compose or send messages and internal communications."
+        ],
+        "notations": [
+          "communication"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Communication and messaging"
+        ],
+        "resource_counts": {
+          "AgentSkill": 20,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:cost-management",
+        "label": "Cloud cost management",
+        "definitions": [
+          "Estimate, analyze, optimize or govern cloud spending and efficiency."
+        ],
+        "notations": [
+          "cost-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Cloud cost management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 3,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:database-management",
+        "label": "Database management",
+        "definitions": [
+          "Select, configure or administer database services and data storage."
+        ],
+        "notations": [
+          "database-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Database management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 21,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:document-processing",
+        "label": "Document processing",
+        "definitions": [
+          "Create, read, extract, transform or translate PDF, Word, presentations and other documents."
+        ],
+        "notations": [
+          "document-processing"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Document processing"
+        ],
+        "resource_counts": {
+          "AgentSkill": 11,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:file-management",
+        "label": "File and directory management",
+        "definitions": [
+          "Read, write, organize or inspect files and directories."
+        ],
+        "notations": [
+          "file-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "File and directory management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 3,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:information-retrieval",
+        "label": "Information retrieval",
+        "definitions": [
+          "Search, retrieve or navigate information, Web content and documentation."
+        ],
+        "notations": [
+          "information-retrieval"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Information retrieval"
+        ],
+        "resource_counts": {
+          "AgentSkill": 9,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:knowledge-management",
+        "label": "Knowledge graph and knowledge-base management",
+        "definitions": [
+          "Create, read or maintain entities, relations, observations and knowledge bases."
+        ],
+        "notations": [
+          "knowledge-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Knowledge graph and knowledge-base management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 3,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:observability",
+        "label": "Observability and diagnostics",
+        "definitions": [
+          "Inspect telemetry, trace, monitor, diagnose or debug running systems."
+        ],
+        "notations": [
+          "observability"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Observability and diagnostics"
+        ],
+        "resource_counts": {
+          "AgentSkill": 25,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:performance-optimization",
+        "label": "Software performance optimization",
+        "definitions": [
+          "Improve application performance, efficiency or deployment performance."
+        ],
+        "notations": [
+          "performance-optimization"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Software performance optimization"
+        ],
+        "resource_counts": {
+          "AgentSkill": 12,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:reasoning-planning",
+        "label": "Reasoning and planning",
+        "definitions": [
+          "Structure reasoning, plan objectives or analyze agent reasoning."
+        ],
+        "notations": [
+          "reasoning-planning"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Reasoning and planning"
+        ],
+        "resource_counts": {
+          "AgentSkill": 2,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:security-identity",
+        "label": "Security and identity operations",
+        "definitions": [
+          "Manage authentication, authorization, secrets, cryptographic keys or identities."
+        ],
+        "notations": [
+          "security-identity"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Security and identity operations"
+        ],
+        "resource_counts": {
+          "AgentSkill": 22,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:software-development",
+        "label": "Software development",
+        "definitions": [
+          "Implement or integrate applications, APIs, SDKs and agent software."
+        ],
+        "notations": [
+          "software-development"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Software development"
+        ],
+        "resource_counts": {
+          "AgentSkill": 136,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:software-testing",
+        "label": "Software testing",
+        "definitions": [
+          "Execute or design application tests and browser automation."
+        ],
+        "notations": [
+          "software-testing"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Software testing"
+        ],
+        "resource_counts": {
+          "AgentSkill": 9,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:spreadsheet-processing",
+        "label": "Spreadsheet processing",
+        "definitions": [
+          "Create, edit, calculate or convert spreadsheets and tabular workbooks."
+        ],
+        "notations": [
+          "spreadsheet-processing"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Spreadsheet processing"
+        ],
+        "resource_counts": {
+          "AgentSkill": 3,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:time-operations",
+        "label": "Time and timezone operations",
+        "definitions": [
+          "Read time, calculate durations or convert timezones."
+        ],
+        "notations": [
+          "time-operations"
+        ],
+        "vocabulary": "fixed",
+        "actions": [],
+        "objects": [],
+        "resource_counts": {
+          "AgentSkill": 0,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:version-control",
+        "label": "Version control and collaboration",
+        "definitions": [
+          "Inspect and modify Git repositories, commits, branches, issues and pull requests."
+        ],
+        "notations": [
+          "version-control"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Version control and collaboration"
+        ],
+        "resource_counts": {
+          "AgentSkill": 7,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:visual-content",
+        "label": "Visual content creation",
+        "definitions": [
+          "Create visual art, images, animation, diagrams, GIFs and visual themes."
+        ],
+        "notations": [
+          "visual-content"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Visual content creation"
+        ],
+        "resource_counts": {
+          "AgentSkill": 8,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:writing",
+        "label": "Writing and documentation",
+        "definitions": [
+          "Write, coauthor or edit prose and documentation."
+        ],
+        "notations": [
+          "writing"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Writing and documentation"
+        ],
+        "resource_counts": {
+          "AgentSkill": 7,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      }
+    ]
+  },
+  "find_by_capability": {
+    "snapshot": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+      "triples": 43326
+    },
+    "method": "kg_exact_capability",
+    "ranking": "Exact recorded assertion match; ties ordered by canonical resource identifier.",
+    "interpretation": "Recorded annotations may be candidates. Format and operation support require inspecting evidence; runtime availability is not checked.",
+    "capability": {
+      "id": "urn:acg:vocabulary:v1:spreadsheet-processing",
+      "label": "Spreadsheet processing",
+      "definitions": [
+        "Create, edit, calculate or convert spreadsheets and tabular workbooks."
+      ],
+      "notations": [
+        "spreadsheet-processing"
+      ],
+      "vocabulary": "fixed",
+      "actions": [
+        "perform"
+      ],
+      "objects": [
+        "Spreadsheet processing"
+      ],
+      "resource_counts": {
+        "AgentSkill": 3,
+        "MCPTool": 0,
+        "MCPServer": 0
+      }
+    },
+    "resource_kind": "AgentSkill",
+    "total_matches": 3,
+    "returned": 3,
+    "truncated": false,
+    "empty_reason": null,
+    "resources": [
+      {
+        "id": "urn:acg:data:entity/xlsx",
+        "name": "xlsx",
+        "kind": "AgentSkill",
+        "descriptions": [
+          "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
+          "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \\\"the xlsx in my downloads\\\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved."
+        ],
+        "capabilities": [
+          {
+            "id": "urn:acg:vocabulary:v1:spreadsheet-processing",
+            "label": "Spreadsheet processing"
+          }
+        ],
+        "parent_servers": [],
+        "capability_assertions": [
+          {
+            "id": "urn:acg:metadata:assertion/46c31002f93cfcdfc40b0936761ad9df7dc2da2df7109af9a00edf516102b480",
+            "capability_ids": [
+              "urn:acg:vocabulary:v1:spreadsheet-processing"
+            ],
+            "review_status": [
+              "candidate_for_human_review"
+            ],
+            "methods": [
+              "urn:acg:ontology:inferred"
+            ],
+            "evidence_types": [
+              "fixed_vocabulary_description_rule"
+            ],
+            "quotes": [
+              "spreadsheet"
+            ],
+            "sources": [
+              {
+                "id": "urn:acg:data:source/ec7e5e0f4eaca06757f9fa0d7ebcd191b7b890471bf5a4b98b640e7cbfe59a5b",
+                "urls": [
+                  "https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/xlsx/SKILL.md"
+                ]
+              }
+            ],
+            "derived_from": []
+          }
+        ]
+      },
+      {
+        "id": "urn:acg:metadata:skill/skl_08fb4372607041681f201264",
+        "name": "azure-mgmt-applicationinsights-dotnet",
+        "kind": "AgentSkill",
+        "descriptions": [
+          "Azure Application Insights SDK for .NET. Application performance monitoring and observability resource management. Use for creating Application Insights components, web tests, workbooks, analytics items, and API keys. Triggers: \"Application Insights\", \"ApplicationInsights\", \"App Insights\", \"APM\", \"application monitoring\", \"web tests\", \"availability tests\", \"workbooks\"."
+        ],
+        "capabilities": [
+          {
+            "id": "urn:acg:vocabulary:v1:spreadsheet-processing",
+            "label": "Spreadsheet processing"
+          }
+        ],
+        "parent_servers": [],
+        "capability_assertions": [
+          {
+            "id": "urn:acg:metadata:assertion/2f0069145305398b0cd09be9f3cc65be35856f21d1bbe01a8584377ee0630ffd",
+            "capability_ids": [
+              "urn:acg:vocabulary:v1:spreadsheet-processing"
+            ],
+            "review_status": [
+              "candidate_for_human_review"
+            ],
+            "methods": [
+              "urn:acg:ontology:inferred"
+            ],
+            "evidence_types": [
+              "fixed_vocabulary_description_rule"
+            ],
+            "quotes": [
+              "workbooks"
+            ],
+            "sources": [
+              {
+                "id": "urn:acg:metadata:source/https%3A%2F%2Fraw.githubusercontent.com%2Fmicrosoft%2Fskills%2F4cfa010138972d45a7bb92edea90094f4f443da8%2F.github%2Fplugins%2Fazure-sdk-dotnet%2Fskills%2Fazure-mgmt-applicationinsights-dotnet%2FSKILL.md",
+                "urls": [
+                  "https://raw.githubusercontent.com/microsoft/skills/4cfa010138972d45a7bb92edea90094f4f443da8/.github/plugins/azure-sdk-dotnet/skills/azure-mgmt-applicationinsights-dotnet/SKILL.md"
+                ]
+              }
+            ],
+            "derived_from": []
+          }
+        ]
+      },
+      {
+        "id": "urn:acg:metadata:skill/skl_67f8f20c44eb95cbfd1027c6",
+        "name": "azure-ai-translation-document-py",
+        "kind": "AgentSkill",
+        "descriptions": [
+          "Azure AI Document Translation SDK for batch translation of documents with format preservation. Use for translating Word, PDF, Excel, PowerPoint, and other document formats at scale.\nTriggers: \"document translation\", \"batch translation\", \"translate documents\", \"DocumentTranslationClient\"."
+        ],
+        "capabilities": [
+          {
+            "id": "urn:acg:vocabulary:v1:spreadsheet-processing",
+            "label": "Spreadsheet processing"
+          }
+        ],
+        "parent_servers": [],
+        "capability_assertions": [
+          {
+            "id": "urn:acg:metadata:assertion/3d65d6282bd5b61cf80f5cdf29b0ac9d272ea8bfb8f8e64d05f7ee5e3c214846",
+            "capability_ids": [
+              "urn:acg:vocabulary:v1:spreadsheet-processing"
+            ],
+            "review_status": [
+              "candidate_for_human_review"
+            ],
+            "methods": [
+              "urn:acg:ontology:inferred"
+            ],
+            "evidence_types": [
+              "fixed_vocabulary_description_rule"
+            ],
+            "quotes": [
+              "Excel"
+            ],
+            "sources": [
+              {
+                "id": "urn:acg:metadata:source/https%3A%2F%2Fraw.githubusercontent.com%2Fmicrosoft%2Fskills%2F4cfa010138972d45a7bb92edea90094f4f443da8%2F.github%2Fplugins%2Fazure-sdk-python%2Fskills%2Fazure-ai-translation-document-py%2FSKILL.md",
+                "urls": [
+                  "https://raw.githubusercontent.com/microsoft/skills/4cfa010138972d45a7bb92edea90094f4f443da8/.github/plugins/azure-sdk-python/skills/azure-ai-translation-document-py/SKILL.md"
+                ]
+              }
+            ],
+            "derived_from": []
+          }
+        ]
+      }
+    ]
+  },
+  "get_resource": {
+    "snapshot": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+      "triples": 43326
+    },
+    "resource": {
+      "id": "urn:acg:data:entity/xlsx",
+      "name": "xlsx",
+      "kind": "AgentSkill",
+      "descriptions": [
+        "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
+        "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \\\"the xlsx in my downloads\\\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved."
+      ],
+      "capabilities": [
+        {
+          "id": "urn:acg:metadata:capability/create%2Fspreadsheet",
+          "label": "create spreadsheet"
+        },
+        {
+          "id": "urn:acg:metadata:capability/process%2Fspreadsheet",
+          "label": "process spreadsheet"
+        },
+        {
+          "id": "urn:acg:vocabulary:v1:spreadsheet-processing",
+          "label": "Spreadsheet processing"
+        }
+      ],
+      "parent_servers": [],
+      "capability_assertions": [
+        {
+          "id": "urn:acg:metadata:assertion/46c31002f93cfcdfc40b0936761ad9df7dc2da2df7109af9a00edf516102b480",
+          "capability_ids": [
+            "urn:acg:vocabulary:v1:spreadsheet-processing"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:inferred"
+          ],
+          "evidence_types": [
+            "fixed_vocabulary_description_rule"
+          ],
+          "quotes": [
+            "spreadsheet"
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:data:source/ec7e5e0f4eaca06757f9fa0d7ebcd191b7b890471bf5a4b98b640e7cbfe59a5b",
+              "urls": [
+                "https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/xlsx/SKILL.md"
+              ]
+            }
+          ],
+          "derived_from": []
+        },
+        {
+          "id": "urn:acg:metadata:assertion/91ff8e22f25106cdfe23a8a503c73a16fb1970299bbfc21125496e160d8950bc",
+          "capability_ids": [
+            "urn:acg:metadata:capability/process%2Fspreadsheet"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:curatorMapped"
+          ],
+          "evidence_types": [
+            "direct_skill_description_mapping"
+          ],
+          "quotes": [
+            "spreadsheet file"
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:metadata:source/https%3A%2F%2Fraw.githubusercontent.com%2Fanthropics%2Fskills%2F2c5958ecac7cee2b583967a2c4981d0f4a75c579%2Fskills%2Fxlsx%2FSKILL.md",
+              "urls": [
+                "https://raw.githubusercontent.com/anthropics/skills/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/xlsx/SKILL.md"
+              ]
+            }
+          ],
+          "derived_from": []
+        },
+        {
+          "id": "urn:acg:metadata:assertion/ee9be25321e972d6a0ec7f64596fb2666caaeafd834b30a8cc4d52c5767ffcf3",
+          "capability_ids": [
+            "urn:acg:metadata:capability/create%2Fspreadsheet"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:inferred"
+          ],
+          "evidence_types": [
+            "curated_description_mapping"
+          ],
+          "quotes": [
+            "create a new spreadsheet"
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:data:source/ec7e5e0f4eaca06757f9fa0d7ebcd191b7b890471bf5a4b98b640e7cbfe59a5b",
+              "urls": [
+                "https://github.com/anthropics/skills/blob/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/xlsx/SKILL.md"
+              ]
+            }
+          ],
+          "derived_from": []
+        }
+      ],
+      "literal_properties": [
+        {
+          "predicate": "https://schema.org/description",
+          "value": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "https://schema.org/description",
+          "value": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \\\"the xlsx in my downloads\\\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "https://schema.org/license",
+          "value": "Complete terms in LICENSE.txt",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "https://schema.org/name",
+          "value": "xlsx",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:hasAssets",
+          "value": "false",
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:hasReferences",
+          "value": "false",
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:hasScripts",
+          "value": "true",
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:repositoryUrl",
+          "value": "https://github.com/anthropics/skills",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:skillPath",
+          "value": "skills/xlsx/SKILL.md",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "LICENSE.txt",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "SKILL.md",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/helpers/__init__.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/helpers/pptx_chart.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/helpers/pptx_slide.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/helpers/pptx_theme.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/mce/mc.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/microsoft/wml-2010.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/microsoft/wml-2012.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/microsoft/wml-2018.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/soffice.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/validate.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/validators/__init__.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/validators/base.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/validators/docx.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/validators/pptx.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/office/validators/redlining.py",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:supportingFile",
+          "value": "scripts/recalc.py",
+          "datatype": null,
+          "language": null
+        }
+      ],
+      "exposed_tools": [],
+      "inputSchema": [],
+      "outputSchema": []
+    }
+  },
+  "scope": "Actual local MCP metadata exchange. First canonical match selected for inspection; no agent relevance judgment or discovered resource execution."
+}

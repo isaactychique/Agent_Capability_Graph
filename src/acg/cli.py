@@ -37,15 +37,31 @@ def main():
     commands.add_parser('competency-questions', help='Record execution coverage for the atomic competency catalogue')
     viewer = commands.add_parser('visualize', help='Export a self-contained offline RDF explorer')
     viewer.add_argument('--output', type=Path)
+    discovery = commands.add_parser('discover', help='Inspect recorded capabilities/resources or serve them over MCP stdio')
+    discovery.add_argument('operation', choices=['capabilities', 'find', 'resource', 'serve', 'demo'])
+    discovery.add_argument('--graph', type=Path, default=query.GRAPH)
+    discovery.add_argument('--vocabulary', choices=['fixed', 'legacy', 'all'], default='fixed')
+    discovery.add_argument('--capability', help='Recorded concept identifier or fixed SKOS notation')
+    discovery.add_argument('--kind', choices=['AgentSkill', 'MCPTool', 'MCPServer'], default='AgentSkill')
+    discovery.add_argument('--top-k', type=int, default=10)
+    discovery.add_argument('--resource-id', help='Canonical resource identifier returned by discovery')
+    discovery.add_argument('--output', type=Path, help='MCP demonstration transcript; default reports/discovery/demo.json')
     bench = commands.add_parser('benchmark', help='Measure offline pipeline stages and inventory repository files')
     bench.add_argument('--repetitions', type=int, default=1)
     evaluation = commands.add_parser('evaluate', help='Frozen discovery benchmark and public SkillsBench/MCP-Atlas inventory')
-    evaluation.add_argument('operation', choices=['prepare','run','score','fetch-upstreams'])
+    evaluation.add_argument('operation', choices=['prepare','run','score','fetch-upstreams','fetch-embedding-model','native-prepare','native-reference','native-run','native-status'])
+    evaluation.add_argument('--framework', choices=['skillsbench','mcp-atlas'], default='skillsbench')
     evaluation.add_argument('--snapshot', type=Path, default=Path('data/evaluation/discovery/snapshot-v2'))
     evaluation.add_argument('--tasks', type=Path, default=Path('data/evaluation/discovery/tasks.dev.json'))
     evaluation.add_argument('--run-dir', type=Path)
     evaluation.add_argument('--judgments', type=Path)
+    evaluation.add_argument('--reference-kind', choices=['assistant-proposal', 'human'], default='assistant-proposal',
+                            help='Scoring reference: unreviewed assistant proposals (default) or optional adjudicated human grades')
     evaluation.add_argument('--task-id', action='append', help='Select development tasks for evaluate run; repeatable')
+    evaluation.add_argument('--with-embeddings', action='store_true', help='Add local CPU sentence-embedding cosine retrieval; model must be downloaded explicitly first')
+    evaluation.add_argument('--embedding-config', type=Path, default=Path('config/embedding_model.json'))
+    evaluation.add_argument('--condition', action='append', help='Native agent condition; repeatable')
+    evaluation.add_argument('--max-turns', type=int, default=8, help='Bounded actor turns per native condition')
     commands.add_parser('analyze', help='Audit unanswered questions and saved LLM exclusions/suggestions offline')
     commands.add_parser('ontology-check', help='Audit ontology terms, data types, fixed SKOS and direct-property provenance')
     commands.add_parser('vocabulary', help='Export proposals clustering legacy tasks into the fixed SKOS v1 vocabulary')
@@ -59,6 +75,10 @@ def main():
     collect_parser.add_argument('--registry-pages', type=int, default=5)
     collect_parser.add_argument('--limit', type=int, help='Maximum pinned Skill documents to collect')
     args = parser.parse_args()
+    if args.action == 'discover':
+        from .discovery import execute
+        execute(args, discovery)
+        return
     if args.action == 'ontology-check':
         from .validation import ontology_check
         raise SystemExit(0 if ontology_check() else 1)
@@ -67,11 +87,41 @@ def main():
         if args.operation == 'prepare':
             evaluation.prepare(args.snapshot)
         elif args.operation == 'run':
-            evaluation.run(args.snapshot, args.tasks, args.task_id)
+            try:
+                evaluation.run(args.snapshot, args.tasks, args.task_id,
+                               args.embedding_config if args.with_embeddings else None)
+            except (ValueError, RuntimeError, OSError) as exc:
+                parser.error(str(exc))
         elif args.operation == 'score':
             if not args.run_dir or not args.judgments:
                 parser.error('evaluate score requires --run-dir and --judgments')
-            evaluation.score(args.run_dir, args.judgments)
+            try:
+                evaluation.score(args.run_dir, args.judgments, args.reference_kind)
+            except ValueError as exc:
+                parser.error(str(exc))
+        elif args.operation == 'fetch-embedding-model':
+            try:
+                evaluation.fetch_embedding_model(args.embedding_config)
+            except (ValueError, OSError) as exc:
+                parser.error(str(exc))
+        elif args.operation == 'native-prepare':
+            from .native_evaluation import prepare
+            prepare(args.framework)
+        elif args.operation == 'native-reference':
+            if args.framework == 'skillsbench':
+                from .native_evaluation import reference
+            else:
+                from .native_mcp import reference
+            reference()
+        elif args.operation == 'native-run':
+            if args.framework == 'skillsbench':
+                from .native_evaluation import run_skills as run_native
+            else:
+                from .native_mcp import run as run_native
+            run_native(args.snapshot,args.embedding_config,args.condition,args.max_turns)
+        elif args.operation == 'native-status':
+            from .native_evaluation import status
+            status()
         else:
             evaluation.fetch_upstreams()
         return

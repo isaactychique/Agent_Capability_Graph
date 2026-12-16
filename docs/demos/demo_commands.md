@@ -260,3 +260,70 @@ Show the new run's `rankings.csv` and pending `judgments_template.csv` under
 `reports/evaluation/`. These are development outputs, not accuracy scores.
 Commit-pinned SkillsBench/MCP-Atlas inventories are already cached separately.
 See the [evaluation workflow](../evaluation/discovery_workflow.md).
+
+## MCP capability discovery
+
+```bash
+.venv/bin/python pipeline.py discover capabilities
+.venv/bin/python pipeline.py discover find --capability spreadsheet-processing --kind AgentSkill --top-k 5
+.venv/bin/python pipeline.py discover resource --resource-id urn:acg:data:entity/xlsx
+# The optional SDK is installed into the same environment:
+.venv/bin/python -m pip install -r requirements-mcp.txt
+.venv/bin/python pipeline.py discover demo
+```
+
+Show `reports/discovery/demo.json`: initialization, three advertised tools and
+the capability/resource responses are an actual local stdio exchange. No model
+or selected package/tool is executed. The observability Skill matched through
+`workbooks` is a useful candidate-annotation failure case to inspect.
+
+For agent-client setup and the `discover serve` command, see the
+[MCP discovery guide](mcp_discovery.md). For the first human relevance review,
+open `data/evaluation/discovery/reviews/web-v1/judgments.proposed.csv`; proposed
+grades do not populate the human approval fields.
+
+## Automatic-reference scoring (no manual campaign required)
+
+```bash
+.venv/bin/python pipeline.py evaluate score --run-dir reports/evaluation/20261216T123224798053Z --judgments data/evaluation/discovery/reviews/web-v1/judgments.proposed.csv --reference-kind assistant-proposal
+```
+
+Open `metrics.assistant-proposal.csv` in that run. It compares all four methods
+at k=1/3/5 using both `partial_or_direct` and `direct_only` definitions. These are
+exploratory scores against assistant labels on one development task, not verified
+relevance accuracy or agent success. The human worksheet remains untouched.
+
+## Four retrieval methods including CPU embeddings
+
+```bash
+.venv/bin/python -m pip install -r requirements-embeddings.txt
+.venv/bin/python pipeline.py evaluate fetch-embedding-model
+.venv/bin/python pipeline.py evaluate run --with-embeddings
+.venv/bin/python pipeline.py evaluate run --task-id dev-tool-web --with-embeddings
+```
+
+Use the new run folder printed by the Web command when scoring the existing
+assistant reference. Labels can be reused across methods when the task and frozen
+candidate snapshot are unchanged; the scorer checks the reference's original
+run hashes and the target task/snapshot identity. Open `reports/evaluation/current.json`
+for the current folders. The `embedding` manifest records the pinned MiniLM model,
+CPU/runtime versions, artifact checksums, pooling, truncation and vector cache.
+
+## Adapted native-task results
+
+```bash
+# Display saved results and refresh reports/evaluation/native/summary.csv:
+.venv/bin/python pipeline.py evaluate native-status
+# Optional setup and explicit task execution:
+.venv/bin/python -m pip install -r requirements-native.txt
+.venv/bin/python pipeline.py evaluate native-reference --framework skillsbench
+.venv/bin/python pipeline.py evaluate native-run --framework skillsbench --max-turns 8
+.venv/bin/python pipeline.py evaluate native-reference --framework mcp-atlas
+.venv/bin/python pipeline.py evaluate native-run --framework mcp-atlas --max-turns 8
+```
+
+The actor commands call the configured EURECOM endpoint; displaying status does
+not. Use saved results for a meeting. Both fixture references pass; automatic
+task checks remain distinct from the project unit suite and human annotation.
+See the [native guide](../evaluation/native_workflow.md) for source preparation,
+candidate eligibility, controls and observed single-task outcomes.

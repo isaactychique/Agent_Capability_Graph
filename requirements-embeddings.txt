@@ -1,0 +1,5 @@
+# Optional CPU inference in the existing .venv; no PyTorch or GPU dependency.
+-r requirements.txt
+numpy>=1.26,<3
+onnxruntime>=1.23,<2
+tokenizers>=0.21,<1

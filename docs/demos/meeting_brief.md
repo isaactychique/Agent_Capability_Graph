@@ -1,6 +1,7 @@
-# Meeting briefing December 10 2026
+# Meeting briefing — current project status
 
-Updated after today's cleanup, ontology audit and complete existing test run.
+Updated December 16, 2026 with MCP discovery, four-method retrieval and native-task pilots.
+Cleanup, ontology audit and complete existing test-run evidence date from December 10.
 Presentation language: English. Use saved artifacts for the demonstration.
 
 ## Opening update in the first person
@@ -12,10 +13,12 @@ Presentation language: English. Use saved artifacts for the demonstration.
 > The graph now retains 269 of the 275 candidate Skills. Human semantic review
 > remains pending; I am not interpreting these counts as classification accuracy.
 >
-> Today I also executed three discovery methods on twelve development tasks,
+> I also executed four discovery methods on twelve development tasks,
 > using a frozen corpus of 275 Skills and 55 tools. I cached versioned public
-> inventories for SkillsBench and MCP-Atlas. Relevance judgments and native
-> external task execution remain pending.
+> inventories for SkillsBench and MCP-Atlas. The Web task has exploratory scores
+> against assistant references. I also ran one adapted native task per framework
+> with automatic checks; these are not official full-framework benchmark scores.
+> Independent relevance validation remains pending; human adjudication is optional.
 >
 > I also simplified project navigation, corrected shared-property domains in
 > ontology v0.2.0 and strengthened SHACL. After these changes, the 52 existing
@@ -40,7 +43,7 @@ Presentation language: English. Use saved artifacts for the demonstration.
 | Analyze LLM suggestions | Five source-backed suggestions exported for review | Add, broaden, map to an existing concept, or keep out of scope |
 | Direct license/compatibility/allowed-tools | Direct discovery queries and source-linked statements; legacy cleanup completed | Agree interpretation/normalization, not legal or permission verification |
 | Classify unanswered questions | Seven empty executions classified; all relevant predicates exist | Acquire missing source inventories and improve authentication mapping |
-| Evaluation with SkillsBench/MCP-Atlas | Frozen development corpus and three rankers implemented; public inventories cached at pinned commits | Adjudicate gold judgments, add embeddings/controlled conditions and verify native resource overlap |
+| Evaluation with SkillsBench/MCP-Atlas | Four rankers plus one adapted task per framework, passing references and bounded agents | Add tasks/repeats, controlled intent generation and stronger resource-version mappings |
 | Keywords/tags | Existing declarations retained separately from capabilities | Lin's cleaned tag rules and expanded tool collection |
 | Maintainability and ontology | Three-entry reading path, shared query parameter renderer, preliminary-run archive and ontology v0.2.0 audit | Human vocabulary review and runtime performance profiling remain separate |
 | Regression checks after cleanup | 52 existing tests + eight targeted query-contract checks passed on December 10 | Dedicated evaluator tests and semantic gold judgments still needed |
@@ -173,40 +176,69 @@ Ctrl+C stops the server. A favicon 404 is harmless.
    domain? Clarify existing concept scopes before automatically adding categories.
 2. **Meaning of capability:** should setup operations such as reading a Git remote
    count, or should discovery classify the primary task? This affects wiki labels.
-3. **Review process:** assign Isaac/Lin a fixed sample, include disagreements and
-   excluded resources, and record decisions before a vocabulary version freeze.
-4. **Evaluation:** review the twelve proposed development tasks, start independent
-   judgments with the 55-tool Web-search exercise, then design the held-out set.
+3. **Reference process:** retain automatic-label provenance and unknowns. Human
+   audits are optional; automatic scores do not approve the vocabulary.
+4. **Evaluation:** extend references from benchmark data/verifiers and design a
+   held-out set beyond the twelve development tasks.
    Agree equal-information conditions before comparing retrieval effectiveness.
 5. **Lin's handoff:** confirm the location/schema of the expanded MCP tools and
    reviewed tag-splitting rules before scheduling a new canonical import.
 
-## Evaluation update: December 10
+## Evaluation update: December 16
 
 | Deliverable | Current evidence | Interpretation |
 | --- | --- | --- |
 | Frozen candidate pool | `data/evaluation/discovery/snapshot-v2/` | 275 Skills + 55 tools; six excluded Skills remain in the denominator |
-| Development retrieval | `reports/evaluation/20261210T120254609300Z/` | 12 tasks; BM25, declared tags, graph with manual intent; 2,420 pending task/resource judgments |
-| Small first review | `reports/evaluation/20261210T120559818989Z/` | One Web-search task; 55 pending tool judgments with descriptions and sources |
+| Development retrieval | `reports/evaluation/20261216T123102314249Z/` | 12 tasks; BM25, tags, graph/manual intent and CPU embeddings; 2,420 task/resource pairs |
+| Web comparison | `reports/evaluation/20261216T123224798053Z/` | Four-method rankings and 24 metric rows against 55 unreviewed assistant labels |
 | SkillsBench inventory | Commit `c4fd665ad7221c9071263668fd77adf6ad3703d7` | 87 task-definition paths, 232 bundled Skill paths; no deduplication claim |
-| MCP-Atlas inventory | Commit `a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16` | 36 server declarations; task dataset and live tool schemas not imported |
+| MCP-Atlas inventory | Commit `a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16` | 36 source declarations; native preparation also cached 500 public tasks and 26 filesystem/git schemas |
 
 The graph has richer evidence than the BM25 text condition and receives manual
 intents. No automatic natural-language-to-query performance is measured. Only
 one candidate has declared tags, so sparse tag results cannot establish that
-tag retrieval is ineffective. Embeddings and controlled ablations remain pending.
+tag retrieval is ineffective. Embeddings now run on CPU with pinned MiniLM weights;
+controlled graph ablations and a held-out task set remain pending. Four candidate
+texts are truncated at 256 tokens; all current query texts fit.
 
-The scoring command requires adjudicated relevance judgments with sources.
-Rankings are not precision/recall scores. The existing 52-test suite passed today;
-dedicated tests for this new evaluator and native external harnesses remain pending.
+December 16 update: human adjudication is optional. The scoring command defaults
+to explicit assistant proposals and writes `metrics.assistant-proposal.json`/`.csv`
+with `human_reviewed=false`. Both direct-only and partial-or-direct relevance
+policies are reported. This is exploratory agreement, not independent accuracy;
+official full-framework execution remains separate. Adapted task pilots now have
+automatic outcomes. Optional human scoring uses
+`--reference-kind human` and still requires genuinely adjudicated rows.
+Rankings are not precision/recall scores. The existing 52-test suite passed on December 10;
+dedicated evaluator unit tests and official full-harness integration remain pending.
 
 Optional saved-result demo (one minute): show `rankings.csv`, then
 `judgments_template.csv` in the small review folder. To generate another local
 run without a model call:
 
 ```bash
-.venv/bin/python pipeline.py evaluate run --task-id dev-tool-web
+.venv/bin/python pipeline.py evaluate run --task-id dev-tool-web --with-embeddings
 ```
+
+## Adapted native-task pilots: December 16
+
+```bash
+.venv/bin/python pipeline.py evaluate native-status
+```
+
+Show `reports/evaluation/native/summary.csv`. SkillsBench's reference passes all
+18 native checks; its task-specific bundled Skill also passes. Under eight actor
+turns, the local docx selections leave failures (10/18 for BM25, 17/18 for KG and
+embeddings). All three retrieved the same Skill, so those actor outcomes do not
+rank retrieval efficacy. Tags supply no eligible Skill; missing tag data matters.
+
+On the public MCP-Atlas Git-history task, KG with manual intent succeeds using
+five tool schemas. The three reference tools and a separate post-hoc full catalog
+of 24 eligible tools also succeed. BM25 and embeddings fail to supply the complete
+tool combination used by the actor. These are one task and one trial per condition,
+not a general benchmark result. The full environment/judge differ from official
+framework execution. Source hashes, model conversations, tool outputs, checks and
+the additional-control status are retained; see the
+[native guide](../evaluation/native_workflow.md).
 
 ## Seven empty executions
 
@@ -238,8 +270,9 @@ run without a model call:
 ## Limits and publication status
 
 - All assertions remain candidates; quote verification is not semantic approval.
-- SkillsBench/MCP-Atlas metadata is cached at pinned commits; native tasks have
-  not run. Local development retrieval has run, with human scoring pending.
+- SkillsBench/MCP-Atlas task adapters ran one case each with automatic checks.
+  This is not official full-framework execution or general accuracy; KG intent
+  is manual, package/tool eligibility is restricted and actor trials are not repeated.
 - The December 10 regression run passed all 52 existing tests and eight targeted
   checks; dedicated evaluator tests and semantic review are still outstanding.
 - The local 35.66-second benchmark describes an earlier graph and one repetition.

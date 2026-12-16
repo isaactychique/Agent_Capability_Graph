@@ -1,0 +1,25 @@
+{
+  "condition": "declared_tags",
+  "selected_resources": [],
+  "actor_status": "turn_limit",
+  "task_success": false,
+  "verifier": {
+    "exit_code": 1,
+    "counts": {
+      "tests": 18,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "isolation": "Fresh checker container, original input fixtures, output artifact only",
+    "success": false,
+    "output_sha256": "78ac91f9b32ab85cd993e504f05e5c2bda071b8aed82134f60a9641d01e65d45",
+    "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+  },
+  "usage": {
+    "prompt_tokens": 18377,
+    "total_tokens": 19991,
+    "completion_tokens": 1614
+  },
+  "status": "completed"
+}

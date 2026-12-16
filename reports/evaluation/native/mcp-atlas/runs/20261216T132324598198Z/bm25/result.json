@@ -1,0 +1,26 @@
+{
+  "condition": "bm25",
+  "selected_tools": [
+    "filesystem_directory_tree",
+    "filesystem_list_directory",
+    "filesystem_search_files",
+    "filesystem_read_multiple_files",
+    "git_git_add"
+  ],
+  "status": "completed",
+  "actor_status": "finished",
+  "observed_reference_tool_coverage": 0.3333333333333333,
+  "verification": {
+    "checks": {
+      "commit": false,
+      "date": false
+    },
+    "claim_coverage": 0.0,
+    "task_success": false
+  },
+  "usage": {
+    "prompt_tokens": 10365,
+    "total_tokens": 10815,
+    "completion_tokens": 450
+  }
+}

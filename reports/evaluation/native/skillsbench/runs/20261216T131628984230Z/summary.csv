@@ -1,0 +1,7 @@
+condition,status,task_success,actor_status,selected_resources
+none,completed,False,turn_limit,
+bm25,completed,False,turn_limit,urn:acg:data:entity/docx
+declared_tags,completed,False,turn_limit,
+graph_manual_intent,completed,False,turn_limit,urn:acg:data:entity/docx
+embedding_cosine,completed,False,turn_limit,urn:acg:data:entity/docx
+upstream_skill,completed,True,finished,

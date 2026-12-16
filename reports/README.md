@@ -18,6 +18,8 @@ corpora. Older results and source-wide analyses are explicitly separated below.
 | `vocabulary/` | Legacy-to-fixed grouping proposals | `vocabulary` |
 | `curation/` | Explicit-rule history audit | `overrides audit` |
 | `evaluation/current.json` | Navigation to current development/first-review run folders | `evaluate run` |
+| `evaluation/native/` | Pinned task deliveries, oracle/fixture references, bounded actor conversations, checks and consolidated summary | `evaluate native-*` |
+| `discovery/` | Actual local MCP stdio exchanges: spreadsheet candidates (`demo.json`) and Web tool/server (`web_demo.json`), with schemas/hashes/SDK version | `discover demo` |
 | `maintenance/` | Cleanup manifest and current repository inventory | Documented maintenance pass |
 
 `queries/contract_checks.json`, `ontology_alignment.json` and `review_summary.json`
@@ -72,9 +74,34 @@ latest batch; `suggestions_review.csv` holds unapproved model proposals.
 pending judgment worksheets from `pipeline.py evaluate run`. This is separate
 from the technical-performance `benchmark/`. `evaluation/upstreams/` contains
 commit-pinned public metadata and identity review sheets for SkillsBench and
-MCP-Atlas; these inventories are not external execution results. No human-judged
-metric is available yet. See the [workflow](../docs/evaluation/discovery_workflow.md).
+MCP-Atlas; these inventories are not external execution results. The Web run
+`20261216T123224798053Z` has `metrics.assistant-proposal.json` and `.csv` for four
+methods, with two relevance thresholds and explicit unreviewed-reference provenance.
+The twelve-task rankings are in `20261216T123102314249Z`. Original three-method
+results remain historical evidence. Run manifests include the pinned embedding
+model, runtime, pooling/tokenization, vector-cache hashes and truncation counts.
+Human review is optional; no human-judged metric is available. See the
+[workflow](../docs/evaluation/discovery_workflow.md).
+
+The 55-tool assistant proposal is kept with evaluation inputs at
+`data/evaluation/discovery/reviews/web-v1/`, with an authorship/hash manifest.
+All human grades remain blank. The separate `discovery/demo.json` transcript
+demonstrates MCP discovery, not agent task execution or native benchmark success.
 
 `analysis/standard_properties_audit.json` checks both generic observation types.
 It records no residual standard-field observations on Skills and 595 property
 statements, all with a corresponding direct triple.
+
+## Adapted native-task results
+
+`evaluation/native/current.json` points to the main SkillsBench/MCP-Atlas actor
+runs, references and a separate post-hoc full-catalog control. `summary.csv` and
+`summary.json` are refreshed by `pipeline.py evaluate native-status` from saved
+outputs, without new model calls. The table covers one task per framework,
+one trial per condition; it is not aggregate benchmark accuracy.
+
+SkillsBench preserves upstream checks (18 tests) and evaluates the generated
+DOCX in a fresh container. MCP-Atlas compares two published values from a pinned
+local-repository task, with real MCP calls. See the
+[native execution guide](../docs/evaluation/native_workflow.md) for scopes,
+different upstream/local Skill versions, manual KG intent and environment limits.

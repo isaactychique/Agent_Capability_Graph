@@ -93,9 +93,65 @@ extra runtime implementations. Collectors stay under `src/acg/ingestion/`.
 
 Open **http://127.0.0.1:8000/graph.html**; stop the server with Ctrl+C.
 Twelve development tasks have BM25, declared-tag and manually adapted graph
-rankings. Gold relevance judgments, embedding retrieval and native
-SkillsBench/MCP-Atlas execution remain pending. Public inventories are cached at
-pinned commits; they are not execution scores.
+rankings. The Web task now has exploratory scores against unreviewed assistant
+references, with direct-only and partial-or-direct relevance scenarios. Human
+adjudication is optional. CPU embeddings are available with `--with-embeddings`;
+one adapted task pilot has now run for SkillsBench and MCP-Atlas. These use
+automatic task checks, not official full-framework/leaderboard execution.
+
+```bash
+# Optional semantic baseline, installed into the same environment:
+.venv/bin/python -m pip install -r requirements-embeddings.txt
+.venv/bin/python pipeline.py evaluate fetch-embedding-model
+.venv/bin/python pipeline.py evaluate run --with-embeddings
+.venv/bin/python pipeline.py evaluate run --task-id dev-tool-web --with-embeddings
+```
+
+The model is pinned in [embedding_model.json](config/embedding_model.json).
+Downloads and vector caches are ignored by Git; run manifests preserve hashes,
+runtime versions and truncation counts. See the [evaluation workflow](docs/evaluation/discovery_workflow.md).
+
+### MCP capability discovery
+
+```bash
+# Inspect recorded matches as JSON:
+.venv/bin/python pipeline.py discover capabilities
+.venv/bin/python pipeline.py discover find --capability spreadsheet-processing --kind AgentSkill --top-k 5
+# Actual local MCP client/server exchange; SDK installed in the same environment:
+.venv/bin/python -m pip install -r requirements-mcp.txt
+.venv/bin/python pipeline.py discover demo
+```
+
+The server exposes `list_capabilities`, `find_by_capability` and `get_resource`
+over stdio. Responses carry evidence, candidate status and the RDF fingerprint;
+selected resources are not executed. See the [MCP guide](docs/demos/mcp_discovery.md).
+The first 55-tool relevance draft is in
+[`judgments.proposed.csv`](data/evaluation/discovery/reviews/web-v1/judgments.proposed.csv).
+Its suggestions are assistant-authored; human grades remain blank.
+
+Score those references without a manual review campaign:
+
+```bash
+.venv/bin/python pipeline.py evaluate score --run-dir reports/evaluation/20261216T123224798053Z --judgments data/evaluation/discovery/reviews/web-v1/judgments.proposed.csv --reference-kind assistant-proposal
+```
+
+Open the run's `metrics.assistant-proposal.csv` for the first exploratory
+comparison. These are scores against unreviewed references, not verified accuracy.
+Current [four-method Web comparison](reports/evaluation/20261216T123224798053Z/metrics.assistant-proposal.csv).
+
+### Native-task pilots
+
+```bash
+# Display recorded outcomes and refresh the consolidated table:
+.venv/bin/python pipeline.py evaluate native-status
+```
+
+[Native comparison table](reports/evaluation/native/summary.csv) and
+[execution guide](docs/evaluation/native_workflow.md). Both fixture references
+pass. SkillsBench's bundled Skill passes 18 checks; local selections do not fully
+pass under the eight-turn budget. On the MCP-Atlas example, KG with manual intent,
+the reference tools and the full local catalog succeed. Each is one task/trial,
+not evidence of general retrieval superiority. Human annotation is not required.
 
 ## Interpretation boundaries
 
@@ -104,7 +160,7 @@ pinned commits; they are not execution scores.
 - An empty SPARQL answer can reflect missing data or mapping; absence is unknown.
 - Skill license, repository license and dataset license remain distinct declarations.
 - Tags and allowed-tool declarations do not establish capability or authorization.
-- Evidence validation checks traceability; semantic review is still required.
+- Evidence validation checks traceability; independent semantic validation has not been performed.
 - Current identifiers are URNs; the proposed w3id namespace is not deployed.
 
 Details: [capability provenance](docs/capabilities/capability_provenance.md),

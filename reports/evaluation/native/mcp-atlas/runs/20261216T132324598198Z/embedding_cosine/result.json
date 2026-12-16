@@ -1,0 +1,26 @@
+{
+  "condition": "embedding_cosine",
+  "selected_tools": [
+    "git_git_log",
+    "git_git_commit",
+    "git_git_show",
+    "git_git_status",
+    "git_git_diff"
+  ],
+  "status": "completed",
+  "actor_status": "turn_limit",
+  "observed_reference_tool_coverage": 0.3333333333333333,
+  "verification": {
+    "checks": {
+      "commit": false,
+      "date": false
+    },
+    "claim_coverage": 0.0,
+    "task_success": false
+  },
+  "usage": {
+    "prompt_tokens": 8385,
+    "total_tokens": 8678,
+    "completion_tokens": 293
+  }
+}

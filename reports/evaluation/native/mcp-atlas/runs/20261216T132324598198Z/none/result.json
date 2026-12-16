@@ -1,0 +1,20 @@
+{
+  "condition": "none",
+  "selected_tools": [],
+  "status": "completed",
+  "actor_status": "finished",
+  "observed_reference_tool_coverage": 0.0,
+  "verification": {
+    "checks": {
+      "commit": false,
+      "date": false
+    },
+    "claim_coverage": 0.0,
+    "task_success": false
+  },
+  "usage": {
+    "prompt_tokens": 102,
+    "total_tokens": 220,
+    "completion_tokens": 118
+  }
+}

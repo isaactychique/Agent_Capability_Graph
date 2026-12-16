@@ -1,0 +1,7 @@
+{
+  "skillsbench-reference": "reports/evaluation/native/skillsbench/reference/20261216T131326020534Z",
+  "skillsbench-agent": "reports/evaluation/native/skillsbench/runs/20261216T131628984230Z",
+  "mcp-atlas-reference": "reports/evaluation/native/mcp-atlas/reference/20261216T132143553585Z",
+  "mcp-atlas-agent": "reports/evaluation/native/mcp-atlas/runs/20261216T132324598198Z",
+  "mcp-atlas-full-catalog-control": "reports/evaluation/native/mcp-atlas/runs/20261216T132606347132Z"
+}

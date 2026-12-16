@@ -60,14 +60,33 @@ The current collected sources, links and corpus boundaries are documented in
 27 atomic competency questions in `queries/competency_questions.md`, with linked SPARQL
 queries. The December 10 graph contains 10 servers, 55 tools and 269 Skills.
 The EURECOM pilot and targeted follow-up on 23 excluded Skills have completed;
-all classifications remain candidates for human review. The graph combines 154
+all classifications remain candidate annotations. The graph combines 154
 detailed task concepts with 19 selected concepts from the 20-concept fixed draft.
 Ontology contracts, SHACL and competency execution have been checked. Local
 retrieval rankings and pinned public benchmark inventories are available;
-relevance scoring and native benchmark execution remain pending.
+the Web task has exploratory automatic-reference scores and one adapted native
+task per framework has run with automatic checks. Full-framework leaderboard
+execution and independent classification validation remain outside these pilots.
 
 This is a message draft, not a message that has been sent. Links to new files on
 GitHub require those changes to be published first.
+
+## Native evaluation sources
+
+- [SkillsBench](https://github.com/benchflow-ai/skillsbench), revision
+  `c4fd665ad7221c9071263668fd77adf6ad3703d7`: the offer-letter task, original Word
+  template/JSON input, oracle, bundled Skill and Python verifier.
+- [MCP-Atlas repository](https://github.com/scaleapi/mcp-atlas), revision
+  `a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16`: server-version declarations and
+  pinned repository fixtures.
+- [MCP-Atlas public task data](https://huggingface.co/datasets/ScaleAI/MCP-Atlas),
+  revision `8c563b55d7c967755f474299848049834d624617`: 500 tasks with prompts,
+  enabled tool lists, answer claims and recorded trajectories, declared CC-BY-4.0.
+
+These are evaluation inputs, not additions to the canonical production corpus.
+URL/hash manifests are in `reports/evaluation/native/deliveries/`; see the
+[native workflow](../evaluation/native_workflow.md) for task selection and
+adaptation boundaries. Automatic reference data does not approve RDF annotations.
 
 ## Complete processed GitSkills release
 

@@ -1,0 +1,27 @@
+{
+  "condition": "embedding_cosine",
+  "selected_resources": [
+    "urn:acg:data:entity/docx"
+  ],
+  "actor_status": "turn_limit",
+  "task_success": false,
+  "verifier": {
+    "exit_code": 1,
+    "counts": {
+      "tests": 18,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "isolation": "Fresh checker container, original input fixtures, output artifact only",
+    "success": false,
+    "output_sha256": "ee4f4e3b2349d55404119681d112d513a6b3f7ec2ab4764d0bfd17bf600a48f5",
+    "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+  },
+  "usage": {
+    "prompt_tokens": 35851,
+    "total_tokens": 37031,
+    "completion_tokens": 1180
+  },
+  "status": "completed"
+}

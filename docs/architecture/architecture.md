@@ -1,6 +1,6 @@
 # Architecture and data model
 
-Updated December 10, 2026. Start here for design choices; use the
+Updated December 16, 2026. Start here for design choices; use the
 [workflow](workflow.md) for commands and [code map](code_map.md) for implementation.
 
 ## One working store, one query projection
@@ -16,9 +16,14 @@ flowchart LR
   V[Rules and draft SKOS vocabulary] --> B
   B --> G[One query RDF graph]
   G --> Q[SPARQL / SHACL / viewer]
+  G --> API[MCP capability discovery]
+  API --> CLIENT[MCP client: recorded resources and evidence]
   D --> E[Frozen evaluation candidates]
   G --> E
   E --> M[Retrieval rankings and human judgments]
+  E --> N[Selected resources for native-task adapters]
+  U[Pinned public tasks and fixtures] --> N
+  N --> F[Docker agents and automatic task checks]
 ```
 
 - `data/imports/`: retained input snapshots and ignored release cache.
@@ -105,7 +110,30 @@ property statements. Neither validates semantic relevance or running servers.
 RDFS domains/ranges express inferred typing; permitted shapes are handled by SHACL.
 
 Evaluation freezes all canonical Skills/tools, including RDF exclusions. BM25,
-source tags and enriched graph/manual-intent rankings are development conditions.
-Gold judgments and controlled baselines remain pending. Cached SkillsBench and
-MCP-Atlas inventories prepare future resource mappings, not native execution.
+source tags, enriched graph/manual-intent rankings and optional CPU sentence
+embeddings are development conditions. The embedding encoder uses the same raw
+names/descriptions as BM25, with recorded token truncation. Model files and
+vectors are cached locally; inference does not send source text to a model API.
+Human adjudication is optional. One Web task has exploratory scores using
+unreviewed assistant references; independent gold and controlled baselines remain
+pending. Cached source inventories are separate from the implemented native-task
+adapters: one SkillsBench task uses its unchanged Python checks; one MCP-Atlas
+task uses pinned real filesystem/git servers and two published claim values.
+These are adapted pilots, not official full-framework execution or general accuracy.
 See [evaluation workflow](../evaluation/discovery_workflow.md).
+Native commands/results: [execution guide](../evaluation/native_workflow.md).
+
+## MCP discovery service
+
+`pipeline.py discover` delegates to `discovery.py`. A catalogue loads one Turtle
+snapshot into RDFLib, fingerprints the same bytes and indexes capability
+assertions. Local JSON commands and the three MCP tools share that catalogue.
+Matching uses an exact recorded concept, with canonical-ID ordering and an
+explicit result limit; it does not infer a hierarchy or generate natural-language
+SPARQL. A stdio server retains its snapshot until restarted.
+
+The official SDK is an optional dependency installed through
+`requirements-mcp.txt` in the same `.venv`. `discover demo` launches an actual
+client/server exchange and writes `reports/discovery/demo.json`. This service
+discovers metadata; Skill-package loading, external tool calls and native
+benchmark task execution remain separate. See the [guide](../demos/mcp_discovery.md).

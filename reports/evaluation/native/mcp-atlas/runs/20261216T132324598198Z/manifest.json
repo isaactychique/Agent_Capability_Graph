@@ -1,0 +1,200 @@
+{
+  "framework": "mcp-atlas",
+  "profile": {
+    "task_id": "686d2c79e1db37ea23ddda26",
+    "prompt": "I have a repository of a classic snake game in my computer files, could you look for it and tell me when was the initial commit done?",
+    "original_enabled_tools": [
+      "git_git_status",
+      "git_git_diff_unstaged",
+      "git_git_diff",
+      "git_git_diff_staged",
+      "git_git_log",
+      "git_git_show",
+      "filesystem_read_file",
+      "filesystem_read_multiple_files",
+      "filesystem_list_directory",
+      "filesystem_directory_tree",
+      "filesystem_list_directory_with_sizes",
+      "filesystem_search_files",
+      "filesystem_get_file_info",
+      "filesystem_list_allowed_directories"
+    ],
+    "claims_text": "[\"The initial commit for the snake-game repository is '72539126c678980835973c5cb7d1ce6e7faf594a'.\", \"The commit '72539126c678980835973c5cb7d1ce6e7faf594a' was made on 2022-11-24 11:43:20+05:00.\"]",
+    "expected_commit": "72539126c678980835973c5cb7d1ce6e7faf594a",
+    "expected_date": "2022-11-24 11:43:20+05:00",
+    "fixture_repo": "https://github.com/Atamyrat2005/snake-game.git",
+    "fixture_head": "93c5c9a0c9105ef08c3042e6433f2e504998932b",
+    "fixture_path": "/data/repos/snake-game",
+    "repo_pin_source": "https://raw.githubusercontent.com/scaleapi/mcp-atlas/a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16/services/agent-environment/data/repos/git_submodule_info.csv",
+    "repo_pin_sha256": "32e011d83c795def6a729ca8410a2891138a2aa716c13b880c939539cc7a2c01",
+    "dataset_revision": "8c563b55d7c967755f474299848049834d624617",
+    "dataset_sha256": "2d7bc052f14cbcb3b8294293481053f7111d256f9c9deaa96f3ff632d19958d0",
+    "image": "acg-mcp-atlas-snake:3a6a9f273dcd",
+    "image_id": "sha256:ffbfc87ca54235285f292585572a52885fb5744578f8272c47d7f2580c72e7da",
+    "native_packages": {
+      "filesystem": "@modelcontextprotocol/server-filesystem@2026.7.10",
+      "git": "mcp-server-git==2026.7.10"
+    },
+    "adapter_dockerfile_sha256": "3a6a9f273dcd24868c00e097a896cbeba43fbaf5389bd49d8721f204b7316aa9",
+    "template_sha256": "705adc12ec4559bc81bd140fee63fa2a178b9a8ea6cad83a35940f181325df60",
+    "adaptation": "Only filesystem and git servers; upstream package pins and repository HEAD retained. Python 3.11/Node22 mini-image and deterministic two-claim checker replace the full Atlas harness/judge."
+  },
+  "reference_tool_names": [
+    "filesystem_directory_tree",
+    "filesystem_list_allowed_directories",
+    "git_git_log"
+  ],
+  "snapshot_sha256": "88dc29030d58803b94b6ca7c1da0c4be3f9879a66726655bb190e8407ec2cd54",
+  "mapping": {
+    "urn:acg:data:entity/filesystem%3Alist_allowed_directories": "filesystem_list_allowed_directories",
+    "urn:acg:data:entity/filesystem%3Aread_text_file": "filesystem_read_text_file",
+    "urn:acg:data:entity/filesystem%3Asearch_files": "filesystem_search_files",
+    "urn:acg:data:entity/filesystem%3Awrite_file": "filesystem_write_file",
+    "urn:acg:data:entity/git%3Agit_add": "git_git_add",
+    "urn:acg:data:entity/git%3Agit_branch": "git_git_branch",
+    "urn:acg:data:entity/git%3Agit_checkout": "git_git_checkout",
+    "urn:acg:data:entity/git%3Agit_commit": "git_git_commit",
+    "urn:acg:data:entity/git%3Agit_diff": "git_git_diff",
+    "urn:acg:data:entity/git%3Agit_diff_staged": "git_git_diff_staged",
+    "urn:acg:data:entity/git%3Agit_diff_unstaged": "git_git_diff_unstaged",
+    "urn:acg:data:entity/git%3Agit_log": "git_git_log",
+    "urn:acg:data:entity/git%3Agit_show": "git_git_show",
+    "urn:acg:data:entity/git%3Agit_status": "git_git_status",
+    "urn:acg:metadata:tool/tool_0a2d9042a1d8e05a5e4bfc90": "filesystem_read_multiple_files",
+    "urn:acg:metadata:tool/tool_12b29b22ce9f3a10a75e3b44": "filesystem_edit_file",
+    "urn:acg:metadata:tool/tool_14cdd492bc35caea7c42ed95": "filesystem_move_file",
+    "urn:acg:metadata:tool/tool_227a22914b6b80aecf236e37": "filesystem_directory_tree",
+    "urn:acg:metadata:tool/tool_39708785a11e937f811b0318": "filesystem_list_directory",
+    "urn:acg:metadata:tool/tool_7ac9a3d7ab03c83851ae7dd2": "filesystem_create_directory",
+    "urn:acg:metadata:tool/tool_888ed052cecd843c39ee7d63": "filesystem_get_file_info",
+    "urn:acg:metadata:tool/tool_a45f242b10cf1d48472f6001": "filesystem_list_directory_with_sizes",
+    "urn:acg:metadata:tool/tool_dd2d903d3540ea7e7ba10dd8": "filesystem_read_media_file",
+    "urn:acg:metadata:tool/tool_e9bf440a996899c1be8481d5": "filesystem_read_file"
+  },
+  "mapping_status": "Exact parent/name overlap with live pinned tool interfaces; local source revisions are not asserted identical.",
+  "embedding": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "backend": "onnxruntime",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "runtime": {
+      "numpy": "2.2.6",
+      "onnxruntime": "1.23.2",
+      "tokenizers": "0.23.3"
+    },
+    "configuration": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "backend": "onnxruntime",
+      "model_file": "onnx/model.onnx",
+      "artifacts": [
+        "onnx/model.onnx",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "config.json",
+        "sentence_bert_config.json",
+        "1_Pooling/config.json",
+        "modules.json",
+        "README.md"
+      ],
+      "cache_root": "data/models/embeddings",
+      "max_length": 256,
+      "dimensions": 384,
+      "pooling": "attention_mask_mean",
+      "normalize": true,
+      "output_name": "last_hidden_state",
+      "pad_token": "[PAD]",
+      "batch_size": 16,
+      "cpu_threads": 2,
+      "minimum_cosine": 0.0,
+      "model_card": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+      "license_declaration": "apache-2.0",
+      "selected_on": "2026-12-16",
+      "selection_reason": "Small English sentence encoder for a CPU retrieval baseline over names and descriptions; selected before inspecting its relevance scores. No task-specific fine-tuning."
+    },
+    "configuration_sha256": "ea0f2ce26fa5c6b9ca395d46455ad557fa3e6ea3111231099de9503c041ff4b2",
+    "model_manifest": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "fetched_at": "2026-12-16T12:28:09.189923+00:00",
+      "artifacts": {
+        "onnx/model.onnx": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model.onnx?download=true",
+          "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "bytes": 90405214
+        },
+        "tokenizer.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json?download=true",
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+          "bytes": 466247
+        },
+        "tokenizer_config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json?download=true",
+          "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+          "bytes": 350
+        },
+        "config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json?download=true",
+          "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+          "bytes": 612
+        },
+        "sentence_bert_config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json?download=true",
+          "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+          "bytes": 53
+        },
+        "1_Pooling/config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json?download=true",
+          "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+          "bytes": 190
+        },
+        "modules.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json?download=true",
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+          "bytes": 349
+        },
+        "README.md": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md?download=true",
+          "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+          "bytes": 10502
+        }
+      },
+      "license_declaration": "apache-2.0",
+      "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+    },
+    "cache_fingerprint": "b5d8a998906b8ae58f5aba66574bc1a2b5508f8be15384a6ffae52587e94f6d2",
+    "cache_hit": false,
+    "vector_cache_sha256": "8a56dde6366148f326659d6f1b17d4888a8c220af09f20a95cc57c8517d43bb2",
+    "encoding_or_cache_seconds": 1.4731042839994188,
+    "text_policy": "Canonical name plus source descriptions, identical to BM25 input; truncate at max_length including special tokens.",
+    "candidate_texts_truncated": 0,
+    "query_texts_truncated": 0,
+    "task_text_sha256": "c452ab31a3c18df9a2b265ed91ded6a44f56a70342d0687e417cd9c0d63fdbe4"
+  },
+  "manual_graph_intent": [
+    {
+      "action": "read",
+      "object": "git history"
+    },
+    {
+      "action": "list",
+      "object": "directory"
+    }
+  ],
+  "top_k": 5,
+  "max_turns": 8,
+  "eligible_candidates": 24,
+  "implementation_sha256": "a479df7821d3ea42d02ca64de4a8c58038eea4218ad366c249e1e3d7ee8bae00",
+  "conditions": [
+    "none",
+    "bm25",
+    "declared_tags",
+    "graph_manual_intent",
+    "embedding_cosine",
+    "reference_tools"
+  ],
+  "scope": "Adapted single native task, local filesystem/git subset; tool pool differs from original ENABLED_TOOLS. Not full Atlas harness, judge or leaderboard.",
+  "shared_agent_implementation_sha256": "fe46807487ebc509a88748878c8041f7f501a858358d5c26f53f6ed55dba4009"
+}

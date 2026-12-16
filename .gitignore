@@ -38,3 +38,11 @@ reports/visualization/
 
 # Runtime extraction lock
 reports/llm/.extraction.lock
+
+# Downloaded embedding model weights and reproducible local vector cache
+data/models/
+data/evaluation/discovery/embedding_cache/
+
+# Native benchmark source fixtures; provenance manifests are retained in reports
+data/evaluation/native/upstreams/
+data/evaluation/native/packages/

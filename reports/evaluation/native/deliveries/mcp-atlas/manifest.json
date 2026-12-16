@@ -1,0 +1,21 @@
+{
+  "framework": "mcp-atlas",
+  "repository_revision": "a0b3c97962e5b5e5b5dd7c519cdd699e9804ac16",
+  "dataset_revision": "8c563b55d7c967755f474299848049834d624617",
+  "artifacts": {
+    "README.md": {
+      "url": "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/resolve/8c563b55d7c967755f474299848049834d624617/README.md?download=true",
+      "sha256": "3c9dd5938958120d6192db6f576b2208238e14c98978fac6d842e726bc67aeee",
+      "bytes": 2285
+    },
+    "MCP-Atlas.parquet": {
+      "url": "https://huggingface.co/datasets/ScaleAI/MCP-Atlas/resolve/8c563b55d7c967755f474299848049834d624617/MCP-Atlas.parquet?download=true",
+      "sha256": "2d7bc052f14cbcb3b8294293481053f7111d256f9c9deaa96f3ff632d19958d0",
+      "bytes": 15638757
+    }
+  },
+  "cache": "data/evaluation/native/upstreams/mcp-atlas/8c563b55d7c967755f474299848049834d624617",
+  "dataset_license_declaration": "cc-by-4.0",
+  "execution_status": "prepared_not_executed",
+  "prepared_at_utc": "2026-12-16T13:04:53.769467+00:00"
+}

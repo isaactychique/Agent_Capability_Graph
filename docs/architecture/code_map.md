@@ -16,6 +16,7 @@ pipeline.py
           ├── analyze → analysis.py
           ├── ontology-check → validation.py
           ├── benchmark → benchmark.py
+          ├── discover → discovery.py → RDF / optional MCP stdio
           └── evaluate → evaluation.py
 ```
 
@@ -38,7 +39,9 @@ Start with these files in order: `cli.py`, `build.py`, `database.py`,
 | Lin's separate prompt contract | `capability_prompt.py` | Review the alternative proposal; not the live adapter |
 | Query and quality | `query.py`, `validation.py`, `inventory.py`, `analysis.py` | Run questions, SHACL or offline evidence audits |
 | Technical performance | `benchmark.py` | Time local stages and inventory file volume |
-| Discovery evaluation | `evaluation.py` | Freeze candidates, rank development tasks, score human judgments, cache public benchmark inventories |
+| Discovery evaluation | `evaluation.py` | Freeze candidates, rank with BM25/tags/KG/optional CPU embeddings, score automatic or optional human references, cache public benchmark inventories/model files |
+| Native task pilots | `native_evaluation.py`, `native_mcp.py` | Fetch pinned tasks, build isolated environments, run bounded agents and inspect upstream/deterministic checks |
+| MCP discovery interface | `discovery.py` | List concepts, match recorded capabilities, inspect resource evidence, serve MCP stdio and save a client/server demonstration |
 | Source collection/normalization | `ingestion/` | Refresh external data or reproduce Lin's source analysis |
 
 ## Configuration is not all handwritten
@@ -51,6 +54,7 @@ Start with these files in order: `cli.py`, `build.py`, `database.py`,
 | `config/capability_mappings.json` | Generated artifact; do not treat as primary source |
 | `config/skill_capability_rules.json` | Draft lexical rules selecting fixed concepts |
 | `ontology/capabilities_v1.ttl` | Draft fixed SKOS vocabulary |
+| `config/embedding_model.json` | Explicit pretrained model/revision, pooling/tokenization/runtime settings and source/selection rationale |
 
 ## Data is not extra application code
 
@@ -61,6 +65,7 @@ Start with these files in order: `cli.py`, `build.py`, `database.py`,
 - `reports/`: regenerated results and preserved evidence; do not edit to change behavior.
 - `.venv/`: third-party dependencies, not project code.
 - `.git/`: Git history, not project code.
+- `data/models/` and `data/evaluation/discovery/embedding_cache/`: ignored pretrained weights and reproducible vector caches.
 
 VS Code hides the environment and largest caches in Explorer. Search also skips
 source caches and archived model runs by default. These settings do not delete

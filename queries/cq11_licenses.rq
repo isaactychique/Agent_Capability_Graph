@@ -4,5 +4,4 @@ PREFIX schema: <https://schema.org/>
 SELECT DISTINCT ?skill ?name ?entityType ?field ?value WHERE {
  ?skill a ?entityType ; schema:name ?name ; schema:license ?value .
  VALUES ?entityType { acg:AgentSkill acg:MCPServer acg:MCPTool acg:CodeRepository }
- BIND("license" AS ?field)
 } ORDER BY ?skill ?value
