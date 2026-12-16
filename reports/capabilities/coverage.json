@@ -1,19 +1,19 @@
 {
   "MCPServer": {
-    "total": 10,
+    "total": 35,
     "with_assertion": 10,
     "candidate": 10,
     "reviewed": 0,
     "derived_from_tools": 10,
-    "unclassified": 0
+    "unclassified": 25
   },
   "MCPTool": {
-    "total": 55,
+    "total": 501,
     "with_assertion": 55,
     "candidate": 55,
     "reviewed": 0,
     "derived_from_tools": 0,
-    "unclassified": 0
+    "unclassified": 446
   },
   "AgentSkill": {
     "total": 269,

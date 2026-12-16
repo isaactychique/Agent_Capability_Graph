@@ -24,6 +24,7 @@ data/imports/gitskills_metadata_v1/*.part
 
 # Full release source cache; verified manifest is retained in canonical metadata/report
 data/imports/gitskills_metadata_v1/
+data/imports/sun_releases/
 
 # LaTeX build intermediates (keep .tex and final .pdf)
 *.aux

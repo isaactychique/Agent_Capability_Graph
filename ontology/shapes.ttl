@@ -102,6 +102,7 @@ shape:SkillInvocation a sh:NodeShape ; sh:targetClass acg:AgentSkill ;
     sh:property [ sh:path acg:userInvocable ; sh:datatype xsd:boolean ] ;
     sh:property [ sh:path acg:disableModelInvocation ; sh:datatype xsd:boolean ] ;
     sh:property [ sh:path acg:declaredTag ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:keywords ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path acg:declaredCategory ; sh:datatype xsd:string ] ;
     sh:property [ sh:path acg:declaredAuthor ; sh:datatype xsd:string ] ;
     sh:property [ sh:path acg:argumentHint ; sh:datatype xsd:string ] .

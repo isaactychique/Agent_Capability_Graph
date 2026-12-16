@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "mcp_new_server_limit": 25,
+  "policy": "Enrich selected existing servers and add at most 25 distinct eligible registrations, retaining all their valid observed tools. Require complete successful tool observations. Never execute source tools.",
+  "selection_order": "SHA-256 of registry name, independent of benchmark task text; development expansion, not a representative sample"
+}

@@ -35,14 +35,20 @@ Explicit network collection is separate:
 .venv/bin/python pipeline.py collect --source registry
 .venv/bin/python pipeline.py collect --source skill-documents --limit 5
 .venv/bin/python pipeline.py collect --source gitskills-release
+.venv/bin/python pipeline.py collect --source sun-releases
 ```
 
 Collectors synchronize inputs afterward. See [source catalogue](../data/data_sources.md).
+The Sun command verifies the keyword/MCP ZIPs and extracts Parquet/control files
+under ignored `data/imports/sun_releases/`. `pipeline.py import` then consumes the
+cached release data offline. `config/release_integration.json` limits the new lot
+to 25 canonical servers, while retaining every valid declaration from selected
+complete inventories. All source rows remain in the archives, not in Git.
 
 ## 3. Build from the canonical database
 
 ```bash
-.venv/bin/python pipeline.py run --strict
+.venv/bin/python pipeline.py run
 ```
 
 `run` performs build, inventory and SHACL. Build:
@@ -65,7 +71,7 @@ alone refreshes RDF but not SHACL; `run` includes both.
 .venv/bin/python pipeline.py extract-capabilities --prepare --excluded
 # Explicit remote operation, configured through private .env:
 .venv/bin/python pipeline.py extract-capabilities --run --api-format openai-chat
-.venv/bin/python pipeline.py run --strict
+.venv/bin/python pipeline.py run
 ```
 
 Preparation replaces the latest request set and archives its source/prompt hashes.
@@ -157,6 +163,8 @@ limits. `reports/evaluation/native/current.json` and `summary.csv` locate outcom
 ```bash
 .venv/bin/python pipeline.py discover capabilities
 .venv/bin/python pipeline.py discover find --capability spreadsheet-processing --kind AgentSkill --top-k 5
+# Explicit remote LLM query interpretation, followed by exact graph matching:
+.venv/bin/python pipeline.py discover search --text 'Which tools can search the Web?' --kind MCPTool --top-k 5
 # Install optional SDK support once in the existing environment:
 .venv/bin/python -m pip install -r requirements-mcp.txt
 .venv/bin/python pipeline.py discover demo
@@ -168,6 +176,19 @@ JSON inspection commands read the current RDF without the MCP SDK. `serve`
 loads one immutable session snapshot; restart it after a rebuild. `demo` writes
 an MCP exchange to `reports/discovery/demo.json`. It does not execute selected
 Skills/tools. See the [MCP guide](../demos/mcp_discovery.md).
+
+`search` and `demo --text` select existing concepts automatically and preserve
+request/response/validation evidence under `reports/discovery/intent/`. Exact
+lookup remains available without model calls. To execute the native development
+case with automatic intent instead of the manual reference:
+
+```bash
+.venv/bin/python pipeline.py evaluate native-run --framework mcp-atlas --condition graph_auto_intent --max-turns 8
+.venv/bin/python pipeline.py evaluate native-status
+```
+
+The same condition is available for SkillsBench. It uses only the original task
+text and eligible graph concepts; expected answers remain in the task checker.
 
 ## 8. Files to keep in view
 

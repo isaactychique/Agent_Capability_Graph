@@ -1,0 +1,10 @@
+PREFIX acg: <urn:acg:ontology:>
+PREFIX schema: <https://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?skill ?name ?keyword ?source ?rules ?trace WHERE {
+  ?skill a acg:AgentSkill ; schema:name ?name ; schema:keywords ?keyword .
+  ?observation a acg:MetadataObservation ; acg:observesEntity ?skill ;
+    acg:observedProperty schema:keywords ; acg:hasObservedValue ?keyword ;
+    acg:reviewedSource/schema:url ?source ;
+    prov:wasDerivedFrom/schema:url ?rules ; prov:value ?trace .
+} ORDER BY ?name ?keyword

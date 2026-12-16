@@ -2,18 +2,18 @@
   "status": "PASS",
   "ontology_version": "0.2.0",
   "classes": 22,
-  "properties": 96,
+  "properties": 97,
   "fixed_concepts": 20,
   "hierarchy_edges": 0,
   "checked_property_statements": 595,
   "errors": [],
   "warnings": [],
   "input_sha256": {
-    "ontology/acg.ttl": "21c18decfed73cb9719e4187f67007d8a4756427ced9d8b08b01e3272e065887",
+    "ontology/acg.ttl": "2724a16a7dd3324d7d39aab2c85a308dc9db8b48c467493e2ddcf21d8b5dd8a1",
     "ontology/capabilities_v1.ttl": "80db22c3167058e88eff0f8508770aed219615530d7680f8b2770581b7739423",
-    "ontology/shapes.ttl": "9f3fe2b61d01b10e13777e05d51178112805d92612a98528387aaee59d0ee3dd",
+    "ontology/shapes.ttl": "ea3727960d7935e5907f3863ea83d3be9b667ce29ae633aa1ec85c3d87c5cb6e",
     "ontology/coverage.ttl": "54284c78bdd458bae39285253f3dc2ceaeadd2b91064d1ffa29532476a5eb7ea",
-    "data/processed/agent_capability_graph.ttl": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed"
+    "data/processed/agent_capability_graph.ttl": "67a64782f63f85f5adaa2b5b3918a052f0e89f40d8a7f50352bf112d5ac91c4b"
   },
   "limits": "Local term/type/domain/range/SKOS/materialization audit. Not OWL reasoning or semantic/human validation. Run validate --strict for SHACL and competency-questions for answers."
 }

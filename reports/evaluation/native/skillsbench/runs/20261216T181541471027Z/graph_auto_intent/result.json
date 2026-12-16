@@ -1,0 +1,70 @@
+{
+  "condition": "graph_auto_intent",
+  "selected_resources": [
+    "urn:acg:data:entity/docx"
+  ],
+  "actor_status": "turn_limit",
+  "task_success": false,
+  "verifier": {
+    "exit_code": 1,
+    "counts": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 18,
+      "skipped": 0
+    },
+    "isolation": "Fresh checker container, original input fixtures, output artifact only",
+    "success": false,
+    "output_sha256": null,
+    "verifier_sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05"
+  },
+  "usage": {
+    "prompt_tokens": 25784,
+    "total_tokens": 26549,
+    "completion_tokens": 765
+  },
+  "status": "completed",
+  "intent": {
+    "audit_path": "reports/discovery/intent/20261216T181543428881Z",
+    "manifest_sha256": "7c0c53d0bfdd94d4001a90a2a88ae19b10a4ee455c86714c1429c4a7c3879c4a",
+    "snapshot": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+      "triples": 43326
+    },
+    "selection": {
+      "selected": [
+        {
+          "capability_id": "urn:acg:metadata:capability/process%2FWord%20document",
+          "query_quote": "Follow the Word template (`offer_letter_template.docx`) with placeholders",
+          "rationale": "Filling placeholders in a Word template and saving the result as a .docx requires Word document processing."
+        },
+        {
+          "capability_id": "urn:acg:vocabulary:v1:document-processing",
+          "query_quote": "fill in the placeholders in the template and save the result to `/root/offer_letter_filled.docx`",
+          "rationale": "The broader document-processing concept covers reading the template, transforming content (including conditional section handling) and creating the output document."
+        }
+      ],
+      "abstention_reason": ""
+    },
+    "usage": {
+      "prompt_tokens": 2680,
+      "total_tokens": 2842,
+      "completion_tokens": 162,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 2304
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "model": "glm-5.3-flash",
+    "policy": "Original task text only, restricted to concepts recorded on the native eligible pool. Development task, not held-out."
+  },
+  "total_usage_including_intent": {
+    "completion_tokens": 927,
+    "prompt_tokens": 28464,
+    "total_tokens": 29391
+  }
+}

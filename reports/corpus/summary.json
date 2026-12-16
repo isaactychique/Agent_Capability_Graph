@@ -1,17 +1,17 @@
 {
   "graph": "data/processed/agent_capability_graph.ttl",
   "database": "data/acg.sqlite3",
-  "triples": 43326,
+  "triples": 51665,
   "counts": {
-    "MCPServer": 10,
-    "MCPTool": 55,
+    "MCPServer": 35,
+    "MCPTool": 501,
     "AgentSkill": 269,
     "CapabilityAssertion": 719
   },
   "additional_skills": 265,
   "initial_skill_enrichments": 7,
-  "selected_metadata_servers": 2,
-  "metadata_tools": 17,
+  "selected_metadata_servers": 27,
+  "metadata_tools": 463,
   "merged_servers": 2,
   "merged_tools": 5,
   "standard_observations_migrated": 591,
@@ -26,5 +26,5 @@
     "overrides_sha256": "abb999d3643d05c6c3cc6dde5264288de5b3929e24c52a13db775f9dc5fe5eeb",
     "historical_authorship": "unknown_unless_explicitly_recorded"
   },
-  "graph_sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed"
+  "graph_sha256": "67a64782f63f85f5adaa2b5b3918a052f0e89f40d8a7f50352bf112d5ac91c4b"
 }

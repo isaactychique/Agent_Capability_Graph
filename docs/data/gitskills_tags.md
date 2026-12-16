@@ -8,10 +8,26 @@ occurrences and repositories. Keywords here are normalized labels from source au
 capability classes. Labels describe source declarations, not verified capabilities.
 No source body or instruction is executed.
 
-This delivery prepares modeling inputs. It does not import these keywords into
-SQLite/RDF, change ontology properties or queries, or make `pipeline.py` consume
-the new tables automatically. A later integration should map content hashes to
-graph entities and choose vocabulary/provenance handling explicitly.
+The standalone exporter prepares modeling inputs. Since December 16, the main
+pipeline also consumes its versioned release through `src/acg/releases.py`.
+It joins `content_keywords.file_sha` to existing content-verified `release_match`
+rows, stores `release_keyword` in the canonical SQLite database, and projects
+`schema:keywords` with source/rule provenance. Raw `acg:declaredTag` and metadata
+observations remain separate. Only one of the current 275 Skills matches declared
+cleaned tags: `phoenix-observability`, with eight keywords. Missing tags are not
+invented from descriptions or capability names.
+
+```bash
+.venv/bin/python pipeline.py collect --source sun-releases
+.venv/bin/python pipeline.py run
+.venv/bin/python pipeline.py query skill_keywords.rq
+.venv/bin/python pipeline.py query keyword_evidence.rq
+```
+
+Imports verify ZIP and table checksums and require the keyword release's metadata
+revision/manifest hash to match the verified metadata release. Evaluation snapshot
+v3 uses cleaned labels when matched, otherwise existing raw declarations. Snapshot
+v2 and its old relevance references remain frozen.
 
 ## Run
 

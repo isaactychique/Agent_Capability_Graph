@@ -18,12 +18,19 @@ GAPS = {
 
 def analyze():
     graph = Graph().parse(GRAPH); ontology = Graph().parse(ONTOLOGY)
+    hint_counts = {name:sum(1 for _ in graph.subject_objects(ACG[name]))
+                   for name in ('readOnlyHint','destructiveHint','openWorldHint')}
     folder = REPORTS/'analysis'; folder.mkdir(exist_ok=True)
     gap_rows=[]
     for row in csv.DictReader((REPORTS/'queries/competency_coverage.csv').open()):
         if row['status'] != 'executed' or int(row['rows']) != 0:
             continue
         pred,kind,action=GAPS.get(row['cq'], ('','needs_investigation','Inspect query bindings, input source and mapper.'))
+        if row['cq']=='CQ13' and any(hint_counts.values()):
+            kind='mapping_gap'
+            action='MCP hints are already recorded; define an explicit, source-backed mapping to operational RiskSignal observations. A declared hint is not a verified vulnerability or runtime security score.'
+        if row['cq']=='CQ23':
+            kind='selected_corpus_data_gap'
         declared=bool(pred and any(ontology.triples((ACG[pred],None,None))))
         gap_rows.append(dict(cq=row['cq'],query=row['query'],parameters=row['parameters'],
                              classification=kind,ontology_property=pred,property_declared=declared,
@@ -64,5 +71,6 @@ def analyze():
                  zero_result_executions=len(gap_rows),excluded_without_saved_llm_request=len(excluded_ids-matched),
                  suggestions=report['suggestion_count'],
                  known_authentication_values=sorted({str(v) for v in graph.objects(None,ACG.requiresAuthentication)}))
+    summary['recorded_mcp_hint_counts']=hint_counts
     (folder/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary,indent=2))

@@ -1,0 +1,70 @@
+{
+  "version": "discovery-intent-v1",
+  "created_at_utc": "2026-12-16T18:12:58.219305+00:00",
+  "snapshot": {
+    "graph": "data/processed/agent_capability_graph.ttl",
+    "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "triples": 43326
+  },
+  "endpoint": "https://llm.tools.eurecom.fr/v1/chat/completions",
+  "model": "glm-5.3-flash",
+  "reasoning_effort": "low",
+  "prompt_sha256": "cdceb237a326dfeefb9517e7dbb3431b91d0b193179aabcb41cc5f27d9bf0b51",
+  "request_sha256": "db9ad2a19b9d24e40f5c548a9268cdea474547ab48e44daa5cc4f3485245881e",
+  "selector_sha256": "68134352c00fa3e69d8a3de1a58c8958512263b44947845b3ba3368b6ecac462",
+  "discovery_sha256": "8e04cb150ee1e18dcaa6bab0d5457edbc8cd3fa5442626747c93d11eba4a6165",
+  "eligible_resource_ids": [
+    "urn:acg:data:entity/filesystem%3Alist_allowed_directories",
+    "urn:acg:data:entity/filesystem%3Aread_text_file",
+    "urn:acg:data:entity/filesystem%3Asearch_files",
+    "urn:acg:data:entity/filesystem%3Awrite_file",
+    "urn:acg:data:entity/git%3Agit_add",
+    "urn:acg:data:entity/git%3Agit_branch",
+    "urn:acg:data:entity/git%3Agit_checkout",
+    "urn:acg:data:entity/git%3Agit_commit",
+    "urn:acg:data:entity/git%3Agit_diff",
+    "urn:acg:data:entity/git%3Agit_diff_staged",
+    "urn:acg:data:entity/git%3Agit_diff_unstaged",
+    "urn:acg:data:entity/git%3Agit_log",
+    "urn:acg:data:entity/git%3Agit_show",
+    "urn:acg:data:entity/git%3Agit_status",
+    "urn:acg:metadata:tool/tool_0a2d9042a1d8e05a5e4bfc90",
+    "urn:acg:metadata:tool/tool_12b29b22ce9f3a10a75e3b44",
+    "urn:acg:metadata:tool/tool_14cdd492bc35caea7c42ed95",
+    "urn:acg:metadata:tool/tool_227a22914b6b80aecf236e37",
+    "urn:acg:metadata:tool/tool_39708785a11e937f811b0318",
+    "urn:acg:metadata:tool/tool_7ac9a3d7ab03c83851ae7dd2",
+    "urn:acg:metadata:tool/tool_888ed052cecd843c39ee7d63",
+    "urn:acg:metadata:tool/tool_a45f242b10cf1d48472f6001",
+    "urn:acg:metadata:tool/tool_dd2d903d3540ea7e7ba10dd8",
+    "urn:acg:metadata:tool/tool_e9bf440a996899c1be8481d5"
+  ],
+  "eligible_capabilities": 16,
+  "max_selected": 8,
+  "status": "completed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "received"
+    }
+  ],
+  "input_policy": "Original request and resource-kind-filtered graph concepts only; no resource names, expected answers, trajectory, manual intent or relevance judgments.",
+  "scope": "Automatic query intent, technically validated model candidates. Exact quote checks do not approve semantic relevance. No resource execution.",
+  "resolved_model": "glm-5.3-flash",
+  "usage": {
+    "prompt_tokens": 1358,
+    "total_tokens": 1513,
+    "completion_tokens": 155,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 1152
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "response_sha256": "bb7dba9e1d30633c7d073b8758b7d153b08fb1550bc75573a8464e29e8a73b4f",
+  "selection_sha256": "777b98c7b25b4d22c7edb138945b2640efadfd3c5169352671bafb1bb959846f",
+  "result_sha256": "52c8ef84e3f93e6320e7547979fbcd59ec880f805a05bb720951908c885543f4",
+  "elapsed_seconds": 2.349
+}

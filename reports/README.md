@@ -19,7 +19,9 @@ corpora. Older results and source-wide analyses are explicitly separated below.
 | `curation/` | Explicit-rule history audit | `overrides audit` |
 | `evaluation/current.json` | Navigation to current development/first-review run folders | `evaluate run` |
 | `evaluation/native/` | Pinned task deliveries, oracle/fixture references, bounded actor conversations, checks and consolidated summary | `evaluate native-*` |
+| `releases/` | Sun ZIP/table checksums, content-identity keyword joins, selected 25-server lot, integration/recovery ledger and evaluation consistency | `collect --source sun-releases`, `import`, `run` |
 | `discovery/` | Actual local MCP stdio exchanges: spreadsheet candidates (`demo.json`) and Web tool/server (`web_demo.json`), with schemas/hashes/SDK version | `discover demo` |
+| `discovery/intent/` | Automatic query-intent requests, raw model responses, validated concept selections, source snapshots and hash manifests; `automatic_web_demo.json` sits in `discovery/` | `discover search`, `discover demo --text`, native `graph_auto_intent` |
 | `maintenance/` | Cleanup manifest and current repository inventory | Documented maintenance pass |
 
 `queries/contract_checks.json`, `ontology_alignment.json` and `review_summary.json`
@@ -94,6 +96,14 @@ statements, all with a corresponding direct triple.
 
 ## Adapted native-task results
 
+The December 16 source expansion is separate from those historical native pilots.
+`releases/integration.json` records 25 additional servers and 446 tools, preserved
+parent/source identities, eight keywords on one Skill, a recovery archive and
+validation evidence. Current structure passes but 471 added MCP resources lack
+capabilities. `evaluation/current.json` points to the expanded twelve-task,
+776-candidate ranking matrix and preserves the earlier matrix separately. These
+new rankings have not been scored against relevance references.
+
 `evaluation/native/current.json` points to the main SkillsBench/MCP-Atlas actor
 runs, references and a separate post-hoc full-catalog control. `summary.csv` and
 `summary.json` are refreshed by `pipeline.py evaluate native-status` from saved
@@ -105,3 +115,7 @@ DOCX in a fresh container. MCP-Atlas compares two published values from a pinned
 local-repository task, with real MCP calls. See the
 [native execution guide](../docs/evaluation/native_workflow.md) for scopes,
 different upstream/local Skill versions, manual KG intent and environment limits.
+Separate `*-automatic-intent` pointers preserve new query-time LLM conditions
+without replacing the original manual-intent matrices. Summary token columns
+distinguish actor usage, selector usage and their total. These are development
+tasks already used to inspect retrieval behavior, not unseen benchmark evidence.

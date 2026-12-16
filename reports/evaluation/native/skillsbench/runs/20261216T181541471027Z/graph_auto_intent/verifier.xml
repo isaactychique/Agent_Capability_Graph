@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="18" failures="0" skipped="0" tests="18" time="0.270" timestamp="2026-12-16T18:16:12.690371+00:00" hostname="1b0b902352d5"><testcase classname="acg_native_verifier" name="test_no_remaining_placeholders" time="0.001"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[DATE]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[CANDIDATE_FULL_NAME]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[CITY]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[STATE]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[ZIP_CODE]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[POSITION]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[DEPARTMENT]" time="0.001"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[RESPONSE_DEADLINE]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[HR_NAME]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_split_placeholder_replaced[PTO_DAYS]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_nested_table_value[POSITION]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_nested_table_value[DEPARTMENT]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_nested_table_value[BASE_SALARY]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_nested_table_value[SIGNING_BONUS]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_nested_table_value[EQUITY_SHARES]" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_nested_table_value[MANAGER_NAME]" time="0.001"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase><testcase classname="acg_native_verifier" name="test_conditional_section" time="0.000"><error message="failed on setup with &quot;AssertionError: Output file not found: /root/offer_letter_filled.docx&#10;assert False&#10; +  where False = exists()&#10; +    where exists = PosixPath('/root/offer_letter_filled.docx').exists&quot;">@pytest.fixture(scope="module")
+    def output_doc():
+        """Load the output document (implicitly tests existence and validity)."""
+        path = Path(OUTPUT_FILE)
+&gt;       assert path.exists(), f"Output file not found: {OUTPUT_FILE}"
+E       AssertionError: Output file not found: /root/offer_letter_filled.docx
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/root/offer_letter_filled.docx').exists
+
+/tmp/acg_native_verifier.py:21: AssertionError</error></testcase></testsuite></testsuites>

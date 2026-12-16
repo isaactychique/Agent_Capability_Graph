@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "snapshot": "data/evaluation/discovery/snapshot-v3-sun",
+  "candidate_sha256": "1e13de9a58c0203aa43010f236e3513b43657ccec9a284db259f37b333e98065",
+  "frozen_graph_sha256": "8633e2bbe9a00dbc7934fd270a74f51b45ca5afff8a5c674c0d59efee2ce1b1c",
+  "current_graph_sha256": "67a64782f63f85f5adaa2b5b3918a052f0e89f40d8a7f50352bf112d5ac91c4b",
+  "explanation": "The final RDF adds archive-level keyword provenance after snapshot freeze. A fresh export produces byte-identical complete candidate records (names, descriptions, sources, tags, capability IDs/actions/objects), so frozen retrieval inputs and rankings remain equivalent. The original snapshot manifest is unchanged."
+}

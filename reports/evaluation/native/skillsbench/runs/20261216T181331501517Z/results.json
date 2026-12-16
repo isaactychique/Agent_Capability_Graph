@@ -1,0 +1,10 @@
+[
+  {
+    "condition": "graph_auto_intent",
+    "selected_resources": [],
+    "status": "intent_error",
+    "error": "Intent selection failed (ValueError); audit: reports/discovery/intent/20261216T181333503660Z",
+    "task_success": null,
+    "verifier": {}
+  }
+]

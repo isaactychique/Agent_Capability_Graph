@@ -1,0 +1,172 @@
+{
+  "tag": "mcp-registry-tools-v1",
+  "release_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/mcp-registry-tools-v1",
+  "archive_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/download/mcp-registry-tools-v1/mcp-registry-tools-v1.zip",
+  "archive_sha256": "08910a1cb6c9ac434317950ab0bb9ad110996d650eba1365415861cc5c550ddd",
+  "manifest_sha256": "8afd8d73f46d4183612853af0fc0d385b27a37569a0783245cf9f7cc85bac3ec",
+  "cache": "data/imports/sun_releases/mcp-registry-tools-v1/tables",
+  "extracted_assets": [
+    "manifest.json",
+    "SHA256SUMS",
+    "attempts.parquet",
+    "collection_complete.json",
+    "collection_config.json",
+    "collection_results.parquet",
+    "collection_runs.json",
+    "field_completeness.parquet",
+    "package_readiness.parquet",
+    "packages.parquet",
+    "redactions.parquet",
+    "registry_manifest.json",
+    "remotes.parquet",
+    "server_coverage.parquet",
+    "servers.parquet",
+    "source_pages.parquet",
+    "summary.json",
+    "targets.parquet",
+    "tool_count_distribution.parquet",
+    "tool_name_statistics.parquet",
+    "tool_pages.parquet",
+    "tools.parquet",
+    "validation.json"
+  ],
+  "policy": {
+    "version": 1,
+    "mcp_new_server_limit": 25,
+    "policy": "Enrich selected existing servers and add at most 25 distinct eligible registrations, retaining all their valid observed tools. Require complete successful tool observations. Never execute source tools.",
+    "selection_order": "SHA-256 of registry name, independent of benchmark task text; development expansion, not a representative sample"
+  },
+  "eligible_registrations": 26804,
+  "existing_registration_matches": 0,
+  "selected_registrations": 25,
+  "additional_canonical_servers": 25,
+  "selected_tool_declarations": 446,
+  "selected": [
+    {
+      "release_server_id": "95f6420edcf6bfde3faf08e1aba2808e02f03a96de549a14ce905089e5195594",
+      "registry_name": "io.usefulapi/rentec-direct",
+      "canonical_id": "urn:acg:metadata:server/sun_95f6420edcf6bfde3faf08e1aba2808e02f03a96de549a14ce905089e5195594"
+    },
+    {
+      "release_server_id": "0b63d06e773f9d37c43d6169175f3f77999cddeff3edac1b40440e596a469a8f",
+      "registry_name": "com.fiverr/mcp",
+      "canonical_id": "urn:acg:metadata:server/sun_0b63d06e773f9d37c43d6169175f3f77999cddeff3edac1b40440e596a469a8f"
+    },
+    {
+      "release_server_id": "4c986dfe0cec63e15711d00c426d6574520f4365f5d15a73c7f1fe5b6ab79b6b",
+      "registry_name": "me.quiry/quiry",
+      "canonical_id": "urn:acg:metadata:server/sun_4c986dfe0cec63e15711d00c426d6574520f4365f5d15a73c7f1fe5b6ab79b6b"
+    },
+    {
+      "release_server_id": "ca85bcb87bd8ae4935ea90f009ed3642b4e0fc415f9bf2f4164bde5074640bb6",
+      "registry_name": "io.github.pcaiano/toolscout",
+      "canonical_id": "urn:acg:metadata:server/sun_ca85bcb87bd8ae4935ea90f009ed3642b4e0fc415f9bf2f4164bde5074640bb6"
+    },
+    {
+      "release_server_id": "4c5c12c61cd8c8310bceca808dd183eb628670c8018d8114d74e3d8d28bb244d",
+      "registry_name": "io.github.pipeworx-io/useragent",
+      "canonical_id": "urn:acg:metadata:server/sun_4c5c12c61cd8c8310bceca808dd183eb628670c8018d8114d74e3d8d28bb244d"
+    },
+    {
+      "release_server_id": "6337e54dbaf29d5021cfdf6b34d66088542ba05556c21a36403f3669746c55d8",
+      "registry_name": "io.usefulapi/bsale",
+      "canonical_id": "urn:acg:metadata:server/sun_6337e54dbaf29d5021cfdf6b34d66088542ba05556c21a36403f3669746c55d8"
+    },
+    {
+      "release_server_id": "8cd71b7c26b82608edd40601b56fbde132e1e87bc4890f7ffe91b2ad5c98d490",
+      "registry_name": "com.agentcheckoutapi/agent-checkout",
+      "canonical_id": "urn:acg:metadata:server/sun_8cd71b7c26b82608edd40601b56fbde132e1e87bc4890f7ffe91b2ad5c98d490"
+    },
+    {
+      "release_server_id": "fa380a26795879b4ef603832596d476fa401d1cb4a2f2742ae89929321f813d0",
+      "registry_name": "io.github.joseanu/presupuestos-red",
+      "canonical_id": "urn:acg:metadata:server/sun_fa380a26795879b4ef603832596d476fa401d1cb4a2f2742ae89929321f813d0"
+    },
+    {
+      "release_server_id": "7a63b5caaaf08f42b4315796a5d0f281af2586aaefef863d2c14030720f44047",
+      "registry_name": "io.github.pipeworx-io/pod-researcher",
+      "canonical_id": "urn:acg:metadata:server/sun_7a63b5caaaf08f42b4315796a5d0f281af2586aaefef863d2c14030720f44047"
+    },
+    {
+      "release_server_id": "33299b1d2ed31a158acff534513558d9878957b881ff507f2031b5f95b176fb1",
+      "registry_name": "co.youraitools/domaincheck",
+      "canonical_id": "urn:acg:metadata:server/sun_33299b1d2ed31a158acff534513558d9878957b881ff507f2031b5f95b176fb1"
+    },
+    {
+      "release_server_id": "027495d42c3b8bc08ad6599ebaaf7382de84cb4ffdb561a422fecb8b95d82bcf",
+      "registry_name": "io.github.Aziz0346/gradeatlas",
+      "canonical_id": "urn:acg:metadata:server/sun_027495d42c3b8bc08ad6599ebaaf7382de84cb4ffdb561a422fecb8b95d82bcf"
+    },
+    {
+      "release_server_id": "7ae253335a1dbe454bff6446b8d110897a5f76032f1dba5441ab4c651fba8c99",
+      "registry_name": "net.enroutz/booking",
+      "canonical_id": "urn:acg:metadata:server/sun_7ae253335a1dbe454bff6446b8d110897a5f76032f1dba5441ab4c651fba8c99"
+    },
+    {
+      "release_server_id": "53c828d0a2327b9eb266c4a2d4d9e1b8a5ac4c8be3383afbcd5a2e3c46b65fb3",
+      "registry_name": "com.stringspec/mcp",
+      "canonical_id": "urn:acg:metadata:server/sun_53c828d0a2327b9eb266c4a2d4d9e1b8a5ac4c8be3383afbcd5a2e3c46b65fb3"
+    },
+    {
+      "release_server_id": "67b7d6b0486f484f19f2dff8187acb67236468cd4e8179f4d6badd2d6848dd60",
+      "registry_name": "com.paramountls/loan-application",
+      "canonical_id": "urn:acg:metadata:server/sun_67b7d6b0486f484f19f2dff8187acb67236468cd4e8179f4d6badd2d6848dd60"
+    },
+    {
+      "release_server_id": "a8f16a1d206e93340840c3ff6a52e17160579bdbe85e03b1569cd3aadc5973f9",
+      "registry_name": "io.github.Codegres-com/bhasini",
+      "canonical_id": "urn:acg:metadata:server/sun_a8f16a1d206e93340840c3ff6a52e17160579bdbe85e03b1569cd3aadc5973f9"
+    },
+    {
+      "release_server_id": "f4627b8b93f97f3aa4c7ec2be2603cba31334f1074a718320728bdbda0340029",
+      "registry_name": "io.github.mcp-dir/transparencia_indicadores_pj-mcp",
+      "canonical_id": "urn:acg:metadata:server/sun_f4627b8b93f97f3aa4c7ec2be2603cba31334f1074a718320728bdbda0340029"
+    },
+    {
+      "release_server_id": "8568d7c68745048c997ab4df97f91b925e2422c36be6a9a8e31b8dbb52770003",
+      "registry_name": "net.digiadapt/adtech-intel",
+      "canonical_id": "urn:acg:metadata:server/sun_8568d7c68745048c997ab4df97f91b925e2422c36be6a9a8e31b8dbb52770003"
+    },
+    {
+      "release_server_id": "9c32b4d7251c834a112622a9f4effb437638bf2a4ae159ecb958536781f67637",
+      "registry_name": "io.github.adamson-gh/localbit",
+      "canonical_id": "urn:acg:metadata:server/sun_9c32b4d7251c834a112622a9f4effb437638bf2a4ae159ecb958536781f67637"
+    },
+    {
+      "release_server_id": "4f02ac84097b39ff7261ca3cbe98e8ef3d611aef0e1d078e0ff1a2d28846dfd9",
+      "registry_name": "io.github.mk-career-planning/jp-residence-processing",
+      "canonical_id": "urn:acg:metadata:server/sun_4f02ac84097b39ff7261ca3cbe98e8ef3d611aef0e1d078e0ff1a2d28846dfd9"
+    },
+    {
+      "release_server_id": "799f43dc0e893677d717985b236c171b522c7c86994b1063269b6681af2c96fc",
+      "registry_name": "com.textforagents/elicitation-destination-verdict",
+      "canonical_id": "urn:acg:metadata:server/sun_799f43dc0e893677d717985b236c171b522c7c86994b1063269b6681af2c96fc"
+    },
+    {
+      "release_server_id": "6ce30d1348ed1f3c6f859853bc6432a33346d1fef1409ee00c13deb4236ee4ff",
+      "registry_name": "io.github.mcp-dir/tesla-mcp",
+      "canonical_id": "urn:acg:metadata:server/sun_6ce30d1348ed1f3c6f859853bc6432a33346d1fef1409ee00c13deb4236ee4ff"
+    },
+    {
+      "release_server_id": "d2d8c99bc6f01c4dec0a809d1f2c5c13b21dcf1fa7fbe3306c7cb3d60666461a",
+      "registry_name": "be.lexgo/jobs",
+      "canonical_id": "urn:acg:metadata:server/sun_d2d8c99bc6f01c4dec0a809d1f2c5c13b21dcf1fa7fbe3306c7cb3d60666461a"
+    },
+    {
+      "release_server_id": "9a0694afdce4970812a29acb246a58d0a0a1324950908ce2723377e438ba5e4e",
+      "registry_name": "ai.marketcode/marketcode",
+      "canonical_id": "urn:acg:metadata:server/sun_9a0694afdce4970812a29acb246a58d0a0a1324950908ce2723377e438ba5e4e"
+    },
+    {
+      "release_server_id": "8e76e830d961484dcb58673a3fa2c764fcd082bd2521b6de3f8c3a5717eb8f15",
+      "registry_name": "io.github.lexbritten/probe",
+      "canonical_id": "urn:acg:metadata:server/sun_8e76e830d961484dcb58673a3fa2c764fcd082bd2521b6de3f8c3a5717eb8f15"
+    },
+    {
+      "release_server_id": "e3ac343c4fe2c2afb73e319ca154ae6bd149126ec113ef0aef6b6c5e1b703268",
+      "registry_name": "site.chatgpt.handy-drake-3041.versionproof-beta/versionproof",
+      "canonical_id": "urn:acg:metadata:server/sun_e3ac343c4fe2c2afb73e319ca154ae6bd149126ec113ef0aef6b6c5e1b703268"
+    }
+  ],
+  "runtime_scope": "Recorded tools/list only. Registry software version is not verified by the handshake; no business calls or authenticated completeness claim."
+}

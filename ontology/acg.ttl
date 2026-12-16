@@ -331,6 +331,8 @@ acg:sourceContentSha256 a owl:DatatypeProperty ; rdfs:domain acg:SkillMetadataOb
     rdfs:comment "Hash of the stored source document, distinct from a source-located text-span assertion."@en .
 acg:declaredTag a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string ;
     rdfs:comment "Source-supplied tag, not a capability assignment."@en .
+schema:keywords a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "Lexically normalized source keyword; raw tag declarations and transformation provenance are preserved separately. Not an inferred capability."@en .
 acg:declaredCategory a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string .
 acg:declaredAuthor a owl:DatatypeProperty ; rdfs:domain acg:AgentSkill ; rdfs:range xsd:string ;
     rdfs:comment "Self-declared attribution text, not a resolved Person or repository-owner identity."@en .

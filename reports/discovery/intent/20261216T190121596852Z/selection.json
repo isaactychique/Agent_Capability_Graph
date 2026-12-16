@@ -1,0 +1,15 @@
+{
+  "abstention_reason": "",
+  "selected": [
+    {
+      "capability_id": "urn:acg:metadata:capability/search%2Fweb",
+      "query_quote": "search the Web",
+      "rationale": "The query asks for tools that can search the Web; search web is the direct match."
+    },
+    {
+      "capability_id": "urn:acg:metadata:capability/retrieve%2Fweb%20content",
+      "query_quote": "search the Web",
+      "rationale": "Retrieving web content is a closely related web-access capability relevant to identifying web tools."
+    }
+  ]
+}

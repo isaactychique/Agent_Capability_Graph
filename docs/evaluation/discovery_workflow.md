@@ -30,11 +30,32 @@ flowchart TD
 
 ### Frozen candidates
 
-The current snapshot includes **275 Skills and 55 tools**, including six Skills
+The historical `snapshot-v2` includes **275 Skills and 55 tools**, including six Skills
 with no RDF capability assertion. Skills and tools use separate candidate tracks.
 Names, distinct descriptions, source URLs, declared tags, parent identifiers and
 graph capability/action/object records are exported. Hashes pin the database,
 RDF, prompt, mapping configuration, vocabulary and snapshot producer.
+
+December 16 source expansion adds `snapshot-v3-sun`: **275 Skills and 501 tools**,
+including the same six Skills excluded from RDF. Its 446 additional tools have
+no capability assertions yet, so KG capability retrieval has a substantial new
+coverage gap. BM25/embeddings can still use their source descriptions. Do not
+interpret a zero KG score as absence of tool functionality.
+
+```bash
+.venv/bin/python pipeline.py evaluate run --snapshot data/evaluation/discovery/snapshot-v3-sun --with-embeddings
+```
+
+The new twelve-task rankings are indexed as `development-all`; the previous
+matrix remains indexed as `pre-sun-development-all`. The scored Web references
+apply only to the original 55-tool pool and must not be reused to score the
+501-tool pool as though the new candidates were irrelevant. New rankings are
+unscored, not accuracy estimates. Eight normalized keywords match one current
+Skill; other candidates keep existing raw tags or remain without tags. The source
+release's corpus-wide keyword counts do not imply broad local tag coverage.
+`reports/releases/evaluation_consistency.json` verifies candidate equivalence
+after the final archive-provenance-only RDF addition, preserving the original
+snapshot manifest and its recorded graph hash.
 
 `snapshot-v2` includes tags from both `skill_metadata` and Lin's `release_field`
 table, preserving raw tag declarations and their provenance. Only one candidate
@@ -260,8 +281,12 @@ The [native workflow](native_workflow.md) now implements a Word-generation task
 and a local Git-history task. Both references pass; bounded agents run with
 retrieved resources and automatic checks. The original framework environments,
 resource versions and judges are not all identical to our adapters; the guide
-records these limits. Further work needs more tasks/repeats, stronger mappings
-and evaluated automatic task-intent generation.
+records these limits. The native adapters now include `graph_auto_intent`, which
+selects recorded concepts from the original task via the configured LLM. Manual
+intent remains a separate condition. Further work needs more tasks/repeats,
+stronger mappings and held-out comparisons. The local `evaluate run` four-method
+rankings are unchanged; this additional condition currently belongs to discovery
+search and the native adapters, not the original twelve-task local ranking matrix.
 
 The [MCP discovery guide](../demos/mcp_discovery.md) documents the implemented
 capability-list/find/resource interface and local client/server demonstration.

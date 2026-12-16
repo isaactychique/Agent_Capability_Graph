@@ -1,0 +1,293 @@
+{
+  "framework": "skillsbench",
+  "task_id": "offer-letter-generator",
+  "revision": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+  "snapshot_sha256": "88dc29030d58803b94b6ca7c1da0c4be3f9879a66726655bb190e8407ec2cd54",
+  "source": {
+    "framework": "skillsbench",
+    "revision": "c4fd665ad7221c9071263668fd77adf6ad3703d7",
+    "task_id": "offer-letter-generator",
+    "source_tree_url": "https://api.github.com/repos/benchflow-ai/skillsbench/git/trees/c4fd665ad7221c9071263668fd77adf6ad3703d7?recursive=1",
+    "artifacts": {
+      "environment/Dockerfile": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/environment/Dockerfile",
+        "sha256": "5ffb0d7fecb51602aad769604cf637b0de3411b8e983eb4bf202ff04838f539a",
+        "bytes": 453
+      },
+      "environment/employee_data.json": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/environment/employee_data.json",
+        "sha256": "64dcb6aad2423051a638efefc85d1b47d306718e462342281553bf00082870c0",
+        "bytes": 774
+      },
+      "environment/offer_letter_template.docx": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/environment/offer_letter_template.docx",
+        "sha256": "34a2fe42f5799f35b9543af63d712b9e28cc93f97847528c3fbfe76071f60d15",
+        "bytes": 38686
+      },
+      "environment/skills/docx/SKILL.md": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/environment/skills/docx/SKILL.md",
+        "sha256": "65c3442f51953a6b987e8aefa9abcb458f110344e80cc16c7c7efb931a13efea",
+        "bytes": 7869
+      },
+      "oracle/solve.sh": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/oracle/solve.sh",
+        "sha256": "ae9af522427866e0822ebfd820657be7741ac2b79b0132bcd698e13f0b639cd5",
+        "bytes": 2519
+      },
+      "task.md": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/task.md",
+        "sha256": "a3ce086d3b605fcb45cfe553b31ce45071d95047ba839c6a67add358a40cb772",
+        "bytes": 1280
+      },
+      "verifier/test.sh": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/verifier/test.sh",
+        "sha256": "cd7165610dcfe25434330d06c9e9de7b2ee2ea0f80d41865c5ad91e8d83a3cbb",
+        "bytes": 630
+      },
+      "verifier/test_outputs.py": {
+        "url": "https://raw.githubusercontent.com/benchflow-ai/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/tasks/offer-letter-generator/verifier/test_outputs.py",
+        "sha256": "913b9a3ebe579aed9c8f876dededea4d6a957eca9fbd0d9e8f043719cfb8cf05",
+        "bytes": 4397
+      }
+    },
+    "cache": "data/evaluation/native/upstreams/skillsbench/c4fd665ad7221c9071263668fd77adf6ad3703d7/offer-letter-generator",
+    "execution_status": "prepared_not_executed",
+    "prepared_at_utc": "2026-12-16T13:04:50.375541+00:00"
+  },
+  "image_id": "sha256:cb01c011e404756b339428673b69962cedd37eb1638e072915c997272def035d",
+  "eligible_candidate_ids": [
+    "urn:acg:data:entity/azure-cosmos-db-py",
+    "urn:acg:data:entity/cloud-databases-onboarding",
+    "urn:acg:data:entity/docx",
+    "urn:acg:data:entity/gcloud",
+    "urn:acg:data:entity/mcp-builder",
+    "urn:acg:data:entity/pdf",
+    "urn:acg:data:entity/retrieving-developer-knowledge",
+    "urn:acg:data:entity/vercel-react-best-practices",
+    "urn:acg:data:entity/vercel-web-design-guidelines",
+    "urn:acg:data:entity/xlsx"
+  ],
+  "eligible_packages": {
+    "urn:acg:data:entity/azure-cosmos-db-py": {
+      "archive": "data/raw/downloads/skill_packages/microsoft__skills__4cfa010138972d45a7bb92edea90094f4f443da8__azure-cosmos-db-py.zip",
+      "sha256": "3d7e0100a6b957cda7a565f42d5871dea401f9ebe538e50d7fc0e13c2b946659",
+      "prefix": "azure-cosmos-db-py/",
+      "revision": "4cfa010138972d45a7bb92edea90094f4f443da8",
+      "files": 9
+    },
+    "urn:acg:data:entity/cloud-databases-onboarding": {
+      "archive": "data/raw/downloads/skill_packages/google__skills__1d0f9f2f3d9a0dd0f08c6835f4ec08d6932d0885__cloud-databases-onboarding.zip",
+      "sha256": "627eec7b654d504a1d263d83b2a67c099f97433ae158af6209ce7d8a1712472b",
+      "prefix": "cloud-databases-onboarding/",
+      "revision": "1d0f9f2f3d9a0dd0f08c6835f4ec08d6932d0885",
+      "files": 6
+    },
+    "urn:acg:data:entity/docx": {
+      "archive": "data/raw/downloads/skill_packages/anthropics__skills__2c5958ecac7cee2b583967a2c4981d0f4a75c579__docx.zip",
+      "sha256": "4a06510bf1a1a72e51c5d7e27177a5a21a2a4ce107bfd2c97cf3e2413c03c0ee",
+      "prefix": "docx/",
+      "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "files": 61
+    },
+    "urn:acg:data:entity/gcloud": {
+      "archive": "data/raw/downloads/skill_packages/google__skills__1d0f9f2f3d9a0dd0f08c6835f4ec08d6932d0885__gcloud.zip",
+      "sha256": "00bf8e456939ff9898b2c43b215a0a5eb245b9fc6dc66f52a0ad3f490a1e3fc2",
+      "prefix": "gcloud/",
+      "revision": "1d0f9f2f3d9a0dd0f08c6835f4ec08d6932d0885",
+      "files": 4
+    },
+    "urn:acg:data:entity/mcp-builder": {
+      "archive": "data/raw/downloads/skill_packages/microsoft__skills__4cfa010138972d45a7bb92edea90094f4f443da8__mcp-builder.zip",
+      "sha256": "868548777fef06ab26c0aabcd1d95711c5b061904679737d12525ad15762c933",
+      "prefix": "mcp-builder/",
+      "revision": "4cfa010138972d45a7bb92edea90094f4f443da8",
+      "files": 10
+    },
+    "urn:acg:data:entity/pdf": {
+      "archive": "data/raw/downloads/skill_packages/anthropics__skills__2c5958ecac7cee2b583967a2c4981d0f4a75c579__pdf.zip",
+      "sha256": "ae9a0ee26524628055f9d46cc29bbc34d8e2534bcb71542dfcd8a90859b9ed11",
+      "prefix": "pdf/",
+      "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "files": 12
+    },
+    "urn:acg:data:entity/retrieving-developer-knowledge": {
+      "archive": "data/raw/downloads/skill_packages/google__skills__1d0f9f2f3d9a0dd0f08c6835f4ec08d6932d0885__retrieving-developer-knowledge.zip",
+      "sha256": "c8c30318feeaa49e864d9e40fac959817890652cfe8d3e7b7c91dd9479aca696",
+      "prefix": "retrieving-developer-knowledge/",
+      "revision": "1d0f9f2f3d9a0dd0f08c6835f4ec08d6932d0885",
+      "files": 5
+    },
+    "urn:acg:data:entity/vercel-react-best-practices": {
+      "archive": "data/raw/downloads/skill_packages/vercel-labs__agent-skills__1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62__vercel-react-best-practices.zip",
+      "sha256": "f5a0b3b0dfdbc2e2aa38c6129b78d18b7a2210563ed0b7b33a79854d4ebbaba5",
+      "prefix": "vercel-react-best-practices/",
+      "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+      "files": 76
+    },
+    "urn:acg:data:entity/vercel-web-design-guidelines": {
+      "archive": "data/raw/downloads/skill_packages/vercel-labs__agent-skills__1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62__vercel-web-design-guidelines.zip",
+      "sha256": "de20b4ff39cae4c42cb9f503af61ef99bbd4c66f2d0506087cfb8c85ff2a1ed5",
+      "prefix": "vercel-web-design-guidelines/",
+      "revision": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+      "files": 1
+    },
+    "urn:acg:data:entity/xlsx": {
+      "archive": "data/raw/downloads/skill_packages/anthropics__skills__2c5958ecac7cee2b583967a2c4981d0f4a75c579__xlsx.zip",
+      "sha256": "59d28546d71fa8e95b9268ef655f8b762fac46da0b42f0e40ca8460faa514681",
+      "prefix": "xlsx/",
+      "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+      "files": 53
+    }
+  },
+  "embedding": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "backend": "onnxruntime",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "runtime": {
+      "numpy": "2.2.6",
+      "onnxruntime": "1.23.2",
+      "tokenizers": "0.23.3"
+    },
+    "configuration": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "backend": "onnxruntime",
+      "model_file": "onnx/model.onnx",
+      "artifacts": [
+        "onnx/model.onnx",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "config.json",
+        "sentence_bert_config.json",
+        "1_Pooling/config.json",
+        "modules.json",
+        "README.md"
+      ],
+      "cache_root": "data/models/embeddings",
+      "max_length": 256,
+      "dimensions": 384,
+      "pooling": "attention_mask_mean",
+      "normalize": true,
+      "output_name": "last_hidden_state",
+      "pad_token": "[PAD]",
+      "batch_size": 16,
+      "cpu_threads": 2,
+      "minimum_cosine": 0.0,
+      "model_card": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+      "license_declaration": "apache-2.0",
+      "selected_on": "2026-12-16",
+      "selection_reason": "Small English sentence encoder for a CPU retrieval baseline over names and descriptions; selected before inspecting its relevance scores. No task-specific fine-tuning."
+    },
+    "configuration_sha256": "ea0f2ce26fa5c6b9ca395d46455ad557fa3e6ea3111231099de9503c041ff4b2",
+    "model_manifest": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "fetched_at": "2026-12-16T12:28:09.189923+00:00",
+      "artifacts": {
+        "onnx/model.onnx": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model.onnx?download=true",
+          "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "bytes": 90405214
+        },
+        "tokenizer.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json?download=true",
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+          "bytes": 466247
+        },
+        "tokenizer_config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json?download=true",
+          "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+          "bytes": 350
+        },
+        "config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json?download=true",
+          "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+          "bytes": 612
+        },
+        "sentence_bert_config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json?download=true",
+          "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+          "bytes": 53
+        },
+        "1_Pooling/config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json?download=true",
+          "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+          "bytes": 190
+        },
+        "modules.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json?download=true",
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+          "bytes": 349
+        },
+        "README.md": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md?download=true",
+          "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+          "bytes": 10502
+        }
+      },
+      "license_declaration": "apache-2.0",
+      "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+    },
+    "cache_fingerprint": "93ca8ef4609a409898fd70f7475a4136cca3cda9a17352e69e34921bc03c05d7",
+    "cache_hit": true,
+    "vector_cache_sha256": "685c83fa737c4e2ebcaf34d4d9608abe8f218a001a7e754e373ef7e1cb44be3c",
+    "encoding_or_cache_seconds": 0.0012226850012666546,
+    "text_policy": "Canonical name plus source descriptions, identical to BM25 input; truncate at max_length including special tokens.",
+    "candidate_texts_truncated": 1,
+    "query_texts_truncated": 0,
+    "task_text_sha256": "077071bec9f24d4e418f0af631c0e7864a132b942066caeb1ddb322fdfeaa2f2"
+  },
+  "manual_graph_intent": [
+    "urn:acg:vocabulary:v1:document-processing"
+  ],
+  "automatic_graph_intent": {
+    "audit_path": "reports/discovery/intent/20261216T181543428881Z",
+    "manifest_sha256": "7c0c53d0bfdd94d4001a90a2a88ae19b10a4ee455c86714c1429c4a7c3879c4a",
+    "snapshot": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+      "triples": 43326
+    },
+    "selection": {
+      "selected": [
+        {
+          "capability_id": "urn:acg:metadata:capability/process%2FWord%20document",
+          "query_quote": "Follow the Word template (`offer_letter_template.docx`) with placeholders",
+          "rationale": "Filling placeholders in a Word template and saving the result as a .docx requires Word document processing."
+        },
+        {
+          "capability_id": "urn:acg:vocabulary:v1:document-processing",
+          "query_quote": "fill in the placeholders in the template and save the result to `/root/offer_letter_filled.docx`",
+          "rationale": "The broader document-processing concept covers reading the template, transforming content (including conditional section handling) and creating the output document."
+        }
+      ],
+      "abstention_reason": ""
+    },
+    "usage": {
+      "prompt_tokens": 2680,
+      "total_tokens": 2842,
+      "completion_tokens": 162,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 2304
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "model": "glm-5.3-flash",
+    "policy": "Original task text only, restricted to concepts recorded on the native eligible pool. Development task, not held-out."
+  },
+  "automatic_intent_error": null,
+  "top_k": 1,
+  "max_turns": 8,
+  "conditions": [
+    "graph_auto_intent"
+  ],
+  "implementation_sha256": "0049da6db078d1af85ada1fa8719ecc7f2fbb42d0c19bb7c1d72a3f6a57f0ca9",
+  "resource_presentation": "Selected SKILL.md text in user context plus complete package files in /skills; empty selection has no Skill context.",
+  "scope": "Adapted native task/verifier; local package-complete candidate subset, manually specified KG intent, one task and one run per condition."
+}

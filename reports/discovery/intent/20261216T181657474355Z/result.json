@@ -1,0 +1,362 @@
+{
+  "snapshot": {
+    "graph": "data/processed/agent_capability_graph.ttl",
+    "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "triples": 43326
+  },
+  "resource_kind": "MCPTool",
+  "ranking": "Count of distinct selected concepts with recorded assertions, then canonical ID; not a relevance probability.",
+  "interpretation": "Candidate annotations and model intent are unreviewed. Evidence must support format/operation claims; runtime availability is not checked.",
+  "selected_capability_ids": [
+    "urn:acg:metadata:capability/list%2Fdirectory",
+    "urn:acg:metadata:capability/read%2Fgit%20history",
+    "urn:acg:metadata:capability/search%2Ffilesystem%20entry"
+  ],
+  "total_matches": 6,
+  "returned": 6,
+  "truncated": false,
+  "empty_reason": null,
+  "resources": [
+    {
+      "id": "urn:acg:data:entity/filesystem%3Alist_allowed_directories",
+      "name": "list_allowed_directories",
+      "kind": "MCPTool",
+      "descriptions": [
+        "List directories the server can access.",
+        "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files."
+      ],
+      "capabilities": [
+        {
+          "id": "urn:acg:metadata:capability/list%2Fdirectory",
+          "label": "list directory"
+        }
+      ],
+      "parent_servers": [
+        {
+          "id": "urn:acg:data:entity/filesystem",
+          "name": "Filesystem MCP Server"
+        }
+      ],
+      "capability_assertions": [
+        {
+          "id": "urn:acg:metadata:assertion/ann_1dfa5bc3c3c64aa8a5cd2d6e",
+          "capability_ids": [
+            "urn:acg:metadata:capability/list%2Fdirectory"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:inferred"
+          ],
+          "evidence_types": [
+            "inferred_from_static_registration"
+          ],
+          "quotes": [
+            "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files."
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:metadata:source/https%3A%2F%2Fgithub.com%2Fmodelcontextprotocol%2Fservers%2Fblob%2Fe1dc4b18dbb948921da37f3d4224a628730b43b0%2Fsrc%2Ffilesystem%2Fserver.ts%23L1117",
+              "urls": [
+                "https://github.com/modelcontextprotocol/servers/blob/e1dc4b18dbb948921da37f3d4224a628730b43b0/src/filesystem/server.ts#L1117"
+              ]
+            }
+          ],
+          "derived_from": []
+        }
+      ],
+      "matched_capability_count": 1
+    },
+    {
+      "id": "urn:acg:data:entity/filesystem%3Asearch_files",
+      "name": "search_files",
+      "kind": "MCPTool",
+      "descriptions": [
+        "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+        "Search recursively for files using patterns."
+      ],
+      "capabilities": [
+        {
+          "id": "urn:acg:metadata:capability/search%2Ffilesystem%20entry",
+          "label": "search filesystem entry"
+        }
+      ],
+      "parent_servers": [
+        {
+          "id": "urn:acg:data:entity/filesystem",
+          "name": "Filesystem MCP Server"
+        }
+      ],
+      "capability_assertions": [
+        {
+          "id": "urn:acg:metadata:assertion/ann_8eaead7a0a38366366ef416b",
+          "capability_ids": [
+            "urn:acg:metadata:capability/search%2Ffilesystem%20entry"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:inferred"
+          ],
+          "evidence_types": [
+            "inferred_from_static_registration"
+          ],
+          "quotes": [
+            "Find files and directories by NAME, not by content: this tool never reads or searches inside files. It walks the tree under 'path' and matches a glob pattern against each entry's path relative to 'path' (case-sensitive). Use '*.ext' to match entries directly under 'path', and '**/*.ext' or '**/name' to match at any depth. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories."
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:metadata:source/https%3A%2F%2Fgithub.com%2Fmodelcontextprotocol%2Fservers%2Fblob%2Fe1dc4b18dbb948921da37f3d4224a628730b43b0%2Fsrc%2Ffilesystem%2Fserver.ts%23L1027",
+              "urls": [
+                "https://github.com/modelcontextprotocol/servers/blob/e1dc4b18dbb948921da37f3d4224a628730b43b0/src/filesystem/server.ts#L1027"
+              ]
+            }
+          ],
+          "derived_from": []
+        }
+      ],
+      "matched_capability_count": 1
+    },
+    {
+      "id": "urn:acg:data:entity/git%3Agit_log",
+      "name": "git_log",
+      "kind": "MCPTool",
+      "descriptions": [
+        "Show repository commit history."
+      ],
+      "capabilities": [
+        {
+          "id": "urn:acg:metadata:capability/read%2Fgit%20history",
+          "label": "read git history"
+        }
+      ],
+      "parent_servers": [
+        {
+          "id": "urn:acg:data:entity/git",
+          "name": "Git MCP Server"
+        }
+      ],
+      "capability_assertions": [
+        {
+          "id": "urn:acg:metadata:assertion/01ed38b63a91e53f82089b375829b55f583a7deb4682fedc2e675403c18fad0b",
+          "capability_ids": [
+            "urn:acg:metadata:capability/read%2Fgit%20history"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:curatorMapped"
+          ],
+          "evidence_types": [
+            "curated_description_mapping"
+          ],
+          "quotes": [
+            "commit history"
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:data:source/ccb97b3b35a0fae161a07b4369e1fb49cda03b45492e1858df8441fbc6f22b30",
+              "urls": [
+                "https://github.com/modelcontextprotocol/servers/blob/e1dc4b18dbb948921da37f3d4224a628730b43b0/src/git/README.md"
+              ]
+            }
+          ],
+          "derived_from": []
+        }
+      ],
+      "matched_capability_count": 1
+    },
+    {
+      "id": "urn:acg:metadata:tool/tool_227a22914b6b80aecf236e37",
+      "name": "directory_tree",
+      "kind": "MCPTool",
+      "descriptions": [
+        "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty), except at the last level when 'depth' limits the tree: those directories are not read and have no children array. The output is formatted with 2-space indentation for readability. Only works within allowed directories."
+      ],
+      "capabilities": [
+        {
+          "id": "urn:acg:metadata:capability/list%2Fdirectory",
+          "label": "list directory"
+        }
+      ],
+      "parent_servers": [
+        {
+          "id": "urn:acg:data:entity/filesystem",
+          "name": "Filesystem MCP Server"
+        }
+      ],
+      "capability_assertions": [
+        {
+          "id": "urn:acg:metadata:assertion/ann_02ad037dfe1e7778718c973c",
+          "capability_ids": [
+            "urn:acg:metadata:capability/list%2Fdirectory"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:inferred"
+          ],
+          "evidence_types": [
+            "inferred_from_static_registration"
+          ],
+          "quotes": [
+            "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty), except at the last level when 'depth' limits the tree: those directories are not read and have no children array. The output is formatted with 2-space indentation for readability. Only works within allowed directories."
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:metadata:source/https%3A%2F%2Fgithub.com%2Fmodelcontextprotocol%2Fservers%2Fblob%2Fe1dc4b18dbb948921da37f3d4224a628730b43b0%2Fsrc%2Ffilesystem%2Fserver.ts%23L856",
+              "urls": [
+                "https://github.com/modelcontextprotocol/servers/blob/e1dc4b18dbb948921da37f3d4224a628730b43b0/src/filesystem/server.ts#L856"
+              ]
+            }
+          ],
+          "derived_from": []
+        }
+      ],
+      "matched_capability_count": 1
+    },
+    {
+      "id": "urn:acg:metadata:tool/tool_39708785a11e937f811b0318",
+      "name": "list_directory",
+      "kind": "MCPTool",
+      "descriptions": [
+        "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. Only works within allowed directories."
+      ],
+      "capabilities": [
+        {
+          "id": "urn:acg:metadata:capability/list%2Fdirectory",
+          "label": "list directory"
+        }
+      ],
+      "parent_servers": [
+        {
+          "id": "urn:acg:data:entity/filesystem",
+          "name": "Filesystem MCP Server"
+        }
+      ],
+      "capability_assertions": [
+        {
+          "id": "urn:acg:metadata:assertion/ann_05c695ead905de242b284d73",
+          "capability_ids": [
+            "urn:acg:metadata:capability/list%2Fdirectory"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:inferred"
+          ],
+          "evidence_types": [
+            "inferred_from_static_registration"
+          ],
+          "quotes": [
+            "List the files and directories directly inside a path, each marked [FILE] or [DIR]. Use it to see what a directory contains; when you also need each entry's size or want entries sorted by size, use list_directory_with_sizes instead, and for a recursive view use directory_tree. Returns one line per entry. Only works within allowed directories."
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:metadata:source/https%3A%2F%2Fgithub.com%2Fmodelcontextprotocol%2Fservers%2Fblob%2Fe1dc4b18dbb948921da37f3d4224a628730b43b0%2Fsrc%2Ffilesystem%2Fserver.ts%23L698",
+              "urls": [
+                "https://github.com/modelcontextprotocol/servers/blob/e1dc4b18dbb948921da37f3d4224a628730b43b0/src/filesystem/server.ts#L698"
+              ]
+            }
+          ],
+          "derived_from": []
+        }
+      ],
+      "matched_capability_count": 1
+    },
+    {
+      "id": "urn:acg:metadata:tool/tool_a45f242b10cf1d48472f6001",
+      "name": "list_directory_with_sizes",
+      "kind": "MCPTool",
+      "descriptions": [
+        "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. Only works within allowed directories."
+      ],
+      "capabilities": [
+        {
+          "id": "urn:acg:metadata:capability/list%2Fdirectory",
+          "label": "list directory"
+        }
+      ],
+      "parent_servers": [
+        {
+          "id": "urn:acg:data:entity/filesystem",
+          "name": "Filesystem MCP Server"
+        }
+      ],
+      "capability_assertions": [
+        {
+          "id": "urn:acg:metadata:assertion/ann_a9460f11959d0666d3420c74",
+          "capability_ids": [
+            "urn:acg:metadata:capability/list%2Fdirectory"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:inferred"
+          ],
+          "evidence_types": [
+            "inferred_from_static_registration"
+          ],
+          "quotes": [
+            "List the files and directories directly inside a path with each file's size, marked [FILE] or [DIR], sorted by name or by size, largest first (sortBy). Use it when sizes matter, such as finding the largest files; for names only, use list_directory, which returns less text. Returns one line per entry, followed by the totals. Only works within allowed directories."
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:metadata:source/https%3A%2F%2Fgithub.com%2Fmodelcontextprotocol%2Fservers%2Fblob%2Fe1dc4b18dbb948921da37f3d4224a628730b43b0%2Fsrc%2Ffilesystem%2Fserver.ts%23L737",
+              "urls": [
+                "https://github.com/modelcontextprotocol/servers/blob/e1dc4b18dbb948921da37f3d4224a628730b43b0/src/filesystem/server.ts#L737"
+              ]
+            }
+          ],
+          "derived_from": []
+        }
+      ],
+      "matched_capability_count": 1
+    }
+  ],
+  "method": "graph_auto_intent",
+  "query": "I have a repository of a classic snake game in my computer files, could you look for it and tell me when was the initial commit done?",
+  "intent": {
+    "selection": {
+      "abstention_reason": "",
+      "selected": [
+        {
+          "capability_id": "urn:acg:metadata:capability/search%2Ffilesystem%20entry",
+          "query_quote": "could you look for it",
+          "rationale": "Locate the snake game repository in the computer files."
+        },
+        {
+          "capability_id": "urn:acg:metadata:capability/list%2Fdirectory",
+          "query_quote": "repository of a classic snake game in my computer files",
+          "rationale": "List repository contents to confirm it is a git repository."
+        },
+        {
+          "capability_id": "urn:acg:metadata:capability/read%2Fgit%20history",
+          "query_quote": "tell me when was the initial commit done",
+          "rationale": "Reading git history reveals the initial commit and its date."
+        }
+      ]
+    },
+    "audit_path": "reports/discovery/intent/20261216T181657474355Z",
+    "model": "glm-5.3-flash",
+    "usage": {
+      "prompt_tokens": 1943,
+      "total_tokens": 2118,
+      "completion_tokens": 175,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "candidate_unreviewed"
+  }
+}

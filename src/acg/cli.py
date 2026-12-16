@@ -38,13 +38,14 @@ def main():
     viewer = commands.add_parser('visualize', help='Export a self-contained offline RDF explorer')
     viewer.add_argument('--output', type=Path)
     discovery = commands.add_parser('discover', help='Inspect recorded capabilities/resources or serve them over MCP stdio')
-    discovery.add_argument('operation', choices=['capabilities', 'find', 'resource', 'serve', 'demo'])
+    discovery.add_argument('operation', choices=['capabilities', 'find', 'resource', 'search', 'serve', 'demo'])
     discovery.add_argument('--graph', type=Path, default=query.GRAPH)
     discovery.add_argument('--vocabulary', choices=['fixed', 'legacy', 'all'], default='fixed')
     discovery.add_argument('--capability', help='Recorded concept identifier or fixed SKOS notation')
     discovery.add_argument('--kind', choices=['AgentSkill', 'MCPTool', 'MCPServer'], default='AgentSkill')
     discovery.add_argument('--top-k', type=int, default=10)
     discovery.add_argument('--resource-id', help='Canonical resource identifier returned by discovery')
+    discovery.add_argument('--text', help='Natural-language request for search or demo; explicitly calls the configured remote LLM')
     discovery.add_argument('--output', type=Path, help='MCP demonstration transcript; default reports/discovery/demo.json')
     bench = commands.add_parser('benchmark', help='Measure offline pipeline stages and inventory repository files')
     bench.add_argument('--repetitions', type=int, default=1)
@@ -71,7 +72,7 @@ def main():
     import_parser.add_argument('--refresh-selection', action='store_true')
     commands.add_parser('normalize', help='Rebuild registry metadata from the existing cache, offline')
     collect_parser = commands.add_parser('collect', help='Refresh source snapshots over the network')
-    collect_parser.add_argument('--source', choices=['curated', 'registry', 'skill-documents', 'gitskills-release'], required=True)
+    collect_parser.add_argument('--source', choices=['curated', 'registry', 'skill-documents', 'gitskills-release', 'sun-releases'], required=True)
     collect_parser.add_argument('--registry-pages', type=int, default=5)
     collect_parser.add_argument('--limit', type=int, help='Maximum pinned Skill documents to collect')
     args = parser.parse_args()
@@ -188,7 +189,10 @@ def main():
         query.execute(args, query_parser)
         return
     if args.action in ('normalize', 'collect'):
-        if args.action == 'collect' and args.source == 'gitskills-release':
+        if args.action == 'collect' and args.source == 'sun-releases':
+            from .releases import collect
+            collect()
+        elif args.action == 'collect' and args.source == 'gitskills-release':
             from .gitskills_release import download
             download()
         elif args.action == 'collect' and args.source == 'skill-documents':

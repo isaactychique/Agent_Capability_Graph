@@ -1,0 +1,2 @@
+condition,status,task_success,claim_coverage,selected_tools
+graph_auto_intent,completed,True,1.0,filesystem_list_allowed_directories;filesystem_search_files;git_git_log;filesystem_directory_tree;filesystem_list_directory

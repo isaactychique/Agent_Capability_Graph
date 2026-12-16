@@ -1,0 +1,6 @@
+# Cleaned source keywords, separate from raw declarations in CQ21.
+PREFIX acg: <urn:acg:ontology:>
+PREFIX schema: <https://schema.org/>
+SELECT DISTINCT ?skill ?name ?keyword WHERE {
+  ?skill a acg:AgentSkill ; schema:name ?name ; schema:keywords ?keyword .
+} ORDER BY ?name ?keyword

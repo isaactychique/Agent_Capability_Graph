@@ -1,0 +1,121 @@
+{
+  "status": "imported_with_pending_capabilities",
+  "archive": "reports/history/releases/20261216T191527Z_before_sun_import.zip",
+  "archive_sha256": "a96abc924196e4ca2955a4b2cca811c64cdd424f82de10f6fd015f4a373da66f",
+  "before": {
+    "data/acg.sqlite3": "0f72dd273a7ea6241cdc79bccc004c3499a26b4a1e77adb7864662b8023b5b8c",
+    "data/processed/agent_capability_graph.ttl": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "config/corpus_selection.json": "91cd48a8442e98ec48fda64eab95d7b88a2466fd23a09a77e432b0eeca576b59",
+    "config/capability_mappings.json": "3779382bcc11bcca1f0da7d8b74ef8e3021a5a0c3badd93dfbf6e9c6adcbeefd",
+    "reports/corpus/summary.json": "ad947283a297b4e372d384f143bc159b555ba6f8b6ad5982b893b010472d140d",
+    "reports/database/summary.json": "41467e206568e764452ee5eeb2cce85977e535052ae246028c249cc8e797703f"
+  },
+  "policy": "Enrich existing Skills and add 25 canonical MCP servers with complete observed tool inventories; prior evaluation artifacts remain frozen.",
+  "after": {
+    "database": {
+      "MCPServer": 535,
+      "MCPTool": 501,
+      "AgentSkill": 275
+    },
+    "rdf": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "database": "data/acg.sqlite3",
+      "triples": 51665,
+      "counts": {
+        "MCPServer": 35,
+        "MCPTool": 501,
+        "AgentSkill": 269,
+        "CapabilityAssertion": 719
+      },
+      "additional_skills": 265,
+      "initial_skill_enrichments": 7,
+      "selected_metadata_servers": 27,
+      "metadata_tools": 463,
+      "merged_servers": 2,
+      "merged_tools": 5,
+      "standard_observations_migrated": 591,
+      "skill_scope": "all",
+      "require_skill_capability": true,
+      "skill_candidates": 275,
+      "excluded_skills": 6,
+      "override_provenance": {
+        "status": "recorded",
+        "history_head": "5e0e0b07de6c0ac446290f75302008f6eb6cd7500c0716c97a4a6571271df702",
+        "history_sha256": "88fafc3562c0c9abaf0472ca505ad5e79d70ac6f8c9b721798319b891cd50097",
+        "overrides_sha256": "abb999d3643d05c6c3cc6dde5264288de5b3929e24c52a13db775f9dc5fe5eeb",
+        "historical_authorship": "unknown_unless_explicitly_recorded"
+      },
+      "graph_sha256": "67a64782f63f85f5adaa2b5b3918a052f0e89f40d8a7f50352bf112d5ac91c4b"
+    }
+  },
+  "keyword_import": {
+    "tag": "gitskills-keywords-v1",
+    "release_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-keywords-v1",
+    "archive_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/download/gitskills-keywords-v1/gitskills-keywords-v1.zip",
+    "archive_sha256": "a605f010dcaf094381a6a41a9b7b9e8cb50826095fcdda45a1f96a261a937b0f",
+    "manifest_sha256": "ab0df8ba2b1e53ab07a6b54d00995e8be7c7cf304cd3ba53c725abacccf02e22",
+    "cache": "data/imports/sun_releases/gitskills-keywords-v1/tables",
+    "extracted_assets": [
+      "manifest.json",
+      "SHA256SUMS",
+      "content_keywords.parquet",
+      "input_manifest.json",
+      "keyword_statistics.parquet",
+      "pair_changes.parquet",
+      "rules.json",
+      "summary.json",
+      "tag_declarations.parquet",
+      "transformations.parquet",
+      "validation.json"
+    ],
+    "policy": "Pinned complete ZIP and per-table checksums verified; CSV duplicates remain in the archive. No source instructions or business tools executed.",
+    "matched_skills": 1,
+    "keyword_associations": 8,
+    "unique_keywords": 8,
+    "rule_version": "gitskills-tags-v1",
+    "identity_policy": "Verified repository/path/content match, then exact file_sha; never names."
+  },
+  "mcp_selection_report": "reports/releases/mcp_import.json",
+  "validation": {
+    "structure_shacl": "PASS",
+    "ontology_contract": "PASS",
+    "unclassified_mcp_resources": 471,
+    "canonical_foreign_keys": "PASS",
+    "canonical_integrity": "PASS",
+    "new_tool_parent_and_json_schema_checks": 446,
+    "targeted_tests": {
+      "releases": 3,
+      "unified_graph_regression": 7,
+      "status": "PASS"
+    },
+    "competency_executions": 32,
+    "competency_errors": 0,
+    "nonempty_executions": 27,
+    "cq08_bindings": 185
+  },
+  "evaluation_index": "reports/evaluation/current.json",
+  "expanded_snapshot": "data/evaluation/discovery/snapshot-v3-sun",
+  "evaluation_equivalence": "reports/releases/evaluation_consistency.json",
+  "interpretation": "No new capability assignments, legal validation, runtime tool execution or gold-standard relevance claims. Expanded retrieval rankings are unscored. Existing Skills and source/provenance records are preserved.",
+  "after_hashes": {
+    "/home/dakiotychique17/EURECOM_PROJECT/Agent_Capability_Graph/data/processed/agent_capability_graph.ttl": "67a64782f63f85f5adaa2b5b3918a052f0e89f40d8a7f50352bf112d5ac91c4b",
+    "data/acg.sqlite3": "d0a9dc584859f81219a710c960ae4131d4f2f26bc6f0d2c558d879807a03c485",
+    "reports/queries/competency_coverage.csv": "4ee2cfcdc3ff92a4dd51c1e77485c12dd3bd292defb7ab4c2ec3d05f9e24395e"
+  },
+  "local_implementation_sha256": {
+    "src/acg/releases.py": "b5f9f87c356ca2c8a0744c804b9b25ea4b696cdd90d650a35b5d7c747d8b7b17",
+    "src/acg/database.py": "f84391f143c1a3786f28bb919c97bd84c01914df59a6c752d8373d26f75d1840",
+    "src/acg/build.py": "dc20cd6663e09e523aa7153a0ea478662a807efee1ce97e4cd264d5c8bbab806",
+    "src/acg/rdf/registry.py": "d103a6b8657672aece731b1910ec38cdf28e7e26929958951cc64de5977eadc1",
+    "src/acg/evaluation.py": "50cf1c0a2db433cca947d6bb48133aebcb7b191d4768f4293fdb88ed811ea882",
+    "config/release_integration.json": "56c8822ca5d5da2ad791fd7e2abc7bf7931ad7a94057d1ffa3424d92fb3a3ebb",
+    "ontology/acg.ttl": "2724a16a7dd3324d7d39aab2c85a308dc9db8b48c467493e2ddcf21d8b5dd8a1",
+    "ontology/shapes.ttl": "ea3727960d7935e5907f3863ea83d3be9b667ce29ae633aa1ec85c3d87c5cb6e"
+  },
+  "runtime": {
+    "python": "3.10.12",
+    "duckdb": "1.5.6",
+    "rdflib": "7.6.0",
+    "pyshacl": "0.30.1"
+  }
+}

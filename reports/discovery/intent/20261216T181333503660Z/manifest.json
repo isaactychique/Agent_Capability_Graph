@@ -1,0 +1,57 @@
+{
+  "version": "discovery-intent-v1",
+  "created_at_utc": "2026-12-16T18:13:33.526468+00:00",
+  "snapshot": {
+    "graph": "data/processed/agent_capability_graph.ttl",
+    "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "triples": 43326
+  },
+  "endpoint": "https://llm.tools.eurecom.fr/v1/chat/completions",
+  "model": "glm-5.3-flash",
+  "reasoning_effort": "low",
+  "prompt_sha256": "cdceb237a326dfeefb9517e7dbb3431b91d0b193179aabcb41cc5f27d9bf0b51",
+  "request_sha256": "de55a215ac5773a6cfcdb83cfff107f48d6fd441d882f7631397f39860dd5e28",
+  "selector_sha256": "68134352c00fa3e69d8a3de1a58c8958512263b44947845b3ba3368b6ecac462",
+  "discovery_sha256": "8e04cb150ee1e18dcaa6bab0d5457edbc8cd3fa5442626747c93d11eba4a6165",
+  "eligible_resource_ids": [
+    "urn:acg:data:entity/azure-cosmos-db-py",
+    "urn:acg:data:entity/cloud-databases-onboarding",
+    "urn:acg:data:entity/docx",
+    "urn:acg:data:entity/gcloud",
+    "urn:acg:data:entity/mcp-builder",
+    "urn:acg:data:entity/pdf",
+    "urn:acg:data:entity/retrieving-developer-knowledge",
+    "urn:acg:data:entity/vercel-react-best-practices",
+    "urn:acg:data:entity/vercel-web-design-guidelines",
+    "urn:acg:data:entity/xlsx"
+  ],
+  "eligible_capabilities": 23,
+  "max_selected": 8,
+  "status": "error",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "received"
+    }
+  ],
+  "input_policy": "Original request and resource-kind-filtered graph concepts only; no resource names, expected answers, trajectory, manual intent or relevance judgments.",
+  "scope": "Automatic query intent, technically validated model candidates. Exact quote checks do not approve semantic relevance. No resource execution.",
+  "resolved_model": "glm-5.3-flash",
+  "usage": {
+    "prompt_tokens": 1988,
+    "total_tokens": 2136,
+    "completion_tokens": 148,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 1152
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "response_sha256": "f662c4c41640a7fa8078e21d2bdcd30134c41e194649720fa9284c81ff282566",
+  "error_type": "ValueError",
+  "http_status": null,
+  "validation_error": "Invalid selected capability schema",
+  "elapsed_seconds": 2.192
+}

@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-12-16T19:18:46.949838+00:00",
+  "candidates": 776,
+  "counts": {
+    "MCPTool": 501,
+    "AgentSkill": 275
+  },
+  "without_graph_assertion": 452,
+  "candidate_sha256": "1e13de9a58c0203aa43010f236e3513b43657ccec9a284db259f37b333e98065",
+  "inputs": {
+    "data/processed/agent_capability_graph.ttl": "8633e2bbe9a00dbc7934fd270a74f51b45ca5afff8a5c674c0d59efee2ce1b1c",
+    "data/acg.sqlite3": "d0a9dc584859f81219a710c960ae4131d4f2f26bc6f0d2c558d879807a03c485",
+    "src/acg/evaluation.py": "50cf1c0a2db433cca947d6bb48133aebcb7b191d4768f4293fdb88ed811ea882",
+    "ontology/capabilities_v1.ttl": "80db22c3167058e88eff0f8508770aed219615530d7680f8b2770581b7739423",
+    "config/corpus_selection.json": "91cd48a8442e98ec48fda64eab95d7b88a2466fd23a09a77e432b0eeca576b59",
+    "config/skill_capability_rules.json": "7fa1c8fc33ad00aade702603ff0b24ec19633e38257b6e15074d49d7104398a8",
+    "config/capability_mappings.json": "3779382bcc11bcca1f0da7d8b74ef8e3021a5a0c3badd93dfbf6e9c6adcbeefd",
+    "prompts/capability_extraction_v1.txt": "c5ead7660550b425c9385054d1034b5bcc668c0be70fbd985cb8eb169cef71bf",
+    "src/acg/releases.py": "9572afcef0c084bd7ea30ea907926c979a2c8a06adbc9ccac3b6089750a458e4",
+    "config/release_integration.json": "56c8822ca5d5da2ad791fd7e2abc7bf7931ad7a94057d1ffa3424d92fb3a3ebb",
+    "reports/releases/delivery_keywords.json": "627b6ff94ab19cd64e783974bde97e62da72cc6d5cdc5a3672fd57f7df2faa23",
+    "reports/releases/delivery_mcp.json": "91d2f90bb690249a1c36ffd948a95b7617ef4b6baf3a39f56d3bfbd0199cb773"
+  },
+  "text_policy": "Canonical name plus distinct source descriptions; no bodies.",
+  "graph_policy": "All saved assertions, including unreviewed and body-backed candidates. Enriched-information condition.",
+  "tag_policy": "Source-declared tags; verified Sun normalized keywords replace raw tag strings when a content-identity match exists, otherwise raw declarations remain. No inferred tags."
+}

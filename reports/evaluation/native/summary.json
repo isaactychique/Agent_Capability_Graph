@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-16T17:51:36.148730+00:00",
+  "created_at_utc": "2026-12-16T18:20:06.746091+00:00",
   "sources": {
     "reports/evaluation/native/skillsbench/runs/20261216T131628984230Z": {
       "manifest_sha256": "51238d426a4576c4e2961a5fc6e11c5260d65668921ddccc8e78756ddad9d4a3",
@@ -12,6 +12,22 @@
     "reports/evaluation/native/mcp-atlas/runs/20261216T132606347132Z": {
       "manifest_sha256": "9bd028c276b16a579bbd5dd26c3ce8d9d1deaeb6a6697b7eb0a36693834cd1b9",
       "results_sha256": "6a706a17dc271f9e870042f49d310dfdd0c49724818ebb741f7a9e1ff1997034"
+    },
+    "reports/evaluation/native/mcp-atlas/runs/20261216T181655589192Z": {
+      "manifest_sha256": "5acbd9eaa245760e22125bdb3358f6eaa9b2491db96ac2e1be008872f0598d9a",
+      "results_sha256": "4a76a2fd97c05320686c8dbbf9b0acc391a8816c914ddc569cb4c556d892b756"
+    },
+    "reports/evaluation/native/skillsbench/runs/20261216T181541471027Z": {
+      "manifest_sha256": "7a9333a3a70cb4451014a6729cad508fa5d2ee50378c4770d2c6eb8255e788d4",
+      "results_sha256": "a48a81f97749cdb6a06fa70c09ccec4232fd919041ff4c6d3ad08a28aee43b63"
+    },
+    "reports/evaluation/native/skillsbench/runs/20261216T181331501517Z": {
+      "manifest_sha256": "a6798c8ec525da04290c0d76f40b2da1ed4b4e21811dbbaa92e1fcf38cee024d",
+      "results_sha256": "16b8d947dd20ad30287e0629153f1f31e64f1510518fc8fdfc601a1c166b1bb5"
+    },
+    "reports/evaluation/native/mcp-atlas/runs/20261216T181255785122Z": {
+      "manifest_sha256": "c6d02239da1fb3735b89aa8700223ab706e30d655c825dbc3c3993a356fe0850",
+      "results_sha256": "1833b55443f1c226d15ad8807b13cb60f32adfa8bf06de00f0954550b125d46c"
     }
   },
   "rows": [
@@ -26,6 +42,8 @@
       "observed_reference_tool_coverage": "",
       "provided_resources": 0,
       "prompt_tokens": 9229,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 9229,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/skillsbench/runs/20261216T131628984230Z"
     },
@@ -40,6 +58,8 @@
       "observed_reference_tool_coverage": "",
       "provided_resources": 1,
       "prompt_tokens": 23865,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 23865,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/skillsbench/runs/20261216T131628984230Z"
     },
@@ -54,6 +74,8 @@
       "observed_reference_tool_coverage": "",
       "provided_resources": 0,
       "prompt_tokens": 18377,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 18377,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/skillsbench/runs/20261216T131628984230Z"
     },
@@ -68,6 +90,8 @@
       "observed_reference_tool_coverage": "",
       "provided_resources": 1,
       "prompt_tokens": 38720,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 38720,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/skillsbench/runs/20261216T131628984230Z"
     },
@@ -82,6 +106,8 @@
       "observed_reference_tool_coverage": "",
       "provided_resources": 1,
       "prompt_tokens": 35851,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 35851,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/skillsbench/runs/20261216T131628984230Z"
     },
@@ -96,6 +122,8 @@
       "observed_reference_tool_coverage": "",
       "provided_resources": 1,
       "prompt_tokens": 11314,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 11314,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/skillsbench/runs/20261216T131628984230Z"
     },
@@ -110,6 +138,8 @@
       "observed_reference_tool_coverage": 0.0,
       "provided_resources": 0,
       "prompt_tokens": 102,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 102,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/mcp-atlas/runs/20261216T132324598198Z"
     },
@@ -124,6 +154,8 @@
       "observed_reference_tool_coverage": 0.3333333333333333,
       "provided_resources": 5,
       "prompt_tokens": 10365,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 10365,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/mcp-atlas/runs/20261216T132324598198Z"
     },
@@ -138,6 +170,8 @@
       "observed_reference_tool_coverage": 0.0,
       "provided_resources": 0,
       "prompt_tokens": 102,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 102,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/mcp-atlas/runs/20261216T132324598198Z"
     },
@@ -152,6 +186,8 @@
       "observed_reference_tool_coverage": 1.0,
       "provided_resources": 5,
       "prompt_tokens": 6565,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 6565,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/mcp-atlas/runs/20261216T132324598198Z"
     },
@@ -166,6 +202,8 @@
       "observed_reference_tool_coverage": 0.3333333333333333,
       "provided_resources": 5,
       "prompt_tokens": 8385,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 8385,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/mcp-atlas/runs/20261216T132324598198Z"
     },
@@ -180,6 +218,8 @@
       "observed_reference_tool_coverage": 1.0,
       "provided_resources": 3,
       "prompt_tokens": 5215,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 5215,
       "post_hoc_control": false,
       "run": "reports/evaluation/native/mcp-atlas/runs/20261216T132324598198Z"
     },
@@ -194,8 +234,74 @@
       "observed_reference_tool_coverage": 1.0,
       "provided_resources": 24,
       "prompt_tokens": 18245,
+      "selector_prompt_tokens": 0,
+      "total_prompt_tokens": 18245,
       "post_hoc_control": true,
       "run": "reports/evaluation/native/mcp-atlas/runs/20261216T132606347132Z"
+    },
+    {
+      "framework": "mcp-atlas",
+      "condition": "graph_auto_intent",
+      "status": "completed",
+      "task_success": true,
+      "checks_passed": "",
+      "checks_total": "",
+      "claim_coverage": 1.0,
+      "observed_reference_tool_coverage": 1.0,
+      "provided_resources": 5,
+      "prompt_tokens": 5503,
+      "selector_prompt_tokens": 1943,
+      "total_prompt_tokens": 7446,
+      "post_hoc_control": false,
+      "run": "reports/evaluation/native/mcp-atlas/runs/20261216T181655589192Z"
+    },
+    {
+      "framework": "skillsbench",
+      "condition": "graph_auto_intent",
+      "status": "completed",
+      "task_success": false,
+      "checks_passed": 0,
+      "checks_total": 18,
+      "claim_coverage": "",
+      "observed_reference_tool_coverage": "",
+      "provided_resources": 1,
+      "prompt_tokens": 25784,
+      "selector_prompt_tokens": 2680,
+      "total_prompt_tokens": 28464,
+      "post_hoc_control": false,
+      "run": "reports/evaluation/native/skillsbench/runs/20261216T181541471027Z"
+    },
+    {
+      "framework": "skillsbench",
+      "condition": "graph_auto_intent",
+      "status": "intent_error",
+      "task_success": null,
+      "checks_passed": "",
+      "checks_total": "",
+      "claim_coverage": "",
+      "observed_reference_tool_coverage": "",
+      "provided_resources": 0,
+      "prompt_tokens": "",
+      "selector_prompt_tokens": "",
+      "total_prompt_tokens": "",
+      "post_hoc_control": false,
+      "run": "reports/evaluation/native/skillsbench/runs/20261216T181331501517Z"
+    },
+    {
+      "framework": "mcp-atlas",
+      "condition": "graph_auto_intent",
+      "status": "completed",
+      "task_success": true,
+      "checks_passed": "",
+      "checks_total": "",
+      "claim_coverage": 1.0,
+      "observed_reference_tool_coverage": 1.0,
+      "provided_resources": 5,
+      "prompt_tokens": 6675,
+      "selector_prompt_tokens": 1358,
+      "total_prompt_tokens": 8033,
+      "post_hoc_control": false,
+      "run": "reports/evaluation/native/mcp-atlas/runs/20261216T181255785122Z"
     }
   ],
   "scope": "One adapted task per framework, one trial per condition; not aggregate benchmark accuracy. Full-catalog control was added post hoc."

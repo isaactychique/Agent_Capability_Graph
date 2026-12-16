@@ -1,0 +1,10 @@
+{
+  "selected": [
+    {
+      "capability_id": "urn:acg:metadata:capability/search%2Fweb",
+      "query_quote": "search the Web",
+      "rationale": "The task asks for tools that can search the Web; this capability directly expresses web search."
+    }
+  ],
+  "abstention_reason": ""
+}

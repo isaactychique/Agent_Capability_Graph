@@ -164,7 +164,17 @@ def run(snapshot, embedding_config, conditions=None, max_turns=8):
         'embedding_cosine':[embedding[TASK_ID][c['id']] for c in pool]}
     folder = NATIVE/'mcp-atlas/runs'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     folder.mkdir(parents=True)
-    chosen = conditions or ['none','full_catalog','bm25','declared_tags','graph_manual_intent','embedding_cosine','reference_tools']
+    chosen = conditions or ['none','full_catalog','bm25','declared_tags','graph_manual_intent','graph_auto_intent','embedding_cosine','reference_tools']
+    if not chosen or len(set(chosen)) != len(chosen) or set(chosen)-set(scores)-{'graph_auto_intent','none','full_catalog','reference_tools'}:
+        raise ValueError('Unknown or repeated native condition')
+    automatic_intent = None
+    intent_error = None
+    if 'graph_auto_intent' in chosen:
+        from .intent import native_scores
+        try:
+            scores['graph_auto_intent'], automatic_intent = native_scores(pool, data['prompt'], 'MCPTool')
+        except (ValueError, RuntimeError) as exc:
+            intent_error = str(exc)
     shutil.copyfile(__file__,folder/'runner_source.py')
     shutil.copyfile(Path(__file__).with_name('native_evaluation.py'),folder/'shared_runner_source.py')
     shutil.copyfile(Path(__file__).with_name('evaluation.py'),folder/'baseline_source.py')
@@ -173,7 +183,8 @@ def run(snapshot, embedding_config, conditions=None, max_turns=8):
     save(folder/'manifest.json',dict(framework='mcp-atlas',profile=data,reference_tool_names=recorded_tools,
         snapshot_sha256=snapshot_metadata['candidate_sha256'],mapping=qualified,
         mapping_status='Exact parent/name overlap with live pinned tool interfaces; local source revisions are not asserted identical.',
-        embedding=embedding_metadata,manual_graph_intent=task['action_objects'],top_k=5,max_turns=max_turns,eligible_candidates=len(pool),
+        embedding=embedding_metadata,manual_graph_intent=task['action_objects'],automatic_graph_intent=automatic_intent,
+        automatic_intent_error=intent_error,top_k=5,max_turns=max_turns,eligible_candidates=len(pool),
         implementation_sha256=digest(__file__),conditions=chosen,
         scope='Adapted single native task, local filesystem/git subset; tool pool differs from original ENABLED_TOOLS. Not full Atlas harness, judge or leaderboard.'))
     write_csv(folder/'retrieval_rankings.csv',['method','rank','resource_id','name','score','returned'],[
@@ -182,6 +193,16 @@ def run(snapshot, embedding_config, conditions=None, max_turns=8):
         for rank,(candidate,value) in enumerate(sorted(zip(pool,values),key=lambda row:(-row[1],row[0]['id'])),1)])
     results = []
     for condition in chosen:
+        if condition == 'graph_auto_intent' and intent_error:
+            output = folder/condition
+            output.mkdir()
+            result = dict(condition=condition, selected_tools=[], status='intent_error',
+                          error=intent_error, verification=dict(task_success=None))
+            results.append(result)
+            save(output/'result.json', result)
+            save(folder/'results.json', results)
+            print(f'{condition}: intent_error; task_success=None', flush=True)
+            continue
         if condition in scores:
             ranked = sorted(zip(pool,scores[condition]),key=lambda row:(-row[1],row[0]['id']))
             names = [qualified[c['id']] for c,value in ranked[:5] if value>0]
@@ -219,6 +240,12 @@ def run(snapshot, embedding_config, conditions=None, max_turns=8):
                 result = dict(condition=condition,selected_tools=names,status='completed',actor_status=actor['status'],
                     observed_reference_tool_coverage=len(set(names)&set(recorded_tools))/len(recorded_tools),
                     verification=verify(actor['final'],data),usage=actor['usage'])
+                if condition == 'graph_auto_intent':
+                    result['intent'] = automatic_intent
+                    result['total_usage_including_intent'] = {
+                        name: actor['usage'].get(name, 0)+automatic_intent['usage'].get(name, 0)
+                        for name in set(actor['usage']) | set(automatic_intent['usage'])
+                        if type(actor['usage'].get(name, 0)) is int and type(automatic_intent['usage'].get(name, 0)) is int}
             except Exception as exc:
                 result = dict(condition=condition,selected_tools=names,status='environment_error',error_type=type(exc).__name__,
                     error_code=getattr(exc,'code',None),verification=dict(task_success=None))
@@ -233,6 +260,6 @@ def run(snapshot, embedding_config, conditions=None, max_turns=8):
     write_csv(folder/'summary.csv',['condition','status','task_success','claim_coverage','selected_tools'],
         [dict(condition=r['condition'],status=r['status'],task_success=r['verification']['task_success'],
               claim_coverage=r['verification'].get('claim_coverage'),selected_tools=';'.join(r['selected_tools'])) for r in results])
-    point('mcp-atlas-agent',folder)
+    point('mcp-atlas-automatic-intent' if chosen == ['graph_auto_intent'] else 'mcp-atlas-agent',folder)
     print(f'Adapted MCP-Atlas comparison: {folder}')
     return folder

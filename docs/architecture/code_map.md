@@ -32,6 +32,7 @@ Start with these files in order: `cli.py`, `build.py`, `database.py`,
 | Assemble RDF | `build.py`, `rdf/curated.py`, `rdf/registry.py` | Change graph construction or source projection |
 | Skill documents and declarations | `skill_documents.py`, `skill_metadata.py`, `standard_properties.py` | Inspect source bodies, metadata or direct standard properties |
 | GitSkills release join | `gitskills_release.py` | Import verified release matches |
+| Sun release integration | `releases.py`, `config/release_integration.json` | Verify ZIP/table hashes, join cleaned keywords by content identity, enrich existing server identities and add the bounded 25-server lot with all observed tools |
 | Capability candidates and filtering | `capabilities.py` | Explain associations or exclusion from RDF |
 | Fixed vocabulary | `vocabulary.py` | Load fixed concepts and propose legacy clusters |
 | Explicit-rule history | `override_history.py` | Audit and record legacy/curated rule decisions |
@@ -42,6 +43,7 @@ Start with these files in order: `cli.py`, `build.py`, `database.py`,
 | Discovery evaluation | `evaluation.py` | Freeze candidates, rank with BM25/tags/KG/optional CPU embeddings, score automatic or optional human references, cache public benchmark inventories/model files |
 | Native task pilots | `native_evaluation.py`, `native_mcp.py` | Fetch pinned tasks, build isolated environments, run bounded agents and inspect upstream/deterministic checks |
 | MCP discovery interface | `discovery.py` | List concepts, match recorded capabilities, inspect resource evidence, serve MCP stdio and save a client/server demonstration |
+| Automatic query intent | `intent.py`, `prompts/discovery_intent_v1.txt` | Select existing RDF capability IDs from a request, preserve the model audit and supply the separate native `graph_auto_intent` condition |
 | Source collection/normalization | `ingestion/` | Refresh external data or reproduce Lin's source analysis |
 
 ## Configuration is not all handwritten

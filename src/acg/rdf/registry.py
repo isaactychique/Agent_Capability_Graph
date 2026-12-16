@@ -92,8 +92,18 @@ def build_graph(servers=None, tools=None, skills=None, annotations=None):
         add_value(graph, entity, SCHEMA.description, record.get("description"))
         add_value(graph, entity, ACG.requiredParameter, record.get("required_parameters"))
         add_value(graph, entity, ACG.readOnlyHint, record.get("read_only_hint"))
-        add_value(graph, entity, ACG.inputSchemaDescription, record.get("input_schema"))
+        if record.get('schema_format') != 'JSON Schema':
+            add_value(graph, entity, ACG.inputSchemaDescription, record.get("input_schema"))
         add_value(graph, entity, ACG.schemaFormat, record.get("schema_format"))
+        if record.get('schema_format') == 'JSON Schema':
+            for key, predicate in (('input_schema', ACG.inputSchema), ('output_schema', ACG.outputSchema)):
+                if isinstance(record.get(key), dict):
+                    graph.add((entity, predicate, Literal(json.dumps(record[key], ensure_ascii=False), datatype=RDF.JSON)))
+        hints = record.get('tool_annotations')
+        if isinstance(hints, dict):
+            for name in ('readOnlyHint', 'idempotentHint', 'destructiveHint', 'openWorldHint'):
+                if type(hints.get(name)) is bool:
+                    graph.add((entity, ACG[name], Literal(hints[name])))
         add_value(graph, entity, ACG.toolAnnotation, record.get("tool_annotations"))
         source = add_source(graph, record.get("source_url"), record.get("source_revision"))
         if source:

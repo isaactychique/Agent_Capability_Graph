@@ -1,6 +1,6 @@
 # Collected data sources and project entry points
 
-Updated: 2026-12-03. Links identify the providers; the imports and canonical
+Updated: 2026-12-16. Links identify the providers; the imports and canonical
 SQLite records retain the actual collection URLs, revisions and evidence.
 
 ## Initial collected corpus
@@ -32,7 +32,8 @@ metadata snapshots, not a runtime enumeration of deployed servers.
 The normalized colleague corpus includes 502 distinct server records, 17 tools
 and 272 Skills before merging with the initial source. Full source-level counts
 and quarantine information are in `reports/imports/registry/source_counts.csv`.
-The canonical SQLite store merges to 510 servers, 55 tools and 275 Skills.
+Before the December 16 release expansion, these merged to 510 servers, 55 tools
+and 275 Skills. The canonical store now has 535 servers, 501 tools and 275 Skills.
 Of those, 243 Skills have complete imported documents; 32 secondary-import
 Skills lack a usable pinned direct body. Full GitSkills statistics do not mean
 millions of Skills were imported into the RDF graph.
@@ -42,6 +43,18 @@ Lin's full GitSkills analysis pins dataset revision
 and [the analysis README](../../reports/gitskills/README.md). Large raw and derived
 tables are outside Git. Additional metadata semantics and ontology extensions
 remain a joint review item informed by Lin's field analysis.
+
+## Sun's published release assets
+
+- [GitSkills metadata v1](https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-metadata-v1): four Parquet tables; 151 current Skills matched by verified content identity, 885 field observations, 30 repository records. Skill and repository licenses remain distinct.
+- [GitSkills keywords v1](https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-keywords-v1): cleaned tags plus lexical rules and transformation evidence. Eight keywords join to one current Skill; [integration](gitskills_tags.md).
+- [MCP Registry tools v1](https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/mcp-registry-tools-v1): 80,165 registration records and 399,073 target-associated tool rows. These are not unique ecosystem tools. A bounded lot adds 25 canonical servers / 446 tools; [policy and provenance](mcp_catalog.md).
+
+Archives and extracted Parquet caches are ignored under `data/imports/sun_releases/`;
+SHA-256 manifests and selected-row reports live under `reports/releases/`. These
+are source caches feeding one canonical SQLite/RDF pipeline, not extra working
+databases. The full million-content GitSkills corpus is not imported as millions
+of graph Skills.
 
 ## Project links
 

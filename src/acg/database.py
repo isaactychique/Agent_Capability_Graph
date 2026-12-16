@@ -170,6 +170,10 @@ def synchronize(refresh=False):
         return [r for r in rows(NORMALIZED/file) if r.get('disposition') == 'accepted']
     servers=accepted('mcp_servers.jsonl'); tools=accepted('mcp_tools.jsonl'); skills=accepted('agent_skills.jsonl')
     selection = load_selection(skills, manifest['agent_skills'], refresh)
+    from .releases import mcp_records
+    added_servers, added_tools, release_info = mcp_records(servers, tools, curated, manifest, selection)
+    servers += added_servers
+    tools += added_tools
     entities, mapping, bases = reconcile(curated, servers, tools, skills, manifest, selection)
     expected_skills = (sum(r['kind']=='AgentSkill' for r in entities.values())
                        if selection.get('skill_scope') == 'all' else
@@ -208,7 +212,11 @@ def synchronize(refresh=False):
             import_metadata(db)
             from .gitskills_release import import_release
             import_release(db)
+            from .releases import import_keywords
+            import_keywords(db)
             metadata={'schema_version':4,'collected_at':imported.get('collected_at'),'manifest':manifest,'selection':selection,'curated_collection_metadata':imported.get('collection_metadata',imported.get('repositories',{}))}
+            if release_info:
+                metadata['sun_mcp_release'] = release_info
             db.executemany('INSERT INTO metadata VALUES(?,?)',[(k,encode(v)) for k,v in metadata.items()])
             if db.execute('PRAGMA foreign_key_check').fetchall():raise ValueError('Broken canonical foreign keys')
             if db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('SQLite integrity check failed')
@@ -262,6 +270,11 @@ def export_store_report():
         release=db.execute("SELECT value_json FROM metadata WHERE key='gitskills_release'").fetchone()
         if release:
             info=json.loads(release[0]);summary['release_enrichment']={k:v for k,v in info.items() if k not in ('decisions','release_manifest')}
+        for key in ('sun_keywords','sun_mcp_release'):
+            row=db.execute('SELECT value_json FROM metadata WHERE key=?',(key,)).fetchone()
+            if row:
+                info=json.loads(row[0])
+                summary[key]={k:v for k,v in info.items() if k not in ('selected','extracted_assets')}
         with (folder/'entities.csv').open('w',newline='',encoding='utf-8') as output:
             writer=csv.writer(output,lineterminator='\n');writer.writerow(['canonical_id','kind','name','parent_id','in_sample'])
             writer.writerows(db.execute('SELECT * FROM entity ORDER BY kind,canonical_id'))

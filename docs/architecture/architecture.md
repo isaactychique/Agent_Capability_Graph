@@ -10,6 +10,7 @@ flowchart LR
   C[Curated snapshots] --> I[Import and reconcile]
   R[Registry snapshots] --> I
   P[Verified GitSkills release matches] --> I
+  S[Verified Sun MCP and keyword releases] --> I
   I --> D[(Canonical SQLite)]
   D --> B[RDF build and capability annotation]
   L[Saved validated LLM results] --> B
@@ -17,6 +18,9 @@ flowchart LR
   B --> G[One query RDF graph]
   G --> Q[SPARQL / SHACL / viewer]
   G --> API[MCP capability discovery]
+  REQ[User request] --> INT[LLM intent: existing graph concepts only]
+  G --> INT
+  INT --> API
   API --> CLIENT[MCP client: recorded resources and evidence]
   D --> E[Frozen evaluation candidates]
   G --> E
@@ -31,10 +35,16 @@ flowchart LR
 - `data/processed/agent_capability_graph.ttl`: selected discovery projection.
 - `reports/`: outputs and preserved evidence; not parallel working databases.
 
-SQLite currently holds 510 servers, 55 tools and 275 Skills. The query projection
-retains 10 servers, 55 tools and 269 Skills. The six remaining Skills stay in
+SQLite currently holds 535 servers, 501 tools and 275 Skills. The query projection
+retains 35 servers, 501 tools and 269 Skills. The six remaining Skills stay in
 SQLite and in the evaluation candidate pool. Current counts and hashes are
 maintained in `reports/corpus/summary.json`, not inferred from upstream statistics.
+
+The December 16 release expansion adds 25 canonical servers and all 446 selected
+tools/list declarations. Their capabilities remain unclassified; 719 assertions
+still cover the previously annotated resources. Structural validity and annotation
+coverage are separate. Normalized source keywords use `schema:keywords`, with
+metadata observations linking them to the rule version and verified release.
 
 ## Canonical identities
 
@@ -127,10 +137,20 @@ Native commands/results: [execution guide](../evaluation/native_workflow.md).
 
 `pipeline.py discover` delegates to `discovery.py`. A catalogue loads one Turtle
 snapshot into RDFLib, fingerprints the same bytes and indexes capability
-assertions. Local JSON commands and the three MCP tools share that catalogue.
+assertions. Local JSON commands and the four MCP tools share that catalogue.
 Matching uses an exact recorded concept, with canonical-ID ordering and an
 explicit result limit; it does not infer a hierarchy or generate natural-language
 SPARQL. A stdio server retains its snapshot until restarted.
+
+The optional `search_resources` tool delegates to `intent.py` and the versioned
+`prompts/discovery_intent_v1.txt`. It sends the request and available concept
+descriptions to the configured LLM, validates selected IDs and exact request
+quotations, then unions recorded matches. Ranking counts distinct selected
+concepts with canonical-ID ties. Source/graph/prompt hashes, raw responses and
+token usage are saved under `reports/discovery/intent/`. This query-time operation
+does not modify capability annotations. It can abstain; errors do not imply that
+the corpus contains no relevant resource. Native adapters expose the separate
+`graph_auto_intent` condition alongside manual intent and other retrieval methods.
 
 The official SDK is an optional dependency installed through
 `requirements-mcp.txt` in the same `.venv`. `discover demo` launches an actual

@@ -1,5 +1,7 @@
 > Corpus update (December 3, 2026): all 275 canonical Skills are now selected.
-> Only servers with recorded tools enter the RDF (currently 10 servers / 55 tools).
+> Only servers with recorded tools enter the RDF. The December 16 Sun expansion
+> now contains 35 servers / 501 tools; the older counts below describe the initial
+> metadata-release integration. Current evidence: `reports/releases/integration.json`.
 > Previous 110-Skill counts below describe the earlier snapshot. See
 > [corpus policy](../architecture/corpus_policy.md).
 
@@ -125,7 +127,7 @@ It does not establish legal validity, semantic capability accuracy or execution.
 ```
 
 Reports: `reports/gitskills_import/summary.json` and `matching.csv`. The summary
-includes individual matching decisions. The current RDF has **19,130 triples**,
+includes individual matching decisions. The initial integration RDF had **19,130 triples**,
 with the same 10 servers, 55 tools, 110 Skills and 227 capability assertions.
 Additional metadata and repository nodes do not invent new capability assertions.
 See [release data guide](gitskills.md) for all columns and encodings.

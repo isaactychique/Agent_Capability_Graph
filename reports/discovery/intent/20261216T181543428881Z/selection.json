@@ -1,0 +1,15 @@
+{
+  "selected": [
+    {
+      "capability_id": "urn:acg:metadata:capability/process%2FWord%20document",
+      "query_quote": "Follow the Word template (`offer_letter_template.docx`) with placeholders",
+      "rationale": "Filling placeholders in a Word template and saving the result as a .docx requires Word document processing."
+    },
+    {
+      "capability_id": "urn:acg:vocabulary:v1:document-processing",
+      "query_quote": "fill in the placeholders in the template and save the result to `/root/offer_letter_filled.docx`",
+      "rationale": "The broader document-processing concept covers reading the template, transforming content (including conditional section handling) and creating the output document."
+    }
+  ],
+  "abstention_reason": ""
+}

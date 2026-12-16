@@ -32,7 +32,7 @@ def save(path, value):
 
 def write_csv(path, fields, rows):
     with path.open('w', newline='', encoding='utf-8') as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
@@ -66,7 +66,7 @@ def prepare(output):
                     continue
                 value = json.loads(raw)
                 tag_evidence.append(dict(field=field, raw=value, source=url, basis='skill_metadata'))
-                # Preserve comma-containing declarations until Lin's cleaning rules arrive.
+                # Preserve raw declarations; verified cleaned keywords can replace them below.
                 for item in value if isinstance(value, list) else [value]:
                     if isinstance(item, str) and item.strip():
                         tags.add(item)
@@ -81,6 +81,13 @@ def prepare(output):
                 for item in value if isinstance(value, list) else [value]:
                     if isinstance(item, str) and item.strip():
                         tags.add(item)
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='release_keyword'").fetchone():
+                cleaned = db.execute('SELECT keyword,file_sha,scopes_json,rule_version FROM release_keyword WHERE entity_id=? ORDER BY keyword,file_sha', (eid,)).fetchall()
+                if cleaned:
+                    tags = {row[0] for row in cleaned}
+                    tag_evidence.extend(dict(field='normalized_keyword', raw=keyword, file_sha=blob,
+                        scopes=json.loads(scopes), rule_version=version, basis='sun_keyword_release')
+                        for keyword,blob,scopes,version in cleaned)
             caps = {}
             for claim in graph.objects(URIRef(eid), ACG.hasCapabilityAssertion):
                 for cap in graph.objects(claim, ACG.assertedCapability):
@@ -95,6 +102,8 @@ def prepare(output):
     tracked = [GRAPH, DATABASE, Path(__file__), ROOT/'ontology/capabilities_v1.ttl',
                ROOT/'config/corpus_selection.json', ROOT/'config/skill_capability_rules.json',
                ROOT/'config/capability_mappings.json', ROOT/'prompts/capability_extraction_v1.txt']
+    tracked += [p for p in (ROOT/'src/acg/releases.py', ROOT/'config/release_integration.json',
+                REPORTS/'releases/delivery_keywords.json', REPORTS/'releases/delivery_mcp.json') if p.exists()]
     save(output / 'manifest.json', dict(created_at=datetime.now(timezone.utc).isoformat(),
         candidates=len(candidates), counts=dict(Counter(c['kind'] for c in candidates)),
         without_graph_assertion=sum(not c['capabilities'] for c in candidates),
@@ -102,7 +111,7 @@ def prepare(output):
         inputs={str(p.relative_to(ROOT)): digest(p) for p in tracked},
         text_policy='Canonical name plus distinct source descriptions; no bodies.',
         graph_policy='All saved assertions, including unreviewed and body-backed candidates. Enriched-information condition.',
-        tag_policy='Declared tags, Unicode tokenization; no comma cleaning or inferred tags.'))
+        tag_policy='Source-declared tags; verified Sun normalized keywords replace raw tag strings when a content-identity match exists, otherwise raw declarations remain. No inferred tags.'))
     print(f'Frozen {len(candidates)} candidates in {output}')
 
 

@@ -60,6 +60,7 @@ hashes, source revisions, image ID, retrieval settings and context presentation.
 | --- | --- |
 | `none` | Terminal and task libraries; no Skill context |
 | `bm25` / `declared_tags` / `graph_manual_intent` / `embedding_cosine` | Top-one eligible Skill with positive score; an empty ranking supplies no Skill |
+| `graph_auto_intent` | The original task is mapped to existing capabilities by the LLM, then the top-one exact-match Skill is supplied |
 | `upstream_skill` | SkillsBench's own task-specific bundled docx instructions, as a positive resource control |
 
 Selected `SKILL.md` text is supplied as user task context and the complete package
@@ -99,10 +100,13 @@ are identical to the native runtime version. Live schemas and source hashes are
 recorded. The local-only pool differs from the original `ENABLED_TOOLS` distractor
 set; it is an adapted pilot scope.
 
-The four rankers select at most five tools. `none` is a no-tool control;
+The original four rankers and the additional `graph_auto_intent` condition select
+at most five tools. `none` is a no-tool control;
 `reference_tools` supplies the published trajectory's tools as a resource control.
 That trajectory is one recorded solution path, not an exhaustive relevance label
 set. KG intent is manually specified as directory listing and Git-history reading.
+That manual decomposition is used only by `graph_manual_intent`; automatic intent
+receives the original prompt and available concepts from the eligible pool.
 
 An output-format instruction requests JSON with `commit` and ISO-8601 `date`.
 The checker compares the commit and the timezone-normalized timestamp against
@@ -160,3 +164,73 @@ control in `mcp-atlas/runs/20261216T132606347132Z/` also succeeded. KG supplied
 five tool schemas versus 24 for the full catalog; observed prompt-token totals
 were 6,565 versus 18,245 in these individual runs. This is an observation, not
 a general cost or superiority claim, and the KG received a manual task intent.
+
+## 4. Automatic-intent development condition
+
+```bash
+# Explicit live selector + bounded actor; no manual annotation campaign:
+.venv/bin/python pipeline.py evaluate native-run --framework mcp-atlas --condition graph_auto_intent --max-turns 8
+.venv/bin/python pipeline.py evaluate native-run --framework skillsbench --condition graph_auto_intent --max-turns 8
+.venv/bin/python pipeline.py evaluate native-status
+```
+
+Future default matrices include `graph_auto_intent` as a separate condition.
+The selector receives only the original task and concepts recorded on the native
+eligible resources. Frozen candidate capability IDs must match the loaded graph;
+stale associations are rejected. No expected values, recorded trajectory, manual
+decomposition or relevance labels enter the selector. Known benchmark tasks
+already informed development; this is not a held-out evaluation or a guarantee
+against possible upstream model training exposure.
+
+The [MCP guide](../demos/mcp_discovery.md#5-natural-language-discovery-implemented-workflow)
+details the intent contract and audit artifacts. Retrieval ranks by the number
+of distinct selected concepts, with canonical-ID ties. It is a union ranking,
+not an AND constraint or an automatic coverage planner. The native adapters
+continue to execute selected resources directly; they reuse the same selector
+and matching policy as MCP search, without routing the benchmark through the
+discovery stdio server. The separate Web demo exercises that protocol path.
+
+`current.json` keeps `*-automatic-intent` pointers separate from the original
+actor matrices. Result JSON records `intent.usage`, actor `usage`, and
+`total_usage_including_intent`; the consolidated CSV distinguishes selector,
+actor and total prompt tokens. Compare total usage, not actor-only totals, when
+discussing the automatic method. Selector latency and retries are recorded in
+its audit. A selector schema/provider failure is `intent_error` with
+`task_success=null`; an abstention is a valid empty selection, followed by a
+bounded actor condition. Neither changes RDF candidate status.
+
+The first automatic MCP run selected filesystem search, directory listing and
+Git-history reading, supplied five interfaces and passed both task checks.
+Actor prompt tokens were 6,675, plus 1,358 for intent selection (8,033 total).
+The first SkillsBench intent response copied catalogue fields into the selection
+instead of supplying the required query quotes/rationales; it was rejected before
+actor execution. Its raw response and error manifest remain available. Contract
+v1.1 forces one `record_intent` call with a catalogue-enumerated schema and still
+validates it locally. Earlier successful free-JSON calls retain their v1 hashes.
+No invalid response is silently repaired or treated as a failed task.
+
+Current v1.1 outcomes (December 16):
+
+| Framework | Retrieval and actor outcome | Selector / actor / total prompt tokens |
+| --- | --- | --- |
+| MCP-Atlas | Five tools supplied; both commit/date checks pass | 1,943 / 5,503 / 7,446 |
+| SkillsBench | Local `docx` selected; eight-turn limit, no final output DOCX | 2,680 / 25,784 / 28,464 |
+
+The current MCP run is
+`mcp-atlas/runs/20261216T181655589192Z/`; the Word run is
+`skillsbench/runs/20261216T181541471027Z/`, both under
+`reports/evaluation/native/`. The Word actor attempted the Skill's helper script,
+which required unavailable `defusedxml`; installation failed in the intentionally
+offline container. It then pursued a standard-library alternative but never
+saved the required final artifact before the budget expired. The fresh verifier
+reports 18 setup errors because the document is missing, not 18 incorrect
+placeholder values. Selecting a relevant package is not sufficient for execution.
+Its dependency/runtime gap is separate from the earlier invalid selector schema.
+
+The original v1 MCP success and schema-rejected Word attempt remain indexed as
+`mcp-atlas-automatic-intent-v1` and `skillsbench-automatic-intent-schema-error`.
+They are development history, not independent trials of the current contract.
+The rejected attempt's provider usage remains in its selector audit; a blank
+cost in the consolidated table means unavailable there, not a free model call.
+No image/dependency change was introduced merely to make the new condition pass;
+future dependency provisioning must be versioned and applied across conditions.

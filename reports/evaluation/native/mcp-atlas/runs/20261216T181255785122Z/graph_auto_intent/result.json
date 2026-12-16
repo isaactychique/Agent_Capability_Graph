@@ -1,0 +1,74 @@
+{
+  "condition": "graph_auto_intent",
+  "selected_tools": [
+    "filesystem_list_allowed_directories",
+    "filesystem_search_files",
+    "git_git_log",
+    "filesystem_directory_tree",
+    "filesystem_list_directory"
+  ],
+  "status": "completed",
+  "actor_status": "finished",
+  "observed_reference_tool_coverage": 1.0,
+  "verification": {
+    "checks": {
+      "commit": true,
+      "date": true
+    },
+    "claim_coverage": 1.0,
+    "task_success": true
+  },
+  "usage": {
+    "prompt_tokens": 6675,
+    "total_tokens": 6846,
+    "completion_tokens": 171
+  },
+  "intent": {
+    "audit_path": "reports/discovery/intent/20261216T181258198718Z",
+    "manifest_sha256": "f659c24e0e780e0eb0824ae27048585cdfd46442403fd51e9c9d5491a9ae8b88",
+    "snapshot": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+      "triples": 43326
+    },
+    "selection": {
+      "selected": [
+        {
+          "capability_id": "urn:acg:metadata:capability/search%2Ffilesystem%20entry",
+          "query_quote": "look for it",
+          "rationale": "Locate the snake game repository in the computer files."
+        },
+        {
+          "capability_id": "urn:acg:metadata:capability/list%2Fdirectory",
+          "query_quote": "in my computer files",
+          "rationale": "Browse directories to find the repository location."
+        },
+        {
+          "capability_id": "urn:acg:metadata:capability/read%2Fgit%20history",
+          "query_quote": "when was the initial commit done",
+          "rationale": "Reading git history reveals the date of the initial commit."
+        }
+      ],
+      "abstention_reason": ""
+    },
+    "usage": {
+      "prompt_tokens": 1358,
+      "total_tokens": 1513,
+      "completion_tokens": 155,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 1152
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "model": "glm-5.3-flash",
+    "policy": "Original task text only, restricted to concepts recorded on the native eligible pool. Development task, not held-out."
+  },
+  "total_usage_including_intent": {
+    "total_tokens": 8359,
+    "prompt_tokens": 8033,
+    "completion_tokens": 326
+  }
+}

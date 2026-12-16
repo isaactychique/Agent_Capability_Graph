@@ -1,0 +1,118 @@
+{
+  "snapshot": "/home/dakiotychique17/EURECOM_PROJECT/Agent_Capability_Graph/data/evaluation/discovery/snapshot-v3-sun",
+  "snapshot_manifest_sha256": "baa0d05675567ea95206c974cd3ab69a32d5f26e3e5770f8ef029f396bf4436d",
+  "candidate_sha256": "1e13de9a58c0203aa43010f236e3513b43657ccec9a284db259f37b333e98065",
+  "tasks_sha256": "4f46fbb7b9576b2beb0e8b1a4e98f84c8a1b304c5745960a1c74f25128fd276a",
+  "rankings_sha256": "a318500113de53a7d01ea1b12b2aec58a5e34f4612570148e497fe9740f58b00",
+  "implementation_sha256": "50cf1c0a2db433cca947d6bb48133aebcb7b191d4768f4293fdb88ed811ea882",
+  "tasks": 12,
+  "methods": [
+    "bm25",
+    "declared_tags",
+    "graph_manual_intent",
+    "embedding_cosine"
+  ],
+  "embedding": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "backend": "onnxruntime",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "runtime": {
+      "numpy": "2.2.6",
+      "onnxruntime": "1.23.2",
+      "tokenizers": "0.23.3"
+    },
+    "configuration": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "backend": "onnxruntime",
+      "model_file": "onnx/model.onnx",
+      "artifacts": [
+        "onnx/model.onnx",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "config.json",
+        "sentence_bert_config.json",
+        "1_Pooling/config.json",
+        "modules.json",
+        "README.md"
+      ],
+      "cache_root": "data/models/embeddings",
+      "max_length": 256,
+      "dimensions": 384,
+      "pooling": "attention_mask_mean",
+      "normalize": true,
+      "output_name": "last_hidden_state",
+      "pad_token": "[PAD]",
+      "batch_size": 16,
+      "cpu_threads": 2,
+      "minimum_cosine": 0.0,
+      "model_card": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+      "license_declaration": "apache-2.0",
+      "selected_on": "2026-12-16",
+      "selection_reason": "Small English sentence encoder for a CPU retrieval baseline over names and descriptions; selected before inspecting its relevance scores. No task-specific fine-tuning."
+    },
+    "configuration_sha256": "ea0f2ce26fa5c6b9ca395d46455ad557fa3e6ea3111231099de9503c041ff4b2",
+    "model_manifest": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "fetched_at": "2026-12-16T12:28:09.189923+00:00",
+      "artifacts": {
+        "onnx/model.onnx": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model.onnx?download=true",
+          "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+          "bytes": 90405214
+        },
+        "tokenizer.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json?download=true",
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+          "bytes": 466247
+        },
+        "tokenizer_config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json?download=true",
+          "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+          "bytes": 350
+        },
+        "config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json?download=true",
+          "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+          "bytes": 612
+        },
+        "sentence_bert_config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json?download=true",
+          "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+          "bytes": 53
+        },
+        "1_Pooling/config.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json?download=true",
+          "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+          "bytes": 190
+        },
+        "modules.json": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json?download=true",
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+          "bytes": 349
+        },
+        "README.md": {
+          "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md?download=true",
+          "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+          "bytes": 10502
+        }
+      },
+      "license_declaration": "apache-2.0",
+      "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+    },
+    "cache_fingerprint": "951dd17fdacd9a1f91da5fc1a3ee5dda71705d61e24afb2a26ad32eba1841e8f",
+    "cache_hit": false,
+    "vector_cache_sha256": "d4b8bb9a126b786cf0b14e83f37118a7916eef11a789ed7b12c7092c0c171707",
+    "encoding_or_cache_seconds": 47.22607806800079,
+    "text_policy": "Canonical name plus source descriptions, identical to BM25 input; truncate at max_length including special tokens.",
+    "candidate_texts_truncated": 79,
+    "query_texts_truncated": 0,
+    "task_text_sha256": "c6aec0deb89898ce96cf86458240c01719ded0d668791ec5ac821ad7553f7f82"
+  },
+  "judgment_status": "pending; no semantic metrics computed",
+  "comparison": "BM25 common-text versus enriched graph with manual intent; not a controlled same-information study"
+}

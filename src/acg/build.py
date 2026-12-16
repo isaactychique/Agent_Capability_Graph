@@ -71,6 +71,8 @@ def build(refresh=False):
         project(graph, db)
         from .gitskills_release import project as project_release
         project_release(graph, db)
+        from .releases import project_keywords
+        project_keywords(graph, db)
     from .standard_properties import migrate_standard_properties
     migrated_standard = migrate_standard_properties(graph)
     generate_mappings()

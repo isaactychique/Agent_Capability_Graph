@@ -14,19 +14,27 @@ For presentation: [meeting brief](docs/demos/meeting_brief.md),
 [latest weekly report](docs/seventh_progress_report.pdf)
 ([LaTeX](docs/seventh_progress_report.tex)). Full [documentation index](docs/README.md).
 
-## Current snapshot — December 10, 2026
+## Current snapshot — December 16, 2026
 
 | Resource | Canonical SQLite | Query RDF |
 | --- | ---: | ---: |
-| MCP servers | 510 | 10 |
-| MCP tools | 55 | 55 |
+| MCP servers | 535 | 35 |
+| MCP tools | 501 | 501 |
 | Agent Skills | 275 | 269 |
 
-The graph has **43,326 triples**, **173 capability concepts** and **719 candidate
+The graph has **51,665 triples**, **173 capability concepts** and **719 candidate
 assertions**. No assertion is human-reviewed. Six Skills lack a supported mapping
 and stay in SQLite. Servers enter RDF only when recorded tools are available.
 The 20-concept fixed SKOS vocabulary remains a draft; detailed legacy tasks also
 remain in the graph. Exact counts/hash: [corpus summary](reports/corpus/summary.json).
+
+Sun's [versioned releases](https://github.com/isaactychique/Agent_Capability_Graph/releases)
+now feed the pipeline: 25 additional servers and all 446 eligible observed tool
+declarations were imported with parent associations and source records. Those
+new tools have descriptions/schemas but **no capability annotations yet**.
+Structural SHACL passes; coverage reports 471 unclassified resources (446 tools
+and 25 servers). Eight cleaned keywords match one of the existing Skills through
+verified content identity. [Integration evidence](reports/releases/integration.json).
 
 ## Setup
 
@@ -55,13 +63,15 @@ Run from the repository root:
 .venv/bin/python pipeline.py query cq06_assertion_evidence.rq --name pdf
 
 # Rebuild from the existing database and run SHACL:
-.venv/bin/python pipeline.py run --strict
+.venv/bin/python pipeline.py run
 .venv/bin/python pipeline.py competency-questions
 .venv/bin/python pipeline.py ontology-check
 ```
 
 After changing source snapshots or selection policy: run `pipeline.py import`
 first. Follow the [workflow](docs/architecture/workflow.md) for controlled refreshes.
+`--strict` remains an optional coverage gate and currently fails for the new,
+unclassified MCP tools/servers; this is separate from structural validity.
 
 ## Where to work
 
@@ -86,6 +96,8 @@ extra runtime implementations. Collectors stay under `src/acg/ingestion/`.
 ```bash
 # Existing frozen 275-Skill / 55-tool snapshot; no network call:
 .venv/bin/python pipeline.py evaluate run --task-id dev-tool-web
+# Expanded Sun snapshot: 275 Skills / 501 tools, separate from old references:
+.venv/bin/python pipeline.py evaluate run --snapshot data/evaluation/discovery/snapshot-v3-sun --with-embeddings
 # Offline viewer:
 .venv/bin/python pipeline.py visualize
 .venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory reports/visualization
@@ -122,9 +134,22 @@ runtime versions and truncation counts. See the [evaluation workflow](docs/evalu
 .venv/bin/python pipeline.py discover demo
 ```
 
-The server exposes `list_capabilities`, `find_by_capability` and `get_resource`
+The server exposes `list_capabilities`, `find_by_capability`, `get_resource` and
+`search_resources`
 over stdio. Responses carry evidence, candidate status and the RDF fingerprint;
 selected resources are not executed. See the [MCP guide](docs/demos/mcp_discovery.md).
+
+Natural-language discovery now selects capability IDs automatically from the
+loaded graph, using the configured EURECOM model and preserving its complete audit:
+
+```bash
+.venv/bin/python pipeline.py discover search --text 'Which tools can search the Web?' --kind MCPTool --top-k 5
+```
+
+This command explicitly contacts the model. The saved
+[MCP exchange](reports/discovery/automatic_web_demo.json) returns `brave_web_search`
+and an overbroad `fetch` match, illustrating an automatic-intent false positive.
+Intent selection does not generate new concepts or approve candidate assertions.
 The first 55-tool relevance draft is in
 [`judgments.proposed.csv`](data/evaluation/discovery/reviews/web-v1/judgments.proposed.csv).
 Its suggestions are assistant-authored; human grades remain blank.
@@ -152,6 +177,12 @@ pass. SkillsBench's bundled Skill passes 18 checks; local selections do not full
 pass under the eight-turn budget. On the MCP-Atlas example, KG with manual intent,
 the reference tools and the full local catalog succeed. Each is one task/trial,
 not evidence of general retrieval superiority. Human annotation is not required.
+The separate `graph_auto_intent` condition now selects concepts from the original
+request, without the manual intent or expected answers. Its MCP-Atlas pilot also
+passes both checks; see the execution guide for token accounting and scope.
+On SkillsBench it selects local `docx`, but the actor reaches its budget without
+producing the final file; the trace identifies a missing helper dependency in
+the offline runtime. Retrieval and execution outcomes remain separate.
 
 ## Interpretation boundaries
 

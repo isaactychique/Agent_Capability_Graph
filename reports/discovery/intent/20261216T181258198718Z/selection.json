@@ -1,0 +1,20 @@
+{
+  "selected": [
+    {
+      "capability_id": "urn:acg:metadata:capability/search%2Ffilesystem%20entry",
+      "query_quote": "look for it",
+      "rationale": "Locate the snake game repository in the computer files."
+    },
+    {
+      "capability_id": "urn:acg:metadata:capability/list%2Fdirectory",
+      "query_quote": "in my computer files",
+      "rationale": "Browse directories to find the repository location."
+    },
+    {
+      "capability_id": "urn:acg:metadata:capability/read%2Fgit%20history",
+      "query_quote": "when was the initial commit done",
+      "rationale": "Reading git history reveals the date of the initial commit."
+    }
+  ],
+  "abstention_reason": ""
+}

@@ -3,7 +3,44 @@
 This module turns an existing Registry snapshot into reusable tables and collects
 live tool **declarations**, without executing business tools. A Registry entry is
 not a verified capability, and a missing tool observation is not proof of no tools.
-This delivery is separate from the canonical SQLite/RDF import pipeline.
+The standalone collection/export delivery remains separate from graph building.
+Since December 16, `src/acg/releases.py` consumes its published release into the
+canonical pipeline without recontacting the observed servers.
+
+## Canonical integration — December 16
+
+The `mcp-registry-tools-v1` ZIP is pinned by SHA-256, with per-table verification.
+`pipeline.py collect --source sun-releases` downloads/verifies it and synchronizes
+the canonical database; `pipeline.py import` reuses the cache offline.
+`config/release_integration.json` selects up to 25 additional canonical servers.
+
+Eligibility requires an active/latest registration, at least one complete
+successful tools/list observation, and valid named tools with descriptions,
+object input schemas and no collector malformed-field flags. Tools from failed
+or partial observations are not silently included. Other targets/statuses remain
+available in the source cache. The unit is a successful observed view, not all
+possible authenticated tool inventories or verified Registry software versions.
+
+Compatible selected-server identities are enriched first. Additional registrations
+are ordered by SHA-256 of their names, independent of benchmark task text. The
+lot contains 25 additional canonical servers and 446 tool declarations; no reliable
+existing-server match was found in this delivery. Repository-only/name-only
+cross-source guessing is not introduced. Existing identity rules require an
+explicit alias, repository/package evidence or compatible repository/name.
+Tools deduplicate by canonical parent and exact tool name; differing observations
+remain source records, including target/attempt/page indices and raw JSON.
+
+The graph now has 35 servers and 501 tools. Machine-readable input/output schemas
+use `acg:inputSchema` / `acg:outputSchema` with `rdf:JSON`; legacy Zod/prose remains
+in `acg:inputSchemaDescription`. Declared Boolean tool annotations are retained.
+This import does not assign capabilities: all 446 new tools and their 25 servers
+remain unclassified. Structure SHACL passes; coverage therefore fails. Keyword
+retrieval can use their descriptions, but capability discovery cannot yet use
+them. No business tool was called or server package installed by the import.
+
+Reports: `reports/releases/mcp_import.json`, `delivery_mcp.json`, and
+`integration.json`. The recovery ZIP recorded there preserves the previous graph
+and SQLite. Old retrieval/native evaluations remain historical artifacts.
 
 ## Source scope and time
 
@@ -28,19 +65,20 @@ A live server's reported software version is preserved in the handshake but is
 
 ## Setup and stable entry point
 
-Use a separate environment for the collector dependencies (these are client
-libraries, not installation of Registry-listed server packages):
+The main release importer uses the existing project `.venv` and DuckDB; it does
+not need collector execution. For reproducing the standalone collector, its
+client-library requirements are separate from Registry-listed server packages.
+Use the same project environment with a compatible interpreter:
 
 ```bash
-python -m venv .venv-mcp
-.venv-mcp/bin/pip install -r src/acg/mcp_catalog/requirements.txt
-PYTHONPATH=src .venv-mcp/bin/python -m acg.mcp_catalog --help
+.venv/bin/pip install -r src/acg/mcp_catalog/requirements.txt
+PYTHONPATH=src .venv/bin/python -m acg.mcp_catalog --help
 ```
 
 Normalize the **existing** raw pages, `summary.json` and `openapi.json`:
 
 ```bash
-PYTHONPATH=src .venv-mcp/bin/python -m acg.mcp_catalog normalize \
+PYTHONPATH=src .venv/bin/python -m acg.mcp_catalog normalize \
   --snapshot /path/to/registry-snapshot --output /path/to/new-run
 ```
 
@@ -51,9 +89,9 @@ associations. No Registry API call is made by this command.
 Collect public remotes, optionally limiting a pilot to N unobserved connections:
 
 ```bash
-PYTHONPATH=src .venv-mcp/bin/python -m acg.mcp_catalog collect \
+PYTHONPATH=src .venv/bin/python -m acg.mcp_catalog collect \
   --run /path/to/run --limit 100 --concurrency 16 --timeout 25 --attempts 1
-PYTHONPATH=src .venv-mcp/bin/python -m acg.mcp_catalog collect \
+PYTHONPATH=src .venv/bin/python -m acg.mcp_catalog collect \
   --run /path/to/run --concurrency 32 --timeout 30 --attempts 2
 ```
 
@@ -61,7 +99,7 @@ The second command skips all existing observations by default. To retry selected
 result classes explicitly:
 
 ```bash
-PYTHONPATH=src .venv-mcp/bin/python -m acg.mcp_catalog collect \
+PYTHONPATH=src .venv/bin/python -m acg.mcp_catalog collect \
   --run /path/to/run --retry-status failed --retry-status partial \
   --concurrency 16 --timeout 60 --attempts 2
 ```
@@ -76,9 +114,9 @@ lexically ordered connection hashes, not a representative random sample.
 After collection stops, export into a new directory:
 
 ```bash
-PYTHONPATH=src .venv-mcp/bin/python -m acg.mcp_catalog export \
+PYTHONPATH=src .venv/bin/python -m acg.mcp_catalog export \
   --run /path/to/run --output /path/to/new-export
-PYTHONPATH=src .venv-mcp/bin/python -m unittest discover \
+PYTHONPATH=src .venv/bin/python -m unittest discover \
   -s tests -p test_mcp_catalog.py -v
 ```
 

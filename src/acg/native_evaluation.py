@@ -261,11 +261,22 @@ def run_skills(snapshot, embedding_config, conditions=None, max_turns=8):
     output.mkdir(parents=True)
     shutil.copyfile(__file__,output/'runner_source.py')
     shutil.copyfile(Path(__file__).with_name('evaluation.py'),output/'baseline_source.py')
-    selected_conditions = conditions or ['none','bm25','declared_tags','graph_manual_intent','embedding_cosine','upstream_skill']
+    selected_conditions = conditions or ['none','bm25','declared_tags','graph_manual_intent','graph_auto_intent','embedding_cosine','upstream_skill']
+    if not selected_conditions or len(set(selected_conditions)) != len(selected_conditions) or set(selected_conditions)-set(scores)-{'graph_auto_intent','none','upstream_skill'}:
+        raise ValueError('Unknown or repeated native condition')
+    automatic_intent = None
+    intent_error = None
+    if 'graph_auto_intent' in selected_conditions:
+        from .intent import native_scores
+        try:
+            scores['graph_auto_intent'], automatic_intent = native_scores(pool, prompt, 'AgentSkill')
+        except (ValueError, RuntimeError) as exc:
+            intent_error = str(exc)
     save(output/'manifest.json',dict(framework='skillsbench',task_id='offer-letter-generator',
         revision=SKILLSBENCH_REVISION,snapshot_sha256=snapshot_metadata['candidate_sha256'],
         source=source,image_id=image_id,eligible_candidate_ids=[c['id'] for c in pool],
         eligible_packages=packages,embedding=embedding_metadata,manual_graph_intent=task['capabilities'],
+        automatic_graph_intent=automatic_intent,automatic_intent_error=intent_error,
         top_k=1,max_turns=max_turns,conditions=selected_conditions,implementation_sha256=digest(__file__),
         resource_presentation='Selected SKILL.md text in user context plus complete package files in /skills; empty selection has no Skill context.',
         scope='Adapted native task/verifier; local package-complete candidate subset, manually specified KG intent, one task and one run per condition.'))
@@ -277,6 +288,16 @@ def run_skills(snapshot, embedding_config, conditions=None, max_turns=8):
     terminal = [dict(type='function',function=dict(name='run_command',description='Run a command inside the isolated task container.',
         parameters={'type':'object','properties':{'command':{'type':'string'}},'required':['command'],'additionalProperties':False}))]
     for condition in selected_conditions:
+        if condition == 'graph_auto_intent' and intent_error:
+            result_folder = output/condition
+            result_folder.mkdir()
+            summary = dict(condition=condition, selected_resources=[], status='intent_error',
+                           error=intent_error, task_success=None, verifier={})
+            summaries.append(summary)
+            save(result_folder/'result.json', summary)
+            save(output/'results.json', summaries)
+            print(f'{condition}: intent_error; task_success=None', flush=True)
+            continue
         if condition not in list(scores)+['none','upstream_skill']:
             raise ValueError('Unknown native condition')
         result_folder = output/condition
@@ -312,6 +333,12 @@ def run_skills(snapshot, embedding_config, conditions=None, max_turns=8):
                 summary = dict(condition=condition,selected_resources=[c['id'] for c in selected],
                     actor_status=actor['status'],task_success=verification['success'],
                     verifier=verification,usage=actor['usage'],status='completed')
+                if condition == 'graph_auto_intent':
+                    summary['intent'] = automatic_intent
+                    summary['total_usage_including_intent'] = {
+                        name: actor['usage'].get(name, 0)+automatic_intent['usage'].get(name, 0)
+                        for name in set(actor['usage']) | set(automatic_intent['usage'])
+                        if type(actor['usage'].get(name, 0)) is int and type(automatic_intent['usage'].get(name, 0)) is int}
             except Exception as exc:
                 # Never persist raw request headers or provider error response bodies.
                 summary = dict(condition=condition,selected_resources=[c['id'] for c in selected],
@@ -327,7 +354,7 @@ def run_skills(snapshot, embedding_config, conditions=None, max_turns=8):
     write_csv(output/'summary.csv',['condition','status','task_success','actor_status','selected_resources'],
               [dict(condition=r['condition'],status=r['status'],task_success=r['task_success'],
                     actor_status=r.get('actor_status',''),selected_resources=';'.join(r['selected_resources'])) for r in summaries])
-    point('skillsbench-agent',output)
+    point('skillsbench-automatic-intent' if selected_conditions == ['graph_auto_intent'] else 'skillsbench-agent',output)
     print(f'Adapted SkillsBench comparison: {output}')
     return output
 
@@ -357,6 +384,8 @@ def status():
                     observed_reference_tool_coverage=result.get('observed_reference_tool_coverage',''),
                     provided_resources=1 if result['condition']=='upstream_skill' else len(result.get('selected_resources',result.get('selected_tools',[]))),
                     prompt_tokens=result.get('usage',{}).get('prompt_tokens',''),
+                    selector_prompt_tokens=result.get('intent',{}).get('usage',{}).get('prompt_tokens','' if result['condition']=='graph_auto_intent' else 0),
+                    total_prompt_tokens=result.get('total_usage_including_intent',result.get('usage',{})).get('prompt_tokens',''),
                     post_hoc_control='full-catalog-control' in label,run=relative))
         else:
             manifest = json.loads((folder/'manifest.json').read_text())

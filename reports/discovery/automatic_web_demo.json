@@ -1,0 +1,848 @@
+{
+  "created_at_utc": "2026-12-16T18:17:58.480574+00:00",
+  "transport": "stdio",
+  "protocol_version": "2025-11-25",
+  "sdk_version": "1.30.0",
+  "implementation_sha256": "a63af9566fd37915284bcc911ed0dc716a344f16f74c7e4b79b4ddd42dcee884",
+  "server_info": {
+    "name": "Agent Capability Graph",
+    "title": null,
+    "version": "1.30.0",
+    "websiteUrl": null,
+    "icons": null
+  },
+  "tools": [
+    {
+      "name": "list_capabilities",
+      "description": "List capability IDs, definitions and coverage. Default: the fixed vocabulary.",
+      "inputSchema": {
+        "properties": {
+          "vocabulary": {
+            "default": "fixed",
+            "enum": [
+              "fixed",
+              "legacy",
+              "all"
+            ],
+            "title": "Vocabulary",
+            "type": "string"
+          }
+        },
+        "title": "list_capabilitiesArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_by_capability",
+      "description": "Find recorded resources with an exact capability ID or fixed notation. Returns evidence and review status; broad concepts do not establish format-specific support.",
+      "inputSchema": {
+        "properties": {
+          "capability_id": {
+            "title": "Capability Id",
+            "type": "string"
+          },
+          "resource_kind": {
+            "default": "AgentSkill",
+            "enum": [
+              "AgentSkill",
+              "MCPTool",
+              "MCPServer"
+            ],
+            "title": "Resource Kind",
+            "type": "string"
+          },
+          "top_k": {
+            "default": 10,
+            "title": "Top K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "capability_id"
+        ],
+        "title": "find_by_capabilityArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_resource",
+      "description": "Inspect a returned resource ID: declarations, tool schemas, assertions and sources.",
+      "inputSchema": {
+        "properties": {
+          "resource_id": {
+            "title": "Resource Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_id"
+        ],
+        "title": "get_resourceArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_resources",
+      "description": "Map a task to existing graph capability IDs with the configured remote LLM, then retrieve exact recorded matches. Sends query/catalogue to the LLM and saves an audit; does not execute resources. May abstain or fail; annotations remain candidates.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "resource_kind": {
+            "default": "AgentSkill",
+            "enum": [
+              "AgentSkill",
+              "MCPTool",
+              "MCPServer"
+            ],
+            "title": "Resource Kind",
+            "type": "string"
+          },
+          "top_k": {
+            "default": 10,
+            "title": "Top K",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_resourcesArguments",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "list_capabilities": {
+    "snapshot": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+      "triples": 43326
+    },
+    "vocabulary": "fixed",
+    "total": 20,
+    "capabilities": [
+      {
+        "id": "urn:acg:vocabulary:v1:cloud-management",
+        "label": "Cloud infrastructure management",
+        "definitions": [
+          "Provision, configure, manage, upgrade or deploy cloud infrastructure and hosted applications."
+        ],
+        "notations": [
+          "cloud-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Cloud infrastructure management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 184,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:code-quality",
+        "label": "Code and interface review",
+        "definitions": [
+          "Review code, interfaces or architecture and improve maintainability."
+        ],
+        "notations": [
+          "code-quality"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Code and interface review"
+        ],
+        "resource_counts": {
+          "AgentSkill": 7,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:communication",
+        "label": "Communication and messaging",
+        "definitions": [
+          "Compose or send messages and internal communications."
+        ],
+        "notations": [
+          "communication"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Communication and messaging"
+        ],
+        "resource_counts": {
+          "AgentSkill": 20,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:cost-management",
+        "label": "Cloud cost management",
+        "definitions": [
+          "Estimate, analyze, optimize or govern cloud spending and efficiency."
+        ],
+        "notations": [
+          "cost-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Cloud cost management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 3,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:database-management",
+        "label": "Database management",
+        "definitions": [
+          "Select, configure or administer database services and data storage."
+        ],
+        "notations": [
+          "database-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Database management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 21,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:document-processing",
+        "label": "Document processing",
+        "definitions": [
+          "Create, read, extract, transform or translate PDF, Word, presentations and other documents."
+        ],
+        "notations": [
+          "document-processing"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Document processing"
+        ],
+        "resource_counts": {
+          "AgentSkill": 11,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:file-management",
+        "label": "File and directory management",
+        "definitions": [
+          "Read, write, organize or inspect files and directories."
+        ],
+        "notations": [
+          "file-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "File and directory management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 3,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:information-retrieval",
+        "label": "Information retrieval",
+        "definitions": [
+          "Search, retrieve or navigate information, Web content and documentation."
+        ],
+        "notations": [
+          "information-retrieval"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Information retrieval"
+        ],
+        "resource_counts": {
+          "AgentSkill": 9,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:knowledge-management",
+        "label": "Knowledge graph and knowledge-base management",
+        "definitions": [
+          "Create, read or maintain entities, relations, observations and knowledge bases."
+        ],
+        "notations": [
+          "knowledge-management"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Knowledge graph and knowledge-base management"
+        ],
+        "resource_counts": {
+          "AgentSkill": 3,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:observability",
+        "label": "Observability and diagnostics",
+        "definitions": [
+          "Inspect telemetry, trace, monitor, diagnose or debug running systems."
+        ],
+        "notations": [
+          "observability"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Observability and diagnostics"
+        ],
+        "resource_counts": {
+          "AgentSkill": 25,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:performance-optimization",
+        "label": "Software performance optimization",
+        "definitions": [
+          "Improve application performance, efficiency or deployment performance."
+        ],
+        "notations": [
+          "performance-optimization"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Software performance optimization"
+        ],
+        "resource_counts": {
+          "AgentSkill": 12,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:reasoning-planning",
+        "label": "Reasoning and planning",
+        "definitions": [
+          "Structure reasoning, plan objectives or analyze agent reasoning."
+        ],
+        "notations": [
+          "reasoning-planning"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Reasoning and planning"
+        ],
+        "resource_counts": {
+          "AgentSkill": 2,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:security-identity",
+        "label": "Security and identity operations",
+        "definitions": [
+          "Manage authentication, authorization, secrets, cryptographic keys or identities."
+        ],
+        "notations": [
+          "security-identity"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Security and identity operations"
+        ],
+        "resource_counts": {
+          "AgentSkill": 22,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:software-development",
+        "label": "Software development",
+        "definitions": [
+          "Implement or integrate applications, APIs, SDKs and agent software."
+        ],
+        "notations": [
+          "software-development"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Software development"
+        ],
+        "resource_counts": {
+          "AgentSkill": 136,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:software-testing",
+        "label": "Software testing",
+        "definitions": [
+          "Execute or design application tests and browser automation."
+        ],
+        "notations": [
+          "software-testing"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Software testing"
+        ],
+        "resource_counts": {
+          "AgentSkill": 9,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:spreadsheet-processing",
+        "label": "Spreadsheet processing",
+        "definitions": [
+          "Create, edit, calculate or convert spreadsheets and tabular workbooks."
+        ],
+        "notations": [
+          "spreadsheet-processing"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Spreadsheet processing"
+        ],
+        "resource_counts": {
+          "AgentSkill": 3,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:time-operations",
+        "label": "Time and timezone operations",
+        "definitions": [
+          "Read time, calculate durations or convert timezones."
+        ],
+        "notations": [
+          "time-operations"
+        ],
+        "vocabulary": "fixed",
+        "actions": [],
+        "objects": [],
+        "resource_counts": {
+          "AgentSkill": 0,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:version-control",
+        "label": "Version control and collaboration",
+        "definitions": [
+          "Inspect and modify Git repositories, commits, branches, issues and pull requests."
+        ],
+        "notations": [
+          "version-control"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Version control and collaboration"
+        ],
+        "resource_counts": {
+          "AgentSkill": 7,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:visual-content",
+        "label": "Visual content creation",
+        "definitions": [
+          "Create visual art, images, animation, diagrams, GIFs and visual themes."
+        ],
+        "notations": [
+          "visual-content"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Visual content creation"
+        ],
+        "resource_counts": {
+          "AgentSkill": 8,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      },
+      {
+        "id": "urn:acg:vocabulary:v1:writing",
+        "label": "Writing and documentation",
+        "definitions": [
+          "Write, coauthor or edit prose and documentation."
+        ],
+        "notations": [
+          "writing"
+        ],
+        "vocabulary": "fixed",
+        "actions": [
+          "perform"
+        ],
+        "objects": [
+          "Writing and documentation"
+        ],
+        "resource_counts": {
+          "AgentSkill": 7,
+          "MCPTool": 0,
+          "MCPServer": 0
+        }
+      }
+    ]
+  },
+  "search_resources": {
+    "snapshot": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+      "triples": 43326
+    },
+    "resource_kind": "MCPTool",
+    "ranking": "Count of distinct selected concepts with recorded assertions, then canonical ID; not a relevance probability.",
+    "interpretation": "Candidate annotations and model intent are unreviewed. Evidence must support format/operation claims; runtime availability is not checked.",
+    "selected_capability_ids": [
+      "urn:acg:metadata:capability/retrieve%2Fweb%20content",
+      "urn:acg:metadata:capability/search%2Fweb"
+    ],
+    "total_matches": 2,
+    "returned": 2,
+    "truncated": false,
+    "empty_reason": null,
+    "resources": [
+      {
+        "id": "urn:acg:data:entity/brave-search%3Abrave_web_search",
+        "name": "brave_web_search",
+        "kind": "MCPTool",
+        "descriptions": [
+          "Performs web searches using the Brave Search API and returns comprehensive search results with rich metadata.\n\n    When to use:\n        - General web searches for information, facts, or current topics\n        - Location-based queries (restaurants, businesses, points of interest)\n        - News searches for recent events or breaking stories\n        - Finding videos, discussions, or FAQ content\n        - Research requiring diverse result types (web pages, images, reviews, etc.)\n\n    Returns a JSON list of web results with title, description, and URL.\n\n    When the \"results_filter\" parameter is empty, JSON results may also contain FAQ, Discussions, News, and Video results.",
+          "Search the web for pages matching a query."
+        ],
+        "capabilities": [
+          {
+            "id": "urn:acg:metadata:capability/search%2Fweb",
+            "label": "search web"
+          }
+        ],
+        "parent_servers": [
+          {
+            "id": "urn:acg:data:entity/brave-search",
+            "name": "Brave Search MCP Server"
+          }
+        ],
+        "capability_assertions": [
+          {
+            "id": "urn:acg:metadata:assertion/ann_8b5cd8cd3a5d166babdc1b10",
+            "capability_ids": [
+              "urn:acg:metadata:capability/search%2Fweb"
+            ],
+            "review_status": [
+              "candidate_for_human_review"
+            ],
+            "methods": [
+              "urn:acg:ontology:inferred"
+            ],
+            "evidence_types": [
+              "inferred_from_static_registration"
+            ],
+            "quotes": [
+              "Performs web searches using the Brave Search API and returns comprehensive search results with rich metadata.\n\n    When to use:\n        - General web searches for information, facts, or current topics\n        - Location-based queries (restaurants, businesses, points of interest)\n        - News searches for recent events or breaking stories\n        - Finding videos, discussions, or FAQ content\n        - Research requiring diverse result types (web pages, images, reviews, etc.)\n\n    Returns a JSON list of web results with title, description, and URL.\n\n    When the \"results_filter\" parameter is empty, JSON results may also contain FAQ, Discussions, News, and Video results."
+            ],
+            "sources": [
+              {
+                "id": "urn:acg:metadata:source/https%3A%2F%2Fgithub.com%2Fbrave%2Fbrave-search-mcp-server%2Fblob%2F2d15f633f7076791f4e9397429b09fcc79ae8609%2Fsrc%2Ftools%2Fweb%2Findex.ts%23L19",
+                "urls": [
+                  "https://github.com/brave/brave-search-mcp-server/blob/2d15f633f7076791f4e9397429b09fcc79ae8609/src/tools/web/index.ts#L19"
+                ]
+              }
+            ],
+            "derived_from": []
+          }
+        ],
+        "matched_capability_count": 1
+      },
+      {
+        "id": "urn:acg:data:entity/fetch%3Afetch",
+        "name": "fetch",
+        "kind": "MCPTool",
+        "descriptions": [
+          "Fetch a URL and extract its contents as Markdown."
+        ],
+        "capabilities": [
+          {
+            "id": "urn:acg:metadata:capability/retrieve%2Fweb%20content",
+            "label": "retrieve web content"
+          }
+        ],
+        "parent_servers": [
+          {
+            "id": "urn:acg:data:entity/fetch",
+            "name": "Fetch MCP Server"
+          }
+        ],
+        "capability_assertions": [
+          {
+            "id": "urn:acg:metadata:assertion/a5610866bfbfa9c47e87e9fc04a79c6da2089c12e06bd9b1a84d5c6831ad0633",
+            "capability_ids": [
+              "urn:acg:metadata:capability/retrieve%2Fweb%20content"
+            ],
+            "review_status": [
+              "candidate_for_human_review"
+            ],
+            "methods": [
+              "urn:acg:ontology:curatorMapped"
+            ],
+            "evidence_types": [
+              "curated_description_mapping"
+            ],
+            "quotes": [
+              "Fetch a URL"
+            ],
+            "sources": [
+              {
+                "id": "urn:acg:data:source/6f150d04aac7fae12d4833dc9d3d143ebc18d1ab7a6de84b9133fbe1989063ac",
+                "urls": [
+                  "https://github.com/modelcontextprotocol/servers/blob/e1dc4b18dbb948921da37f3d4224a628730b43b0/src/fetch/README.md"
+                ]
+              }
+            ],
+            "derived_from": []
+          }
+        ],
+        "matched_capability_count": 1
+      }
+    ],
+    "method": "graph_auto_intent",
+    "query": "Which tools can search the Web?",
+    "intent": {
+      "selection": {
+        "abstention_reason": "",
+        "selected": [
+          {
+            "capability_id": "urn:acg:metadata:capability/search%2Fweb",
+            "query_quote": "search the Web",
+            "rationale": "The query asks for tools that can search the Web; search web is the direct match."
+          },
+          {
+            "capability_id": "urn:acg:metadata:capability/retrieve%2Fweb%20content",
+            "query_quote": "search the Web",
+            "rationale": "Retrieving web content is the closely related web-access capability relevant to identifying web tools."
+          }
+        ]
+      },
+      "audit_path": "reports/discovery/intent/20261216T181756291148Z",
+      "model": "glm-5.3-flash",
+      "usage": {
+        "prompt_tokens": 4294,
+        "total_tokens": 4421,
+        "completion_tokens": 127,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 3456
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "status": "candidate_unreviewed"
+    }
+  },
+  "get_resource": {
+    "snapshot": {
+      "graph": "data/processed/agent_capability_graph.ttl",
+      "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+      "triples": 43326
+    },
+    "resource": {
+      "id": "urn:acg:data:entity/brave-search%3Abrave_web_search",
+      "name": "brave_web_search",
+      "kind": "MCPTool",
+      "descriptions": [
+        "Performs web searches using the Brave Search API and returns comprehensive search results with rich metadata.\n\n    When to use:\n        - General web searches for information, facts, or current topics\n        - Location-based queries (restaurants, businesses, points of interest)\n        - News searches for recent events or breaking stories\n        - Finding videos, discussions, or FAQ content\n        - Research requiring diverse result types (web pages, images, reviews, etc.)\n\n    Returns a JSON list of web results with title, description, and URL.\n\n    When the \"results_filter\" parameter is empty, JSON results may also contain FAQ, Discussions, News, and Video results.",
+        "Search the web for pages matching a query."
+      ],
+      "capabilities": [
+        {
+          "id": "urn:acg:metadata:capability/search%2Fweb",
+          "label": "search web"
+        }
+      ],
+      "parent_servers": [
+        {
+          "id": "urn:acg:data:entity/brave-search",
+          "name": "Brave Search MCP Server"
+        }
+      ],
+      "capability_assertions": [
+        {
+          "id": "urn:acg:metadata:assertion/ann_8b5cd8cd3a5d166babdc1b10",
+          "capability_ids": [
+            "urn:acg:metadata:capability/search%2Fweb"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:inferred"
+          ],
+          "evidence_types": [
+            "inferred_from_static_registration"
+          ],
+          "quotes": [
+            "Performs web searches using the Brave Search API and returns comprehensive search results with rich metadata.\n\n    When to use:\n        - General web searches for information, facts, or current topics\n        - Location-based queries (restaurants, businesses, points of interest)\n        - News searches for recent events or breaking stories\n        - Finding videos, discussions, or FAQ content\n        - Research requiring diverse result types (web pages, images, reviews, etc.)\n\n    Returns a JSON list of web results with title, description, and URL.\n\n    When the \"results_filter\" parameter is empty, JSON results may also contain FAQ, Discussions, News, and Video results."
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:metadata:source/https%3A%2F%2Fgithub.com%2Fbrave%2Fbrave-search-mcp-server%2Fblob%2F2d15f633f7076791f4e9397429b09fcc79ae8609%2Fsrc%2Ftools%2Fweb%2Findex.ts%23L19",
+              "urls": [
+                "https://github.com/brave/brave-search-mcp-server/blob/2d15f633f7076791f4e9397429b09fcc79ae8609/src/tools/web/index.ts#L19"
+              ]
+            }
+          ],
+          "derived_from": []
+        }
+      ],
+      "literal_properties": [
+        {
+          "predicate": "https://schema.org/description",
+          "value": "Performs web searches using the Brave Search API and returns comprehensive search results with rich metadata.\n\n    When to use:\n        - General web searches for information, facts, or current topics\n        - Location-based queries (restaurants, businesses, points of interest)\n        - News searches for recent events or breaking stories\n        - Finding videos, discussions, or FAQ content\n        - Research requiring diverse result types (web pages, images, reviews, etc.)\n\n    Returns a JSON list of web results with title, description, and URL.\n\n    When the \"results_filter\" parameter is empty, JSON results may also contain FAQ, Discussions, News, and Video results.",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "https://schema.org/description",
+          "value": "Search the web for pages matching a query.",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "https://schema.org/name",
+          "value": "brave_web_search",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:inputSchemaDescription",
+          "value": "import { z } from 'zod';\n\nexport const params = z.object({\n  query: z\n    .string()\n    .max(400)\n    .refine((str) => str.split(/\\s+/).length <= 50, 'Query cannot exceed 50 words')\n    .describe('Search query (max 400 chars, 50 words)'),\n  country: z\n    .enum([\n      'ALL',\n      'AR',\n      'AU',\n      'AT',\n      'BE',\n      'BR',\n      'CA',\n      'CL',\n      'DK',\n      'FI',\n      'FR',\n      'DE',\n      'HK',\n      'IN',\n      'ID',\n      'IT',\n      'JP',\n      'KR',\n      'MY',\n      'MX',\n      'NL',\n      'NZ',\n      'NO',\n      'CN',\n      'PL',\n      'PT',\n      'PH',\n      'RU',\n      'SA',\n      'ZA',\n      'ES',\n      'SE',\n      'CH',\n      'TW',\n      'TR',\n      'GB',\n      'US',\n    ])\n    .default('US')\n    .describe(\n      'Search query country, where the results come from. The country string is limited to 2 character country codes of supported countries.'\n    )\n    .optional(),\n  search_lang: z\n    .enum([\n      'ar',\n      'eu',\n      'bn',\n      'bg',\n      'ca',\n      'zh-hans',\n      'zh-hant',\n      'hr',\n      'cs',\n      'da',\n      'nl',\n      'en',\n      'en-gb',\n      'et',\n      'fi',\n      'fr',\n      'gl',\n      'de',\n      'gu',\n      'he',\n      'hi',\n      'hu',\n      'is',\n      'it',\n      'jp',\n      'kn',\n      'ko',\n      'lv',\n      'lt',\n      'ms',\n      'ml',\n      'mr',\n      'nb',\n      'pl',\n      'pt-br',\n      'pt-pt',\n      'pa',\n      'ro',\n      'ru',\n      'sr',\n      'sk',\n      'sl',\n      'es',\n      'sv',\n      'ta',\n      'te',\n      'th',\n      'tr',\n      'uk',\n      'vi',\n    ])\n    .default('en')\n    .describe(\n      'Search language preference. The 2 or more character language code for which the search results are provided.'\n    )\n    .optional(),\n  ui_lang: z\n    .enum([\n      'es-AR',\n      'en-AU',\n      'de-AT',\n      'nl-BE',\n      'fr-BE',\n      'pt-BR',\n      'en-CA',\n      'fr-CA',\n      'es-CL',\n      'da-DK',\n      'fi-FI',\n      'fr-FR',\n      'de-DE',\n      'zh-HK',\n      'en-IN',\n      'en-ID',\n      'it-IT',\n      'ja-JP',\n      'ko-KR',\n      'en-MY',\n      'es-MX',\n      'nl-NL',\n      'en-NZ',\n      'no-NO',\n      'zh-CN',\n      'pl-PL',\n      'en-PH',\n      'ru-RU',\n      'en-ZA',\n      'es-ES',\n      'sv-SE',\n      'fr-CH',\n      'de-CH',\n      'zh-TW',\n      'tr-TR',\n      'en-GB',\n      'en-US',\n      'es-US',\n    ])\n    .default('en-US')\n    .describe(\n      'The language of the UI. The 2 or more character language code for which the search results are provided.'\n    )\n    .optional(),\n  count: z\n    .int()\n    .min(1)\n    .max(20)\n    .default(10)\n    .describe(\n      'Number of results (1-20, default 10). Applies only to web search results (i.e., has no effect on locations, news, videos, etc.)'\n    )\n    .optional(),\n  offset: z\n    .int()\n    .min(0)\n    .max(9)\n    .default(0)\n    .describe('Pagination offset (max 9, default 0)')\n    .optional(),\n  safesearch: z\n    .enum(['off', 'moderate', 'strict'])\n    .default('moderate')\n    .describe(\n      \"Filters search results for adult content. The following values are supported: 'off' - No filtering. 'moderate' - Filters explicit content (e.g., images and videos), but allows adult domains in search results. 'strict' - Drops all adult content from search results. The default value is 'moderate'.\"\n    )\n    .optional(),\n  freshness: z\n    .union([\n      z.enum(['pd', 'pw', 'pm', 'py']),\n      z\n        .string()\n        .regex(\n          /^\\d{4}-\\d{2}-\\d{2}to\\d{4}-\\d{2}-\\d{2}$/,\n          \"Use 'pd', 'pw', 'pm', or 'py' for a relative discovery window, or a custom range as YYYY-MM-DDtoYYYY-MM-DD (e.g. 2022-04-01to2022-07-30).\"\n        ),\n    ])\n    .describe(\n      \"Filters search results by when they were discovered. The following values are supported: 'pd' - Discovered within the last 24 hours. 'pw' - Discovered within the last 7 days. 'pm' - Discovered within the last 31 days. 'py' - Discovered within the last 365 days. 'YYYY-MM-DDtoYYYY-MM-DD' - Timeframe is also supported by specifying the date range e.g. 2022-04-01to2022-07-30.\"\n    )\n    .optional(),\n  text_decorations: z\n    .boolean()\n    .default(true)\n    .describe(\n      'Whether display strings (e.g. result snippets) should include decoration markers (e.g. highlighting characters).'\n    )\n    .optional(),\n  spellcheck: z\n    .boolean()\n    .default(true)\n    .describe('Whether to spellcheck the provided query.')\n    .optional(),\n  result_filter: z\n    .array(\n      z.enum([\n        'discussions',\n        'faq',\n        'infobox',\n        'news',\n        'query',\n        'summarizer',\n        'videos',\n        'web',\n        'locations',\n        'rich',\n      ])\n    )\n    .default(['web', 'query'])\n    .describe(\"Result filter (default ['web', 'query'])\")\n    .optional(),\n  goggles: z\n    .union([z.string(), z.array(z.string())])\n    .describe(\n      \"Goggles act as a custom re-ranking on top of Brave's search index. The parameter supports both a url where the Goggle is hosted or the definition of the Goggle. Multiple goggle URLs and/or definitions can be provided in an array. For more details, refer to the Goggles repository (i.e., https://github.com/brave/goggles-quickstart).\"\n    )\n    .optional(),\n  units: z\n    .union([z.literal('metric'), z.literal('imperial')])\n    .describe('The measurement units. If not provided, units are derived from search country.')\n    .optional(),\n  extra_snippets: z\n    .boolean()\n    .describe(\n      'A snippet is an excerpt from a page you get as a result of the query, and extra_snippets allow you to get up to 5 additional, alternative excerpts. Only available under Free AI, Base AI, Pro AI, Base Data, Pro Data and Custom plans.'\n    )\n    .optional(),\n  summary: z\n    .boolean()\n    .describe(\n      'This parameter enables summary key generation in web search results. This is required for summarizer to be enabled.'\n    )\n    .optional(),\n});\n\nexport type QueryParams = z.infer<typeof params>;\n\nexport default params;\n",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:requiredParameter",
+          "value": "query",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:schemaFormat",
+          "value": "TypeScript/Zod",
+          "datatype": null,
+          "language": null
+        },
+        {
+          "predicate": "urn:acg:ontology:toolAnnotation",
+          "value": "{\"openWorldHint\": true}",
+          "datatype": null,
+          "language": null
+        }
+      ],
+      "exposed_tools": [],
+      "inputSchema": [],
+      "outputSchema": []
+    }
+  },
+  "scope": "Actual local MCP metadata exchange. First ranked match inspected; optional automatic intent is saved separately. No independent relevance judgment or discovered resource execution."
+}

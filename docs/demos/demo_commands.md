@@ -249,6 +249,20 @@ See [explorer guide](graph_visualization.md).
 
 ## First discovery evaluation
 
+The original commands below retain the frozen 55-tool pool. For the newly
+imported Sun release, use the explicit expanded snapshot:
+
+```bash
+.venv/bin/python pipeline.py evaluate run --snapshot data/evaluation/discovery/snapshot-v3-sun --with-embeddings
+.venv/bin/python pipeline.py query skill_keywords.rq
+.venv/bin/python pipeline.py query keyword_evidence.rq
+```
+
+CQ08 now has 185 output-schema results; the graph contains 35 servers / 501 tools.
+New tool capabilities remain unclassified, so `run --strict` reports a coverage
+failure. `run` still reports structure and coverage separately. New rankings are
+unscored; do not apply the old Web reference to the 501-tool corpus.
+
 ```bash
 # Existing frozen 330-candidate snapshot, no network/model call:
 .venv/bin/python pipeline.py evaluate run --task-id dev-tool-web
@@ -272,10 +286,22 @@ See the [evaluation workflow](../evaluation/discovery_workflow.md).
 .venv/bin/python pipeline.py discover demo
 ```
 
-Show `reports/discovery/demo.json`: initialization, three advertised tools and
+Show `reports/discovery/demo.json`: the earlier initialization, three advertised tools and
 the capability/resource responses are an actual local stdio exchange. No model
 or selected package/tool is executed. The observability Skill matched through
 `workbooks` is a useful candidate-annotation failure case to inspect.
+
+The current server advertises four tools. To demonstrate automatic intent
+selection (explicit remote model call), use:
+
+```bash
+.venv/bin/python pipeline.py discover demo --text 'Which tools can search the Web?' --kind MCPTool --top-k 5 --output reports/discovery/automatic_web_demo.json
+```
+
+The current saved exchange returns `brave_web_search` and the overbroad `fetch`
+candidate; the latter retrieves pages rather than searching the Web. Show both
+the intent error and audit path. For a meeting without live calls, open the JSON directly. Native
+automatic-intent results are indexed separately in `reports/evaluation/native/current.json`.
 
 For agent-client setup and the `discover serve` command, see the
 [MCP discovery guide](mcp_discovery.md). For the first human relevance review,

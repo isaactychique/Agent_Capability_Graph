@@ -56,3 +56,12 @@ The [semantic review](../docs/validation/query_semantics_review.md) explains the
 minimal/evidence distinction. Lin's original IDs/attribution remain in
 `docs/lin/lin_queries.json`; historical results under `reports/history/nov26/`
 are not current catalogue execution coverage.
+# Sun release additions — December 16
+
+`skill_keywords.rq` lists lexically cleaned source keywords projected as
+`schema:keywords`; `keyword_evidence.rq` returns their release/rule/content-hash
+provenance. Raw declarations remain in CQ21. Eight keywords currently match one
+Skill by verified content identity. The MCP release also makes CQ08 nonempty
+(185 output-schema bindings). Additional tool descriptions/schemas do not imply
+that the new tools have capability assertions; inspect CQ19 for the 471 pending
+MCP resources. These helper queries do not add new competency-question numbers.

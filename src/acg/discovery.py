@@ -170,6 +170,29 @@ class Catalogue:
             result[field] = schemas
         return {'snapshot': self.snapshot, 'resource': result}
 
+    def find_by_capabilities(self, capability_ids, resource_kind, top_k, eligible_ids=None):
+        """Union exact matches; rank by distinct selected concepts then canonical ID."""
+        if resource_kind not in KINDS or type(top_k) is not int or not 1 <= top_k <= 100:
+            raise ValueError('Invalid resource kind or top_k')
+        concepts = {self._resolve_capability(value) for value in capability_ids}
+        matches = {}
+        for concept in concepts:
+            for owner, claims in self.matches.get(concept, {}).items():
+                if self.resources[owner] == resource_kind and (eligible_ids is None or str(owner) in eligible_ids):
+                    row = matches.setdefault(owner, {'claims': set(), 'concepts': set()})
+                    row['claims'].update(claims)
+                    row['concepts'].add(concept)
+        ranked = sorted(matches, key=lambda node: (-len(matches[node]['concepts']), str(node)))
+        resources = [self._resource(node, matches[node]['claims']) | {
+            'matched_capability_count': len(matches[node]['concepts'])} for node in ranked[:top_k]]
+        return dict(snapshot=self.snapshot, resource_kind=resource_kind,
+                    ranking='Count of distinct selected concepts with recorded assertions, then canonical ID; not a relevance probability.',
+                    interpretation='Candidate annotations and model intent are unreviewed. Evidence must support format/operation claims; runtime availability is not checked.',
+                    selected_capability_ids=sorted(map(str, concepts)), total_matches=len(ranked),
+                    returned=len(resources), truncated=len(ranked)>top_k,
+                    empty_reason='No exact recorded matches in the requested pool.' if not ranked else None,
+                    resources=resources)
+
 
 def create_server(path=GRAPH):
     """Create the official SDK server lazily so offline discovery needs only RDFLib."""
@@ -201,10 +224,16 @@ def create_server(path=GRAPH):
         """Inspect a returned resource ID: declarations, tool schemas, assertions and sources."""
         return catalogue.get_resource(resource_id)
 
+    @server.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=False, openWorldHint=True))
+    def search_resources(query: str, resource_kind: ResourceKind = 'AgentSkill', top_k: int = 10) -> dict:
+        """Map a task to existing graph capability IDs with the configured remote LLM, then retrieve exact recorded matches. Sends query/catalogue to the LLM and saves an audit; does not execute resources. May abstain or fail; annotations remain candidates."""
+        from .intent import search
+        return search(catalogue, query, resource_kind, top_k)
+
     return server
 
 
-def demo(path=GRAPH, output=None, capability='spreadsheet-processing', kind='AgentSkill', top_k=5):
+def demo(path=GRAPH, output=None, capability='spreadsheet-processing', kind='AgentSkill', top_k=5, text=None):
     """Produce a client/server demonstration transcript over actual MCP stdio."""
     import asyncio
     from datetime import datetime, timedelta, timezone
@@ -222,7 +251,7 @@ def demo(path=GRAPH, output=None, capability='spreadsheet-processing', kind='Age
             args=[str(ROOT/'pipeline.py'), 'discover', 'serve', '--graph', str(Path(path).resolve())],
         )
         async with stdio_client(parameters) as (read, write):
-            async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=20)) as session:
+            async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=360 if text else 20)) as session:
                 initialized = await session.initialize()
                 tools = await session.list_tools()
 
@@ -235,7 +264,10 @@ def demo(path=GRAPH, output=None, capability='spreadsheet-processing', kind='Age
                     return json.loads(next(item.text for item in result.content if item.type == 'text'))
 
                 concepts = await call('list_capabilities', {'vocabulary': 'fixed'})
-                found = await call('find_by_capability', {'capability_id': capability, 'resource_kind': kind, 'top_k': top_k})
+                if text:
+                    found = await call('search_resources', {'query': text, 'resource_kind': kind, 'top_k': top_k})
+                else:
+                    found = await call('find_by_capability', {'capability_id': capability, 'resource_kind': kind, 'top_k': top_k})
                 resource = await call('get_resource', {'resource_id': found['resources'][0]['id']}) if found['resources'] else None
                 return {
                     'created_at_utc': datetime.now(timezone.utc).isoformat(),
@@ -246,12 +278,12 @@ def demo(path=GRAPH, output=None, capability='spreadsheet-processing', kind='Age
                     'server_info': initialized.serverInfo.model_dump(mode='json'),
                     'tools': [tool.model_dump(mode='json', exclude_none=True) for tool in tools.tools],
                     'list_capabilities': concepts,
-                    'find_by_capability': found,
+                    'search_resources' if text else 'find_by_capability': found,
                     'get_resource': resource,
-                    'scope': 'Actual local MCP metadata exchange. First canonical match selected for inspection; no agent relevance judgment or discovered resource execution.',
+                    'scope': 'Actual local MCP metadata exchange. First ranked match inspected; optional automatic intent is saved separately. No independent relevance judgment or discovered resource execution.',
                 }
 
-    transcript = asyncio.run(asyncio.wait_for(exchange(), timeout=45))
+    transcript = asyncio.run(asyncio.wait_for(exchange(), timeout=420 if text else 45))
     output = Path(output) if output else REPORTS/'discovery/demo.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     temp = output.with_suffix(output.suffix+'.part')
@@ -259,7 +291,7 @@ def demo(path=GRAPH, output=None, capability='spreadsheet-processing', kind='Age
     temp.replace(output)
     print(f'MCP stdio demonstration: {output.resolve()}')
     print(f"Tools: {', '.join(tool['name'] for tool in transcript['tools'])}")
-    print(f"Capability matches: {transcript['find_by_capability']['total_matches']}")
+    print(f"Capability matches: {transcript['search_resources' if text else 'find_by_capability']['total_matches']}")
     return output
 
 
@@ -269,7 +301,7 @@ def execute(args, parser):
             create_server(args.graph).run(transport='stdio')
             return
         if args.operation == 'demo':
-            demo(args.graph, args.output, args.capability or 'spreadsheet-processing', args.kind, args.top_k)
+            demo(args.graph, args.output, args.capability or 'spreadsheet-processing', args.kind, args.top_k, args.text)
             return
         catalogue = Catalogue(args.graph)
         if args.operation == 'capabilities':
@@ -278,6 +310,11 @@ def execute(args, parser):
             if not args.capability:
                 parser.error('find requires --capability (identifier or fixed notation)')
             result = catalogue.find_by_capability(args.capability, args.kind, args.top_k)
+        elif args.operation == 'search':
+            if not args.text:
+                parser.error('search requires --text (calls the configured remote LLM)')
+            from .intent import search
+            result = search(catalogue, args.text, args.kind, args.top_k)
         else:
             if not args.resource_id:
                 parser.error('resource requires --resource-id')

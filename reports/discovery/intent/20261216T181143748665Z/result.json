@@ -1,0 +1,99 @@
+{
+  "snapshot": {
+    "graph": "data/processed/agent_capability_graph.ttl",
+    "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "triples": 43326
+  },
+  "resource_kind": "MCPTool",
+  "ranking": "Count of distinct selected concepts with recorded assertions, then canonical ID; not a relevance probability.",
+  "interpretation": "Candidate annotations and model intent are unreviewed. Evidence must support format/operation claims; runtime availability is not checked.",
+  "selected_capability_ids": [
+    "urn:acg:metadata:capability/search%2Fweb"
+  ],
+  "total_matches": 1,
+  "returned": 1,
+  "truncated": false,
+  "empty_reason": null,
+  "resources": [
+    {
+      "id": "urn:acg:data:entity/brave-search%3Abrave_web_search",
+      "name": "brave_web_search",
+      "kind": "MCPTool",
+      "descriptions": [
+        "Performs web searches using the Brave Search API and returns comprehensive search results with rich metadata.\n\n    When to use:\n        - General web searches for information, facts, or current topics\n        - Location-based queries (restaurants, businesses, points of interest)\n        - News searches for recent events or breaking stories\n        - Finding videos, discussions, or FAQ content\n        - Research requiring diverse result types (web pages, images, reviews, etc.)\n\n    Returns a JSON list of web results with title, description, and URL.\n\n    When the \"results_filter\" parameter is empty, JSON results may also contain FAQ, Discussions, News, and Video results.",
+        "Search the web for pages matching a query."
+      ],
+      "capabilities": [
+        {
+          "id": "urn:acg:metadata:capability/search%2Fweb",
+          "label": "search web"
+        }
+      ],
+      "parent_servers": [
+        {
+          "id": "urn:acg:data:entity/brave-search",
+          "name": "Brave Search MCP Server"
+        }
+      ],
+      "capability_assertions": [
+        {
+          "id": "urn:acg:metadata:assertion/ann_8b5cd8cd3a5d166babdc1b10",
+          "capability_ids": [
+            "urn:acg:metadata:capability/search%2Fweb"
+          ],
+          "review_status": [
+            "candidate_for_human_review"
+          ],
+          "methods": [
+            "urn:acg:ontology:inferred"
+          ],
+          "evidence_types": [
+            "inferred_from_static_registration"
+          ],
+          "quotes": [
+            "Performs web searches using the Brave Search API and returns comprehensive search results with rich metadata.\n\n    When to use:\n        - General web searches for information, facts, or current topics\n        - Location-based queries (restaurants, businesses, points of interest)\n        - News searches for recent events or breaking stories\n        - Finding videos, discussions, or FAQ content\n        - Research requiring diverse result types (web pages, images, reviews, etc.)\n\n    Returns a JSON list of web results with title, description, and URL.\n\n    When the \"results_filter\" parameter is empty, JSON results may also contain FAQ, Discussions, News, and Video results."
+          ],
+          "sources": [
+            {
+              "id": "urn:acg:metadata:source/https%3A%2F%2Fgithub.com%2Fbrave%2Fbrave-search-mcp-server%2Fblob%2F2d15f633f7076791f4e9397429b09fcc79ae8609%2Fsrc%2Ftools%2Fweb%2Findex.ts%23L19",
+              "urls": [
+                "https://github.com/brave/brave-search-mcp-server/blob/2d15f633f7076791f4e9397429b09fcc79ae8609/src/tools/web/index.ts#L19"
+              ]
+            }
+          ],
+          "derived_from": []
+        }
+      ],
+      "matched_capability_count": 1
+    }
+  ],
+  "method": "graph_auto_intent",
+  "query": "Which tools can search the Web?",
+  "intent": {
+    "selection": {
+      "selected": [
+        {
+          "capability_id": "urn:acg:metadata:capability/search%2Fweb",
+          "query_quote": "search the Web",
+          "rationale": "The task asks for tools that can search the Web; this capability directly expresses web search."
+        }
+      ],
+      "abstention_reason": ""
+    },
+    "audit_path": "reports/discovery/intent/20261216T181143748665Z",
+    "model": "glm-5.3-flash",
+    "usage": {
+      "prompt_tokens": 3156,
+      "total_tokens": 3221,
+      "completion_tokens": 65,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 2304
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "status": "candidate_unreviewed"
+  }
+}

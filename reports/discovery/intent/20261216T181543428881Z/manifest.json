@@ -1,0 +1,56 @@
+{
+  "version": "discovery-intent-v1.1",
+  "created_at_utc": "2026-12-16T18:15:43.448207+00:00",
+  "snapshot": {
+    "graph": "data/processed/agent_capability_graph.ttl",
+    "sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
+    "triples": 43326
+  },
+  "endpoint": "https://llm.tools.eurecom.fr/v1/chat/completions",
+  "model": "glm-5.3-flash",
+  "reasoning_effort": "low",
+  "prompt_sha256": "ecbe37803b82e6565f6229578bb24f174d2833a9e097633b3d0f4a936d87dd51",
+  "request_sha256": "a3acc5f8a16525b62c7101f6dd12f250a0c5c2c499bcc0b19c1d925a13570440",
+  "selector_sha256": "0154a1ea465dfdf669f0136b94b0ff559cd44e63c7750bf24134afa7c82bb733",
+  "discovery_sha256": "8e04cb150ee1e18dcaa6bab0d5457edbc8cd3fa5442626747c93d11eba4a6165",
+  "eligible_resource_ids": [
+    "urn:acg:data:entity/azure-cosmos-db-py",
+    "urn:acg:data:entity/cloud-databases-onboarding",
+    "urn:acg:data:entity/docx",
+    "urn:acg:data:entity/gcloud",
+    "urn:acg:data:entity/mcp-builder",
+    "urn:acg:data:entity/pdf",
+    "urn:acg:data:entity/retrieving-developer-knowledge",
+    "urn:acg:data:entity/vercel-react-best-practices",
+    "urn:acg:data:entity/vercel-web-design-guidelines",
+    "urn:acg:data:entity/xlsx"
+  ],
+  "eligible_capabilities": 23,
+  "max_selected": 8,
+  "status": "completed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "received"
+    }
+  ],
+  "input_policy": "Original request and resource-kind-filtered graph concepts only; no resource names, expected answers, trajectory, manual intent or relevance judgments.",
+  "scope": "Automatic query intent, technically validated model candidates. Exact quote checks do not approve semantic relevance. No resource execution.",
+  "resolved_model": "glm-5.3-flash",
+  "usage": {
+    "prompt_tokens": 2680,
+    "total_tokens": 2842,
+    "completion_tokens": 162,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 2304
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "response_sha256": "8a1dbc75d774bda8382e2a8547c3dbe38c45e1990867ab577f1951c94f425b4d",
+  "selection_sha256": "968ece5b16ddf5149a613aaca153464811fc5801dcb4c317672fca9490c86be3",
+  "result_sha256": "f87ac4359af0c309f7125212ef29944849f349d372cdd7a7871c28e725ffd7fc",
+  "elapsed_seconds": 2.742
+}

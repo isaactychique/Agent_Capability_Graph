@@ -1,17 +1,17 @@
 {
   "database": "data/acg.sqlite3",
   "all_entities": {
-    "MCPServer": 510,
-    "MCPTool": 55,
+    "MCPServer": 535,
+    "MCPTool": 501,
     "AgentSkill": 275
   },
   "sample": {
-    "MCPServer": 10,
-    "MCPTool": 55,
+    "MCPServer": 35,
+    "MCPTool": 501,
     "AgentSkill": 275
   },
-  "source_records": 854,
-  "observations": 20229,
+  "source_records": 1325,
+  "observations": 28186,
   "release_enrichment": {
     "status": "imported",
     "release_tag": "gitskills-metadata-v1",
@@ -24,5 +24,39 @@
     "field_rows": 885,
     "repositories": 30,
     "policy": "Repository/path plus verified content identity; no name-only or location-only matches."
+  },
+  "sun_keywords": {
+    "tag": "gitskills-keywords-v1",
+    "release_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-keywords-v1",
+    "archive_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/download/gitskills-keywords-v1/gitskills-keywords-v1.zip",
+    "archive_sha256": "a605f010dcaf094381a6a41a9b7b9e8cb50826095fcdda45a1f96a261a937b0f",
+    "manifest_sha256": "ab0df8ba2b1e53ab07a6b54d00995e8be7c7cf304cd3ba53c725abacccf02e22",
+    "cache": "data/imports/sun_releases/gitskills-keywords-v1/tables",
+    "policy": "Pinned complete ZIP and per-table checksums verified; CSV duplicates remain in the archive. No source instructions or business tools executed.",
+    "matched_skills": 1,
+    "keyword_associations": 8,
+    "unique_keywords": 8,
+    "rule_version": "gitskills-tags-v1",
+    "identity_policy": "Verified repository/path/content match, then exact file_sha; never names."
+  },
+  "sun_mcp_release": {
+    "additional_canonical_servers": 25,
+    "archive_sha256": "08910a1cb6c9ac434317950ab0bb9ad110996d650eba1365415861cc5c550ddd",
+    "archive_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/download/mcp-registry-tools-v1/mcp-registry-tools-v1.zip",
+    "cache": "data/imports/sun_releases/mcp-registry-tools-v1/tables",
+    "eligible_registrations": 26804,
+    "existing_registration_matches": 0,
+    "manifest_sha256": "8afd8d73f46d4183612853af0fc0d385b27a37569a0783245cf9f7cc85bac3ec",
+    "policy": {
+      "mcp_new_server_limit": 25,
+      "policy": "Enrich selected existing servers and add at most 25 distinct eligible registrations, retaining all their valid observed tools. Require complete successful tool observations. Never execute source tools.",
+      "selection_order": "SHA-256 of registry name, independent of benchmark task text; development expansion, not a representative sample",
+      "version": 1
+    },
+    "release_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/mcp-registry-tools-v1",
+    "runtime_scope": "Recorded tools/list only. Registry software version is not verified by the handshake; no business calls or authenticated completeness claim.",
+    "selected_registrations": 25,
+    "selected_tool_declarations": 446,
+    "tag": "mcp-registry-tools-v1"
   }
 }

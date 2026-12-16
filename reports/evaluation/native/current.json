@@ -3,5 +3,9 @@
   "skillsbench-agent": "reports/evaluation/native/skillsbench/runs/20261216T131628984230Z",
   "mcp-atlas-reference": "reports/evaluation/native/mcp-atlas/reference/20261216T132143553585Z",
   "mcp-atlas-agent": "reports/evaluation/native/mcp-atlas/runs/20261216T132324598198Z",
-  "mcp-atlas-full-catalog-control": "reports/evaluation/native/mcp-atlas/runs/20261216T132606347132Z"
+  "mcp-atlas-full-catalog-control": "reports/evaluation/native/mcp-atlas/runs/20261216T132606347132Z",
+  "mcp-atlas-automatic-intent": "reports/evaluation/native/mcp-atlas/runs/20261216T181655589192Z",
+  "skillsbench-automatic-intent": "reports/evaluation/native/skillsbench/runs/20261216T181541471027Z",
+  "skillsbench-automatic-intent-schema-error": "reports/evaluation/native/skillsbench/runs/20261216T181331501517Z",
+  "mcp-atlas-automatic-intent-v1": "reports/evaluation/native/mcp-atlas/runs/20261216T181255785122Z"
 }

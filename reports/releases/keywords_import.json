@@ -1,0 +1,27 @@
+{
+  "tag": "gitskills-keywords-v1",
+  "release_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-keywords-v1",
+  "archive_url": "https://github.com/isaactychique/Agent_Capability_Graph/releases/download/gitskills-keywords-v1/gitskills-keywords-v1.zip",
+  "archive_sha256": "a605f010dcaf094381a6a41a9b7b9e8cb50826095fcdda45a1f96a261a937b0f",
+  "manifest_sha256": "ab0df8ba2b1e53ab07a6b54d00995e8be7c7cf304cd3ba53c725abacccf02e22",
+  "cache": "data/imports/sun_releases/gitskills-keywords-v1/tables",
+  "extracted_assets": [
+    "manifest.json",
+    "SHA256SUMS",
+    "content_keywords.parquet",
+    "input_manifest.json",
+    "keyword_statistics.parquet",
+    "pair_changes.parquet",
+    "rules.json",
+    "summary.json",
+    "tag_declarations.parquet",
+    "transformations.parquet",
+    "validation.json"
+  ],
+  "policy": "Pinned complete ZIP and per-table checksums verified; CSV duplicates remain in the archive. No source instructions or business tools executed.",
+  "matched_skills": 1,
+  "keyword_associations": 8,
+  "unique_keywords": 8,
+  "rule_version": "gitskills-tags-v1",
+  "identity_policy": "Verified repository/path/content match, then exact file_sha; never names."
+}

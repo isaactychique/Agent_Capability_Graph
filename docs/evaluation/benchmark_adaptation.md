@@ -39,8 +39,8 @@ prototype deliverable, not evidence of retrieval or execution quality.
 | Keywords | BM25 over names and descriptions; first automatic-reference scores | Broader reference coverage and held-out comparisons |
 | Tags | Declared-tag token overlap; sparse local coverage | Integrate Lin's cleaned, source-backed tags and freeze a new snapshot |
 | Embeddings | Implemented CPU ONNX all-MiniLM-L6-v2, pinned revision and normalized cosine ranking | Reference coverage beyond the Web development task and held-out comparisons |
-| Knowledge graph | Saved capability matching with manually specified task intent; first automatic-reference scores | Controlled information conditions and independent reference checks |
-| MCP discovery server | Implemented exact-concept lookup through stdio, with local JSON inspection and a saved exchange | Agent-client demonstration and later common free-text retrieval interface |
+| Knowledge graph | Manual-intent reference plus automatic query-time concept selection in native pilots; local exploratory reference scores | Held-out automatic-intent comparisons and controlled information conditions |
+| MCP discovery server | Exact lookup and natural-language capability selection through stdio, with saved exchanges and model audits | Common interface with operator-selected retrieval backends |
 | SkillsBench / MCP-Atlas | Pinned task assets, passing fixture references, bounded agents and automatic task checks | More tasks/repeats, stronger identity mappings and controlled intent conditions |
 | Final report / defense | Weekly reports and demonstration guides exist | Research report following the outline below, with measured results and limitations |
 
@@ -153,12 +153,15 @@ interface is:
 | `list_capabilities(vocabulary="fixed")` | Return concept identifiers, labels, definitions and vocabulary membership, distinguishing fixed concepts from legacy detailed concepts |
 | `find_by_capability(capability_id, resource_kind, top_k)` | Find recorded Skills or MCP tools associated with that concept, using a documented ranking |
 | `get_resource(resource_id)` | Return the selected resource's recorded metadata, capability assertions, sources and review status |
+| `search_resources(query, resource_kind, top_k)` | Select existing concepts automatically with the configured LLM, then retrieve exact recorded matches and evidence |
 
-Later, a common `search_resources(query, resource_kind, top_k)` interface can
-dispatch to BM25, tags, embeddings or KG retrieval. For controlled experiments,
-choose the backend in the run configuration and keep the agent-facing schema
-unchanged. The natural-language KG adapter is still to implement and evaluate;
-current manual task intents remain an explicitly separate experimental condition.
+The natural-language KG adapter is implemented with a versioned prompt and saved
+input/output/code/graph hashes. Native adapters expose it as `graph_auto_intent`,
+separate from manual intent. Its input excludes manual decompositions and answer
+claims. Extending the same MCP schema to operator-selected BM25/tag/embedding
+backends remains future work; an agent must not choose its evaluation condition.
+Query-time LLM selection also adds model usage to KG retrieval costs and does not
+remove the richer source information already encoded in graph annotations.
 
 For example, an agent seeking PDF extraction can list the available concepts,
 request matching resources, and inspect the evidence before selecting a package
@@ -180,7 +183,7 @@ request → retrieval → source inspection; the later execution experiment shou
 show retrieval → resource loading → agent action → task verification.
 
 The service is implemented in `src/acg/discovery.py`, exposed through
-`pipeline.py discover capabilities|find|resource|serve|demo`. Optional MCP SDK
+`pipeline.py discover capabilities|find|resource|search|serve|demo`. Optional MCP SDK
 support uses `requirements-mcp.txt` in the same project environment. The
 [MCP guide](../demos/mcp_discovery.md) gives client configuration and a saved
 local stdio demonstration. The separate native-task adapters execute selected
@@ -239,7 +242,7 @@ general task-success comparison.
    new versioned snapshot for controlled information conditions. Keep unseen test
    tasks separate from the development tasks and vocabulary tuning.
 4. Extend the completed native pilots beyond one task/trial, add repeated actor
-   runs and evaluate automated intent mapping. Preserve original failures and
+   runs and extend the automatic-intent development pilot to held-out cases. Preserve original failures and
    distinguish task failure, missing metadata and environment errors.
 5. Write the final report around the measured outcomes, then prepare a defense
    demonstration that distinguishes data modelling, retrieval and execution.

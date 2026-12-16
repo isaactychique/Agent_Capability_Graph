@@ -1,8 +1,8 @@
 {
   "development-all": {
-    "directory": "reports/evaluation/20261216T124636353107Z",
+    "directory": "reports/evaluation/20261216T192122032725Z",
     "tasks": 12,
-    "snapshot": "/home/dakiotychique17/EURECOM_PROJECT/Agent_Capability_Graph/data/evaluation/discovery/snapshot-v2",
+    "snapshot": "/home/dakiotychique17/EURECOM_PROJECT/Agent_Capability_Graph/data/evaluation/discovery/snapshot-v3-sun",
     "judgment_status": "pending"
   },
   "dev-tool-web": {
@@ -15,5 +15,11 @@
       "metrics": "reports/evaluation/20261216T123224798053Z/metrics.assistant-proposal.json",
       "status": "exploratory_unreviewed"
     }
+  },
+  "pre-sun-development-all": {
+    "directory": "reports/evaluation/20261216T124636353107Z",
+    "tasks": 12,
+    "snapshot": "/home/dakiotychique17/EURECOM_PROJECT/Agent_Capability_Graph/data/evaluation/discovery/snapshot-v2",
+    "judgment_status": "pending"
   }
 }

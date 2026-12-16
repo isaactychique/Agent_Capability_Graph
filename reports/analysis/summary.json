@@ -1,10 +1,15 @@
 {
-  "graph_sha256": "ece0ce165e0c845038912d3d8b6ebd66038a6ade16099049ec477e8778bd39ed",
-  "coverage_sha256": "f07a10da5d55537a5faa1267e9733bbd064a5e970e1d5dccd6a234823f03dd79",
-  "zero_result_executions": 7,
+  "graph_sha256": "67a64782f63f85f5adaa2b5b3918a052f0e89f40d8a7f50352bf112d5ac91c4b",
+  "coverage_sha256": "4ee2cfcdc3ff92a4dd51c1e77485c12dd3bd292defb7ab4c2ec3d05f9e24395e",
+  "zero_result_executions": 5,
   "excluded_without_saved_llm_request": 0,
   "suggestions": 5,
   "known_authentication_values": [
     "unknown"
-  ]
+  ],
+  "recorded_mcp_hint_counts": {
+    "readOnlyHint": 333,
+    "destructiveHint": 278,
+    "openWorldHint": 302
+  }
 }

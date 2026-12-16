@@ -1,6 +1,6 @@
 # Meeting briefing — current project status
 
-Updated December 16, 2026 with MCP discovery, four-method retrieval and native-task pilots.
+Updated December 16, 2026 with MCP discovery, retrieval/native pilots and Sun's release integration.
 Cleanup, ontology audit and complete existing test-run evidence date from December 10.
 Presentation language: English. Use saved artifacts for the demonstration.
 
@@ -33,7 +33,8 @@ Presentation language: English. Use saved artifacts for the demonstration.
 2. **Exclusions have been investigated:** the original 23 cases yielded 17
    classifications, four suggestion-only results and two abstentions; review is pending.
 3. **Evaluation now has executable infrastructure:** frozen candidates, development
-   rankings and versioned public inventories; effectiveness is not measured yet.
+   rankings, versioned public inventories and automatically checked native pilots;
+   held-out effectiveness and generalization remain unmeasured.
 
 ## What changed since the previous meeting
 
@@ -50,10 +51,11 @@ Presentation language: English. Use saved artifacts for the demonstration.
 
 ## Current snapshot
 
-The graph has **43,326 triples**. Use `reports/corpus/summary.json` for its hash and
+The graph has **51,665 triples**. Use `reports/corpus/summary.json` for its hash and
 `reports/analysis/standard_properties_audit.json` for migration consistency.
-The current graph contains 10 servers, 55 tools, 269 Skills and 719 capability
-assertions, all candidates. Six Skills remain outside the query RDF but stay in
+The current graph contains 35 servers, 501 tools, 269 Skills and 719 capability
+assertions, all candidates. Of those resources, the 25 newly added servers and
+446 new tools have no capability mapping yet. Six Skills remain outside the query RDF but stay in
 SQLite. The fixed scheme has 20 top concepts and no broader/narrower hierarchy.
 The graph combines 154 detailed legacy concepts with 19 selected fixed concepts.
 
@@ -64,11 +66,13 @@ All 595 source-linked property statements have a corresponding direct triple;
 no generic top-level standard-field observation remains on a Skill.
 
 The 27 atomic competency questions have 32 parameterized executions. The latest
-coverage report distinguishes 25 executions with bindings and seven empty ones.
-Structural and retained-resource coverage SHACL pass. No result is presented as
+coverage report distinguishes 27 executions with bindings and five empty ones.
+CQ08 now returns 185 output-schema bindings; its previous zero was a data gap.
+Structural SHACL passes; coverage flags 471 new unclassified MCP resources.
+No result is presented as
 a human-approved capability or a runtime test of an MCP server.
 
-## Quality checks completed today
+## Quality checks recorded on December 10
 
 | Check | Result | Evidence |
 | --- | --- | --- |
@@ -240,17 +244,51 @@ framework execution. Source hashes, model conversations, tool outputs, checks an
 the additional-control status are retained; see the
 [native guide](../evaluation/native_workflow.md).
 
-## Seven empty executions
+### Automatic request-to-capability selection
+
+The new `search_resources` MCP tool maps free text to recorded capability IDs
+with the configured EURECOM model. It validates IDs/schema/exact request quotes,
+then returns graph matches with evidence. The saved Web exchange finds
+`brave_web_search` without a manually supplied concept, but the latest exchange
+also returns `fetch`, an overbroad match for Web search. This is a semantic intent
+error that passes structural validation. Each query preserves its
+prompt, raw response, selected concepts, code and graph hashes.
+
+The separate native `graph_auto_intent` condition uses the original task prompt
+and eligible concept catalogue, without expected answers or the manual intent.
+The MCP-Atlas development case passes both checks after automatically selecting
+file search, directory listing and Git-history reading. Its initial actor usage
+is 6,675 prompt tokens plus 1,358 selector tokens (8,033 total); use the consolidated
+table for later runs. One schema-invalid SkillsBench selector response was
+rejected and retained; v1.1 uses a forced function schema. These already-inspected
+cases are development evidence, not held-out results or general superiority.
+
+The current v1.1 MCP case also succeeds: 1,943 selector plus 5,503 actor prompt
+tokens (7,446 total). The v1.1 SkillsBench selector chooses local `docx`; the
+actor reaches eight turns without producing the final Word file. Its trace shows
+missing `defusedxml` for a Skill helper in the offline container. The verifier's
+18 setup errors reflect the absent output, not 18 wrong field values. Keep this
+runtime/dependency failure distinct from successful capability selection and
+the earlier schema-rejected model response. Both current run folders and that
+rejected development attempt are indexed in the native results navigation file.
+
+## Five empty executions after the release import
 
 | Query | Cause/action |
 | --- | --- |
-| CQ08 output schemas | Source data missing; collect exposed schemas |
 | CQ09 resources | No collected resources/list inventory |
 | CQ10 prompts | No collected prompts/list inventory |
 | CQ12 authentication | Existing signals are unknown/assertion-level; explicit requirements needed |
 | CQ13 risks | No source-backed risk signal data |
-| CQ19 unclassified retained resources | Expected after filtering; inspect SQLite and exclusions |
 | CQ23 disable-model-invocation | No explicit declaration; absence does not mean false |
+
+CQ08 and CQ19 are now nonempty. CQ19 reports the 446 new tools and 25 servers
+without recorded capabilities; that is pending annotation, not a structural error.
+The newly imported remote observations are metadata, not services executed by
+our agent. Eight cleaned keywords join to `phoenix-observability`; no name-only
+tag matching was used. Source hashes, selection and a recovery archive are listed
+in `reports/releases/integration.json`. New 776-candidate rankings have no labels;
+the old 55-tool Web scores remain separate.
 
 ## Files to keep open
 
@@ -271,8 +309,9 @@ the additional-control status are retained; see the
 
 - All assertions remain candidates; quote verification is not semantic approval.
 - SkillsBench/MCP-Atlas task adapters ran one case each with automatic checks.
-  This is not official full-framework execution or general accuracy; KG intent
-  is manual, package/tool eligibility is restricted and actor trials are not repeated.
+  This is not official full-framework execution or general accuracy; manual and
+  automatic intent conditions remain separate, package/tool eligibility is
+  restricted and trials are insufficient for a statistical comparison.
 - The December 10 regression run passed all 52 existing tests and eight targeted
   checks; dedicated evaluator tests and semantic review are still outstanding.
 - The local 35.66-second benchmark describes an earlier graph and one repetition.
