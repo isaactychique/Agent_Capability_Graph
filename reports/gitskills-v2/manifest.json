@@ -1,0 +1,204 @@
+{
+  "assets": {
+    "CLEANING.md": {
+      "bytes": 9303,
+      "sha256": "a24aef7a1f5e9d66017c8db6eaf5945570f7d8f5ca9cf48aec710524da392701"
+    },
+    "DICTIONARY.md": {
+      "bytes": 5873,
+      "sha256": "1974b23284053645b92096dcac2d16d785d8d910e152cd5c6bd4f01a9b787ce5"
+    },
+    "README.md": {
+      "bytes": 4721,
+      "sha256": "2aebbefd7c4c77784f6463accb508bdd5ed75171831624a94b02c1df2e00e15b"
+    },
+    "RESULTS.md": {
+      "bytes": 4416,
+      "sha256": "d0d53f7a618ee8e6ba01010d0d100f7e4a28b113dd4aa93b8ac0d9c351468532"
+    },
+    "activation_phrases.parquet": {
+      "bytes": 6503392,
+      "columns": {
+        "evidence_count": "BIGINT",
+        "fields_json": "VARCHAR",
+        "file_sha": "VARCHAR",
+        "kind": "VARCHAR",
+        "phrase": "VARCHAR",
+        "role": "VARCHAR",
+        "scopes_json": "VARCHAR"
+      },
+      "contents": 73678,
+      "rows": 353235,
+      "sha256": "fee4d25a2d10289ce226d6ceeaf7324bb459844d0d1b4878556d9015c88c6c42"
+    },
+    "capability_evidence.parquet": {
+      "bytes": 2370866,
+      "columns": {
+        "evidence_text": "VARCHAR",
+        "evidence_type": "VARCHAR",
+        "field": "VARCHAR",
+        "file_sha": "VARCHAR",
+        "kind": "VARCHAR",
+        "member_path": "VARCHAR",
+        "scope": "VARCHAR",
+        "segment_index": "INTEGER",
+        "value_sha256": "VARCHAR"
+      },
+      "contents": 38629,
+      "rows": 57276,
+      "sha256": "4bc69488dd890f5a5b99066e9c6257bfad94dee2b5520b41a22f53c8d9b5d7df"
+    },
+    "content_classifications.parquet": {
+      "bytes": 6422443,
+      "columns": {
+        "evidence_count": "BIGINT",
+        "fields_json": "VARCHAR",
+        "file_sha": "VARCHAR",
+        "kind": "VARCHAR",
+        "label": "VARCHAR",
+        "scopes_json": "VARCHAR"
+      },
+      "contents": 201969,
+      "rows": 471897,
+      "sha256": "53a8b3def102c9f94db5eefa8591c1bbb041bc4a1478a9062a01549adf6176ce"
+    },
+    "content_keywords.parquet": {
+      "bytes": 9050577,
+      "columns": {
+        "evidence_count": "BIGINT",
+        "expanded_abbreviation": "BOOLEAN",
+        "fields_json": "VARCHAR",
+        "file_sha": "VARCHAR",
+        "from_keywords": "BOOLEAN",
+        "from_tags": "BOOLEAN",
+        "from_topics": "BOOLEAN",
+        "keyword": "VARCHAR",
+        "possible_list": "BOOLEAN",
+        "rule_version": "VARCHAR",
+        "scopes_json": "VARCHAR"
+      },
+      "contents": 172667,
+      "rows": 941005,
+      "sha256": "97eab99ca01561982e51cff8404a8103ed46360126c598a5415f5f308fa4aa75"
+    },
+    "examples.sql": {
+      "bytes": 2271,
+      "sha256": "82749b77f89aac398b0cfe8181f23034a7209bdc807bab044229b9ffa7cb6f13"
+    },
+    "field_coverage.csv": {
+      "bytes": 22319,
+      "sha256": "6487bce2b2d9d3c71a351aaa268e7aea4b4085ba66b864f97c6a25f61646fa09"
+    },
+    "keyword_sources.csv": {
+      "bytes": 7466,
+      "sha256": "481f48a1a58944d00a5bcff0340664a1f0dd25234e937f2b265aa0a2c286473d"
+    },
+    "keyword_statistics.parquet": {
+      "bytes": 788072,
+      "columns": {
+        "base_form_count": "BIGINT",
+        "content_count": "BIGINT",
+        "cross_scope_contents": "BIGINT",
+        "evidence_count": "BIGINT",
+        "keyword": "VARCHAR",
+        "keyword_contents": "BIGINT",
+        "raw_form_count": "BIGINT",
+        "tag_contents": "BIGINT",
+        "topic_contents": "BIGINT"
+      },
+      "contents": null,
+      "rows": 107126,
+      "sha256": "184cb03ca8905b708c0151e06e7566287a37bd84addaa5eb1307e923c0c60d79"
+    },
+    "pair_changes.parquet": {
+      "bytes": 5574877,
+      "columns": {
+        "change_type": "VARCHAR",
+        "file_sha": "VARCHAR",
+        "keyword": "VARCHAR"
+      },
+      "contents": 113205,
+      "rows": 571149,
+      "sha256": "99904d6f2a119512e3b95931109f3b649beb7da151a5fea3f42c004b9707bfc6"
+    },
+    "rules.json": {
+      "bytes": 3138,
+      "sha256": "f6b773ec7f0994e9ead8276dd4f690efa3990c84c1fef5d3dd2e2a1154929c98"
+    },
+    "source_fields.parquet": {
+      "bytes": 25900998,
+      "columns": {
+        "events": "BIGINT",
+        "field": "VARCHAR",
+        "field_key": "VARCHAR",
+        "file_sha": "VARCHAR",
+        "kept": "BIGINT",
+        "keyword_value_json": "VARCHAR",
+        "scope": "VARCHAR",
+        "value_encoding": "VARCHAR",
+        "value_sha256": "VARCHAR",
+        "value_state": "VARCHAR",
+        "value_type": "VARCHAR",
+        "withheld": "BOOLEAN"
+      },
+      "contents": 345683,
+      "rows": 579925,
+      "sha256": "c88fe72d3547d4ca8c0b245988fef6eca9ded0d1a6023f38eb9c88f27fa59f92"
+    },
+    "summary.json": {
+      "bytes": 34192,
+      "sha256": "5743d9ac25997741f511acdae923da696fca2947942e2571f27f5c6f2da1d804"
+    },
+    "transformations.parquet": {
+      "bytes": 48767660,
+      "columns": {
+        "base": "VARCHAR",
+        "context_basis": "VARCHAR",
+        "family": "VARCHAR",
+        "field": "VARCHAR",
+        "file_sha": "VARCHAR",
+        "flags_json": "VARCHAR",
+        "kind": "VARCHAR",
+        "member_path": "VARCHAR",
+        "normalized": "VARCHAR",
+        "raw_segment": "VARCHAR",
+        "scope": "VARCHAR",
+        "segment_index": "INTEGER",
+        "source_path": "VARCHAR",
+        "status": "VARCHAR"
+      },
+      "contents": 345683,
+      "rows": 1859855,
+      "sha256": "8cd6c00f58c719805701af08b2c025a75ccf781b05b666fa48acde55d3c3f703"
+    },
+    "validation.json": {
+      "bytes": 2007,
+      "sha256": "ddb0261cec2a5b2748f9865b9c6056460b598b5b6bf9948b455d72480ed2440c"
+    }
+  },
+  "baseline_manifest_sha256": "ab0df8ba2b1e53ab07a6b54d00995e8be7c7cf304cd3ba53c725abacccf02e22",
+  "baseline_release": "https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-keywords-v1",
+  "dataset": "gitskills-keywords",
+  "implementation_sha256": {
+    "__init__.py": "afa4dd6d7e05e3537be01ec889e14d7b9c22ba6d2912f1f0b17dd575c9b8896e",
+    "__main__.py": "f3a634dd5f5d0280664577fb2ea7be791f65121c02e44348faf809b888524f54",
+    "aggregate.py": "1e00b6be540096593d221a64da6fbb1ef34098b821aa96d2131665841bd164aa",
+    "checks.py": "98187c5fcde06f4af671b1fa2b1c776dc594f0e3bb6c6ba1ac77753f05224af4",
+    "extract.py": "db3f4a56a6ef90ebaf9cd91efdf935918a00852b08774f4643b11d2ef4364d9b",
+    "inputs.py": "c0739c38c40d0f9dc1a96b69f7a1bb069368c10fb28aca710962b1e07b7ab8ff",
+    "normalize.py": "8f539eba7fbbe0ad6f60ce1a16881188e395c9d93a5bc20f6e15fc1880eff960",
+    "report.py": "813b179c245f01459742f38092ca2a5340975c943db53efb402b42f90c617edd"
+  },
+  "input_dataset_revision": "ebab17454a7c236f8f26b183567f1a126f42e3f8",
+  "input_manifest_sha256": "da57678ed60b45b9a558154e950509be3da727a63ec8d030d50f4d5778faa34f",
+  "metadata_release": "https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-metadata-v1",
+  "runtime": {
+    "duckdb": "2.0.1",
+    "python": "3.14.0",
+    "unicode": "16.0.0"
+  },
+  "sample_selection": null,
+  "schema_version": 2,
+  "scope": "full",
+  "version": "gitskills-keywords-v2"
+}

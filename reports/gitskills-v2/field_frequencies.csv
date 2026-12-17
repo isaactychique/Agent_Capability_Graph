@@ -1,0 +1,111 @@
+field,position,field_value,files_with_value,files_with_field,distinct_values,percent_of_files_with_field
+capabilities,1,self validating,73,2001,5041,3.65
+capabilities,2,sends notifications,60,2001,5041,3.0
+capabilities,3,external api,51,2001,5041,2.55
+capabilities,4,task automation,43,2001,5041,2.15
+capabilities,5,template management,24,2001,5041,1.2
+capabilities,6,intelligent assistance,23,2001,5041,1.15
+capabilities,7,multi agent code review,23,2001,5041,1.15
+capabilities,8,architecture optimization,22,2001,5041,1.1
+capabilities,9,cross repository coordination,22,2001,5041,1.1
+capabilities,10,distributed workflows,22,2001,5041,1.1
+category,1,development,3241,112252,6473,2.89
+category,2,backend,2118,112252,6473,1.89
+category,3,devops,2072,112252,6473,1.85
+category,4,security,2003,112252,6473,1.78
+category,5,frontend,1659,112252,6473,1.48
+category,6,general,1625,112252,6473,1.45
+category,7,python tools,1519,112252,6473,1.35
+category,8,marketing,1476,112252,6473,1.31
+category,9,workflow,1410,112252,6473,1.26
+category,10,business,1366,112252,6473,1.22
+domain,1,cybersecurity,12902,37985,3003,33.97
+domain,2,security,836,37985,3003,2.2
+domain,3,enterprise,669,37985,3003,1.76
+domain,4,science,648,37985,3003,1.71
+domain,5,business,637,37985,3003,1.68
+domain,6,coding,586,37985,3003,1.54
+domain,7,cognitive,562,37985,3003,1.48
+domain,8,infrastructure,476,37985,3003,1.25
+domain,9,moramvenkatasatyajaswanth,340,37985,3003,0.9
+domain,10,general,335,37985,3003,0.88
+keywords,1,android,211,8292,30175,2.54
+keywords,2,reinforcement learning,191,8292,30175,2.3
+keywords,3,performance,150,8292,30175,1.81
+keywords,4,architecture,142,8292,30175,1.71
+keywords,5,testing,138,8292,30175,1.66
+keywords,6,automation,136,8292,30175,1.64
+keywords,7,mcp,134,8292,30175,1.62
+keywords,8,security,130,8292,30175,1.57
+keywords,9,agent,121,8292,30175,1.46
+keywords,10,reasoning,121,8292,30175,1.46
+platforms,1,linux,11152,16047,336,69.5
+platforms,2,macos,11004,16047,336,68.57
+platforms,3,windows,9081,16047,336,56.59
+platforms,4,claude code,1962,16047,336,12.23
+platforms,5,cursor,817,16047,336,5.09
+platforms,6,codex,631,16047,336,3.93
+platforms,7,gemini cli,579,16047,336,3.61
+platforms,8,all,560,16047,336,3.49
+platforms,9,chatgpt,439,16047,336,2.74
+platforms,10,claude,436,16047,336,2.72
+subdomain,1,cloud security,962,13227,297,7.27
+subdomain,2,threat hunting,873,13227,297,6.6
+subdomain,3,threat intelligence,788,13227,297,5.96
+subdomain,4,web application security,697,13227,297,5.27
+subdomain,5,network security,671,13227,297,5.07
+subdomain,6,malware analysis,650,13227,297,4.91
+subdomain,7,digital forensics,613,13227,297,4.63
+subdomain,8,identity access management,527,13227,297,3.98
+subdomain,9,soc operations,504,13227,297,3.81
+subdomain,10,container security,447,13227,297,3.38
+tech_stack,1,linux,2700,6164,137,43.8
+tech_stack,2,kubernetes,1315,6164,137,21.33
+tech_stack,3,windows,1170,6164,137,18.98
+tech_stack,4,aws,1159,6164,137,18.8
+tech_stack,5,gcp,1142,6164,137,18.53
+tech_stack,6,azure,1081,6164,137,17.54
+tech_stack,7,ubuntu,948,6164,137,15.38
+tech_stack,8,any,515,6164,137,8.35
+tech_stack,9,java,363,6164,137,5.89
+tech_stack,10,tomcat,356,6164,137,5.78
+tools,1,Read,7374,32781,13479,22.49
+tools,2,cursor,6867,32781,13479,20.95
+tools,3,claude-code,5854,32781,13479,17.86
+tools,4,codex-cli,5763,32781,13479,17.58
+tools,5,gemini-cli,5752,32781,13479,17.55
+tools,6,Bash,5654,32781,13479,17.25
+tools,7,Write,4843,32781,13479,14.77
+tools,8,opencode,4749,32781,13479,14.49
+tools,9,Grep,4639,32781,13479,14.15
+tools,10,Glob,4579,32781,13479,13.97
+topics,1,architecture,11,309,1859,3.56
+topics,2,hooks,9,309,1859,2.91
+topics,3,performance,8,309,1859,2.59
+topics,4,agents,7,309,1859,2.27
+topics,5,feedback,7,309,1859,2.27
+topics,6,react patterns,7,309,1859,2.27
+topics,7,code review,6,309,1859,1.94
+topics,8,dtri,6,309,1859,1.94
+topics,9,permissions,6,309,1859,1.94
+topics,10,rdtii,6,309,1859,1.94
+triggers,1,uncategorized,850,46632,168575,1.82
+triggers,2,api,345,46632,168575,0.74
+triggers,3,http,319,46632,168575,0.68
+triggers,4,log,307,46632,168575,0.66
+triggers,5,code review,278,46632,168575,0.6
+triggers,6,yes human task,276,46632,168575,0.59
+triggers,7,endpoint,257,46632,168575,0.55
+triggers,8,authentication,256,46632,168575,0.55
+triggers,9,incident,218,46632,168575,0.47
+triggers,10,cloud,212,46632,168575,0.45
+when_to_use,1,Use when the user mentions PDF in any context — extracting text from,21,14547,12319,0.14
+when_to_use,2,"Use when auditing a page's on-page SEO health, checking heading structure, keyword placement, image optimization, or content quality signals.",13,14547,12319,0.09
+when_to_use,3,"Use when analyzing search engine results pages, SERP features, featured snippets, People Also Ask, or understanding ranking patterns for a query.",11,14547,12319,0.08
+when_to_use,4,"Use when finding content gaps between two domains, discovering missing topics, or identifying coverage holes versus competitors.",11,14547,12319,0.08
+when_to_use,5,"Use when tracking keyword rankings, monitoring position changes, comparing ranking snapshots, or detecting ranking drops.",11,14547,12319,0.08
+when_to_use,6,"the user needs web search, research, source discovery, or content extraction",11,14547,12319,0.08
+when_to_use,7,"Use when analyzing competitor SEO strategy, comparing domains, benchmarking against competitors, or finding competitor keywords and content gaps.",10,14547,12319,0.07
+when_to_use,8,Use when auditing content quality before publishing. Runs CORE-EEAT 80-item scoring with veto checks. Also when the user asks for E-E-A-T analysis or publish readiness.,10,14547,12319,0.07
+when_to_use,9,"When the user says 'remember this', 'save this for later', 'don't forget', or when starting a new session and needing to recall past context. Also when /remember workflow is invoked.",10,14547,12319,0.07
+when_to_use,10,"When working with, reading, reviewing, comparing, debugging or analyzing C code that has adopted -fbounds-safety or wants to adopt it. Key syntax to look for Bounds annotations (__counted_by, __counted_by_or_null, __sized_by, __sized_by_or_null, __ended_by, __single, __indexable, __bidi_indexable, __unsafe_indexable, __null_terminated, __terminated_by), its helper functions (e.g.: __unsafe_forge_bidi_indexable, __unsafe_forge_single, __null_terminated_to_indexable, __unsafe_null_terminated_to_indexable, __unsafe_null_terminated_from_indexable) or other macros (e.g. __ptrcheck_abi_assume_single) or includes of ""ptrcheck.h"".",10,14547,12319,0.07

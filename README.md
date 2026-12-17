@@ -14,6 +14,12 @@ For presentation: [meeting brief](docs/demos/meeting_brief.md),
 [latest weekly report](docs/seventh_progress_report.pdf)
 ([LaTeX](docs/seventh_progress_report.tex)). Full [documentation index](docs/README.md).
 
+## GitSkills metadata releases
+
+[Metadata v1](https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-metadata-v1) supplies the file hashes shared by [Keywords v1](https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-keywords-v1) and [Keywords v2](https://github.com/isaactychique/Agent_Capability_Graph/releases/tag/gitskills-keywords-v2).
+The [v2 data guide](docs/data/gitskills_v2/README.md) covers normalized keywords, classifications, activation conditions and capability evidence.
+See the [release statistics](reports/gitskills-v2/README.md) for field frequencies and validation. The graph snapshot below retains its existing inputs.
+
 ## Current snapshot — December 16, 2026
 
 | Resource | Canonical SQLite | Query RDF |
