@@ -1,0 +1,157 @@
+{
+  "context_expansions": {
+    "llm": [
+      "large language model",
+      "(?i)\\blarge[ _-]language[ _-]models?\\b|大语言模型"
+    ],
+    "ml": [
+      "machine learning",
+      "(?i)\\b(?:machine[ _-]learning|scikit[ _-]?learn|tensorflow|pytorch|automl|deep[ _-]learning|ml (?:models?|engineering|pipelines?|training|datasets?|algorithms?))\\b|机器学习"
+    ],
+    "nlp": [
+      "natural language processing",
+      "(?i)\\bnatural[ _-]language[ _-]processing\\b|自然语言处理"
+    ],
+    "tts": [
+      "text to speech",
+      "(?i)\\b(?:text[ _-]to[ _-]speech|speech synthesis)\\b|语音合成|文本转语音"
+    ]
+  },
+  "detail": "CLEANING.md",
+  "excluded_placeholders": [
+    "",
+    "-",
+    "--",
+    "...",
+    "insert domain",
+    "keyword1",
+    "keyword2",
+    "keyword3",
+    "n/a",
+    "none",
+    "null",
+    "tag1",
+    "tag2",
+    "tag3",
+    "tbd",
+    "undefined",
+    "your tags here"
+  ],
+  "implementation": "acg.gitskills_v2",
+  "protected_ids": "(?i)(?:.*[-_]\\d.*|\\d+[-_].*|[a-z]{2,3}[-_](?:us|gb|cn|tw|jp|hk|kr|ca|es|fr|pt|br|mx|de|it|ru|au|in|sg|hans|hant)|(?:cve|cwe|ghsa|iso|rfc|sha|utf|gpt|hmac|aes|tls|http|mitre)[-_].*)",
+  "version": "gitskills-keywords-v2",
+  "whole_label_rewrites": {
+    "ai": [
+      "artificial intelligence",
+      "人工智能",
+      "a.i.",
+      "a.i"
+    ],
+    "ci/cd": [
+      "ci cd",
+      "cicd",
+      "ci / cd",
+      "continuous integration/continuous delivery"
+    ],
+    "code review": [
+      "codereview"
+    ],
+    "computer vision": [
+      "计算机视觉"
+    ],
+    "container validation": [
+      "容器验证"
+    ],
+    "d3.js": [
+      "d3js",
+      "d3 js"
+    ],
+    "data analysis": [
+      "数据分析"
+    ],
+    "deep learning": [
+      "deeplearning",
+      "深度学习"
+    ],
+    "devops": [
+      "dev ops"
+    ],
+    "express.js": [
+      "expressjs",
+      "express js"
+    ],
+    "github": [
+      "git hub"
+    ],
+    "github actions": [
+      "githubactions"
+    ],
+    "gitlab": [
+      "git lab"
+    ],
+    "javascript": [
+      "java script"
+    ],
+    "kubernetes": [
+      "k8s"
+    ],
+    "large language model": [
+      "大语言模型"
+    ],
+    "machine learning": [
+      "machinelearning",
+      "机器学习"
+    ],
+    "natural language processing": [
+      "自然语言处理"
+    ],
+    "next.js": [
+      "nextjs",
+      "next js"
+    ],
+    "node.js": [
+      "nodejs",
+      "node js"
+    ],
+    "nuxt.js": [
+      "nuxtjs",
+      "nuxt js"
+    ],
+    "postgresql": [
+      "postgres",
+      "postgre sql"
+    ],
+    "prompt chain": [
+      "提示词链"
+    ],
+    "react.js": [
+      "reactjs",
+      "react js"
+    ],
+    "speech to text": [
+      "speech2text",
+      "语音转文字"
+    ],
+    "text to speech": [
+      "text2speech",
+      "文本转语音"
+    ],
+    "typescript": [
+      "type script"
+    ],
+    "unit testing": [
+      "单元测试"
+    ],
+    "vue.js": [
+      "vuejs",
+      "vue js"
+    ],
+    "web scraping": [
+      "webscraping"
+    ],
+    "web search": [
+      "websearch"
+    ]
+  },
+  "word_pattern": "[^\\W_]+(?:[ ]*[-_][ ]*[^\\W_]+| +[^\\W_]+)+"
+}

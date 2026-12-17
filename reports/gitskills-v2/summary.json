@@ -1,0 +1,1548 @@
+{
+  "added_contents": 28277,
+  "both_scopes": 1102,
+  "changed_by_separator_contents": 99137,
+  "contents_in_multiple_base_groups": 72124,
+  "context_expansions": [
+    {
+      "base": "llm",
+      "contents": 37,
+      "normalized": "large language model"
+    },
+    {
+      "base": "ml",
+      "contents": 108,
+      "normalized": "machine learning"
+    },
+    {
+      "base": "nlp",
+      "contents": 15,
+      "normalized": "natural language processing"
+    },
+    {
+      "base": "tts",
+      "contents": 105,
+      "normalized": "text to speech"
+    }
+  ],
+  "coverage": {
+    "any_kept_text_or_identifier": 337257,
+    "declared_capability_text": 2518,
+    "keyword_or_any_classification": 283280,
+    "keyword_or_category_or_domain": 251063,
+    "negative_context": 2108
+  },
+  "description_join": 1653746,
+  "examples": [
+    {
+      "contents": 4810,
+      "keyword": "ai",
+      "spellings": "ai (4793) / artificial intelligence (7) / 人工智能 (7) / artificial-intelligence (5)"
+    },
+    {
+      "contents": 2530,
+      "keyword": "kubernetes",
+      "spellings": "kubernetes (2496) / k8s (140)"
+    },
+    {
+      "contents": 1530,
+      "keyword": "code review",
+      "spellings": "code-review (1467) / code review (63) / codereview (1)"
+    },
+    {
+      "contents": 1404,
+      "keyword": "ci/cd",
+      "spellings": "ci-cd (915) / cicd (319) / ci/cd (171) / ci cd (1) / ci_cd (1)"
+    },
+    {
+      "contents": 999,
+      "keyword": "social media",
+      "spellings": "social-media (933) / social media (65) / social_media (1)"
+    },
+    {
+      "contents": 729,
+      "keyword": "cloud security",
+      "spellings": "cloud-security (729)"
+    },
+    {
+      "contents": 692,
+      "keyword": "project management",
+      "spellings": "project-management (575) / project management (116) / project_management (1)"
+    },
+    {
+      "contents": 647,
+      "keyword": "access control",
+      "spellings": "access-control (637) / access control (9) / access_control (1)"
+    },
+    {
+      "contents": 617,
+      "keyword": "best practices",
+      "spellings": "best-practices (505) / best practices (111) / best_practices (1)"
+    },
+    {
+      "contents": 599,
+      "keyword": "postgresql",
+      "spellings": "postgresql (373) / postgres (242)"
+    },
+    {
+      "contents": 440,
+      "keyword": "deep learning",
+      "spellings": "deep-learning (387) / deep learning (41) / 深度学习 (12)"
+    },
+    {
+      "contents": 431,
+      "keyword": "machine learning",
+      "spellings": "machine-learning (282) / ml (108) / machine learning (44) / 机器学习 (6)"
+    },
+    {
+      "contents": 405,
+      "keyword": "github actions",
+      "spellings": "github-actions (385) / github actions (21) / github_actions (1)"
+    },
+    {
+      "contents": 404,
+      "keyword": "computer vision",
+      "spellings": "computer-vision (265) / computer vision (136) / 计算机视觉 (3)"
+    },
+    {
+      "contents": 381,
+      "keyword": "node.js",
+      "spellings": "nodejs (327) / node-js (30) / node.js (24)"
+    },
+    {
+      "contents": 375,
+      "keyword": "software development",
+      "spellings": "software-development (371) / software development (4)"
+    },
+    {
+      "contents": 254,
+      "keyword": "web search",
+      "spellings": "web-search (244) / web search (8) / websearch (2)"
+    },
+    {
+      "contents": 215,
+      "keyword": "data analysis",
+      "spellings": "data-analysis (139) / 数据分析 (47) / data analysis (29)"
+    },
+    {
+      "contents": 121,
+      "keyword": "text to speech",
+      "spellings": "tts (105) / text-to-speech (49) / text to speech (1)"
+    },
+    {
+      "contents": 98,
+      "keyword": "unit testing",
+      "spellings": "unit-testing (84) / 单元测试 (9) / unit testing (5)"
+    },
+    {
+      "contents": 38,
+      "keyword": "large language model",
+      "spellings": "llm (37) / large-language-model (1)"
+    },
+    {
+      "contents": 19,
+      "keyword": "natural language processing",
+      "spellings": "nlp (15) / natural language processing (8) / natural-language-processing (2) / 自然语言处理 (2)"
+    },
+    {
+      "contents": 4,
+      "keyword": "prompt chain",
+      "spellings": "prompt-chain (4) / prompt chain (1)"
+    },
+    {
+      "contents": 1,
+      "keyword": "container validation",
+      "spellings": "container-validation (1) / 容器验证 (1)"
+    }
+  ],
+  "groups_with_multiple_base_forms": 4946,
+  "groups_with_multiple_raw_forms": 13653,
+  "kept_keyword_events": 951581,
+  "keyword_flags": [
+    {
+      "contents": 20,
+      "events": 114,
+      "flag": "bullets"
+    },
+    {
+      "contents": 17889,
+      "events": 77717,
+      "flag": "casefold"
+    },
+    {
+      "contents": 10795,
+      "events": 70178,
+      "flag": "comma_split"
+    },
+    {
+      "contents": 257,
+      "events": 268,
+      "flag": "context_expansion"
+    },
+    {
+      "contents": 228,
+      "events": 228,
+      "flag": "exact_name_join"
+    },
+    {
+      "contents": 26,
+      "events": 26,
+      "flag": "final_period"
+    },
+    {
+      "contents": 375,
+      "events": 2163,
+      "flag": "flat_brackets"
+    },
+    {
+      "contents": 457,
+      "events": 2834,
+      "flag": "json_array"
+    },
+    {
+      "contents": 1,
+      "events": 5,
+      "flag": "pipe_list"
+    },
+    {
+      "contents": 1940,
+      "events": 2249,
+      "flag": "possible_list"
+    },
+    {
+      "contents": 5,
+      "events": 35,
+      "flag": "quoted_list"
+    },
+    {
+      "contents": 4,
+      "events": 11,
+      "flag": "quotes"
+    },
+    {
+      "contents": 5,
+      "events": 5,
+      "flag": "unicode"
+    },
+    {
+      "contents": 9732,
+      "events": 52726,
+      "flag": "whitespace"
+    },
+    {
+      "contents": 2690,
+      "events": 2741,
+      "flag": "whole_label"
+    },
+    {
+      "contents": 99137,
+      "events": 220426,
+      "flag": "word_separator"
+    }
+  ],
+  "keyword_sources": 191,
+  "lost_contents": 308,
+  "lost_v1_by_reason_overlapping": [
+    {
+      "contents": 3,
+      "status": "external_url"
+    },
+    {
+      "contents": 285,
+      "status": "long_label"
+    },
+    {
+      "contents": 20,
+      "status": "placeholder"
+    }
+  ],
+  "multi_field": 2485,
+  "nested_keyword_contents": 19489,
+  "nested_only_contents": 19288,
+  "pairs_added": 381945,
+  "pairs_removed": 189204,
+  "pairs_same": 559060,
+  "source_coverage": [
+    {
+      "contents": 8954,
+      "events": 74995,
+      "kind": "keywords",
+      "pairs": 74855,
+      "terms": 31833
+    },
+    {
+      "contents": 164007,
+      "events": 874058,
+      "kind": "tags",
+      "pairs": 864737,
+      "terms": 85221
+    },
+    {
+      "contents": 491,
+      "events": 2528,
+      "kind": "topics",
+      "pairs": 2528,
+      "terms": 1980
+    }
+  ],
+  "statuses": [
+    {
+      "contents": 3,
+      "events": 3,
+      "family": "activation",
+      "status": "empty"
+    },
+    {
+      "contents": 213,
+      "events": 213,
+      "family": "activation",
+      "status": "empty_list"
+    },
+    {
+      "contents": 9,
+      "events": 9,
+      "family": "activation",
+      "status": "empty_object"
+    },
+    {
+      "contents": 73576,
+      "events": 347677,
+      "family": "activation",
+      "status": "kept"
+    },
+    {
+      "contents": 2,
+      "events": 2,
+      "family": "activation",
+      "status": "malformed_array"
+    },
+    {
+      "contents": 32,
+      "events": 32,
+      "family": "activation",
+      "status": "no_supported_leaf"
+    },
+    {
+      "contents": 25,
+      "events": 32,
+      "family": "activation",
+      "status": "non_string"
+    },
+    {
+      "contents": 786,
+      "events": 819,
+      "family": "activation",
+      "status": "null"
+    },
+    {
+      "contents": 2977,
+      "events": 6055,
+      "family": "activation",
+      "status": "unmapped_object_key"
+    },
+    {
+      "contents": 1,
+      "events": 1,
+      "family": "capability",
+      "status": "empty"
+    },
+    {
+      "contents": 625,
+      "events": 625,
+      "family": "capability",
+      "status": "empty_list"
+    },
+    {
+      "contents": 27471,
+      "events": 36480,
+      "family": "capability",
+      "status": "kept"
+    },
+    {
+      "contents": 6,
+      "events": 6,
+      "family": "capability",
+      "status": "non_string"
+    },
+    {
+      "contents": 61,
+      "events": 61,
+      "family": "capability",
+      "status": "null"
+    },
+    {
+      "contents": 828,
+      "events": 3091,
+      "family": "capability",
+      "status": "unmapped_object_key"
+    },
+    {
+      "contents": 1,
+      "events": 1,
+      "family": "capability",
+      "status": "unresolved_structure"
+    },
+    {
+      "contents": 4,
+      "events": 4,
+      "family": "capability",
+      "status": "withheld"
+    },
+    {
+      "contents": 2963,
+      "events": 2963,
+      "family": "classification",
+      "status": "empty"
+    },
+    {
+      "contents": 1278,
+      "events": 1283,
+      "family": "classification",
+      "status": "empty_list"
+    },
+    {
+      "contents": 201969,
+      "events": 472336,
+      "family": "classification",
+      "status": "kept"
+    },
+    {
+      "contents": 27,
+      "events": 27,
+      "family": "classification",
+      "status": "long_label"
+    },
+    {
+      "contents": 3,
+      "events": 3,
+      "family": "classification",
+      "status": "malformed_array"
+    },
+    {
+      "contents": 60,
+      "events": 73,
+      "family": "classification",
+      "status": "non_string"
+    },
+    {
+      "contents": 193,
+      "events": 193,
+      "family": "classification",
+      "status": "null"
+    },
+    {
+      "contents": 8,
+      "events": 8,
+      "family": "classification",
+      "status": "object_like"
+    },
+    {
+      "contents": 200,
+      "events": 230,
+      "family": "classification",
+      "status": "placeholder"
+    },
+    {
+      "contents": 28,
+      "events": 28,
+      "family": "classification",
+      "status": "symbols_or_control"
+    },
+    {
+      "contents": 1625,
+      "events": 5760,
+      "family": "classification",
+      "status": "unmapped_object_key"
+    },
+    {
+      "contents": 120,
+      "events": 247,
+      "family": "classification",
+      "status": "unresolved_structure"
+    },
+    {
+      "contents": 3,
+      "events": 3,
+      "family": "classification",
+      "status": "withheld"
+    },
+    {
+      "contents": 8,
+      "events": 8,
+      "family": "exclusion",
+      "status": "empty_list"
+    },
+    {
+      "contents": 2108,
+      "events": 5972,
+      "family": "exclusion",
+      "status": "kept"
+    },
+    {
+      "contents": 2,
+      "events": 2,
+      "family": "exclusion",
+      "status": "null"
+    },
+    {
+      "contents": 1,
+      "events": 1,
+      "family": "exclusion",
+      "status": "unmapped_object_key"
+    },
+    {
+      "contents": 8,
+      "events": 9,
+      "family": "keyword",
+      "status": "empty"
+    },
+    {
+      "contents": 772,
+      "events": 772,
+      "family": "keyword",
+      "status": "empty_list"
+    },
+    {
+      "contents": 7,
+      "events": 9,
+      "family": "keyword",
+      "status": "external_url"
+    },
+    {
+      "contents": 6,
+      "events": 8,
+      "family": "keyword",
+      "status": "fragment"
+    },
+    {
+      "contents": 172667,
+      "events": 951581,
+      "family": "keyword",
+      "status": "kept"
+    },
+    {
+      "contents": 328,
+      "events": 328,
+      "family": "keyword",
+      "status": "long_label"
+    },
+    {
+      "contents": 1,
+      "events": 1,
+      "family": "keyword",
+      "status": "malformed_array"
+    },
+    {
+      "contents": 618,
+      "events": 636,
+      "family": "keyword",
+      "status": "non_string"
+    },
+    {
+      "contents": 78,
+      "events": 78,
+      "family": "keyword",
+      "status": "null"
+    },
+    {
+      "contents": 4,
+      "events": 6,
+      "family": "keyword",
+      "status": "object_like"
+    },
+    {
+      "contents": 36,
+      "events": 70,
+      "family": "keyword",
+      "status": "placeholder"
+    },
+    {
+      "contents": 1,
+      "events": 3,
+      "family": "keyword",
+      "status": "symbols_or_control"
+    },
+    {
+      "contents": 447,
+      "events": 986,
+      "family": "keyword",
+      "status": "unmapped_object_key"
+    },
+    {
+      "contents": 3,
+      "events": 3,
+      "family": "keyword",
+      "status": "unresolved_structure"
+    },
+    {
+      "contents": 176,
+      "events": 176,
+      "family": "reference",
+      "status": "no_supported_leaf"
+    },
+    {
+      "contents": 12476,
+      "events": 20927,
+      "family": "reference",
+      "status": "source_reference"
+    },
+    {
+      "contents": 14,
+      "events": 14,
+      "family": "reference",
+      "status": "withheld"
+    }
+  ],
+  "supplementary": [
+    {
+      "contents": 159,
+      "events": 894,
+      "family": "activation",
+      "kind": "activation"
+    },
+    {
+      "contents": 283,
+      "events": 2781,
+      "family": "activation",
+      "kind": "activation_keyword"
+    },
+    {
+      "contents": 4,
+      "events": 4,
+      "family": "activation",
+      "kind": "context"
+    },
+    {
+      "contents": 1407,
+      "events": 4968,
+      "family": "activation",
+      "kind": "intent"
+    },
+    {
+      "contents": 530,
+      "events": 1715,
+      "family": "activation",
+      "kind": "match"
+    },
+    {
+      "contents": 253,
+      "events": 2685,
+      "family": "activation",
+      "kind": "routing"
+    },
+    {
+      "contents": 50645,
+      "events": 277822,
+      "family": "activation",
+      "kind": "trigger"
+    },
+    {
+      "contents": 4198,
+      "events": 33176,
+      "family": "activation",
+      "kind": "trigger_keyword"
+    },
+    {
+      "contents": 1039,
+      "events": 4987,
+      "family": "activation",
+      "kind": "trigger_phrase"
+    },
+    {
+      "contents": 347,
+      "events": 1213,
+      "family": "activation",
+      "kind": "use_case"
+    },
+    {
+      "contents": 21,
+      "events": 21,
+      "family": "activation",
+      "kind": "when"
+    },
+    {
+      "contents": 15581,
+      "events": 17411,
+      "family": "activation",
+      "kind": "when_to_use"
+    },
+    {
+      "contents": 126,
+      "events": 202,
+      "family": "capability",
+      "kind": "action"
+    },
+    {
+      "contents": 20,
+      "events": 85,
+      "family": "capability",
+      "kind": "action_description"
+    },
+    {
+      "contents": 38,
+      "events": 141,
+      "family": "capability",
+      "kind": "action_name"
+    },
+    {
+      "contents": 4,
+      "events": 19,
+      "family": "capability",
+      "kind": "action_purpose"
+    },
+    {
+      "contents": 2445,
+      "events": 8597,
+      "family": "capability",
+      "kind": "declared_capability"
+    },
+    {
+      "contents": 90,
+      "events": 177,
+      "family": "capability",
+      "kind": "declared_capability_description"
+    },
+    {
+      "contents": 61,
+      "events": 100,
+      "family": "capability",
+      "kind": "declared_capability_id"
+    },
+    {
+      "contents": 12,
+      "events": 60,
+      "family": "capability",
+      "kind": "declared_capability_name"
+    },
+    {
+      "contents": 22,
+      "events": 44,
+      "family": "capability",
+      "kind": "declared_capability_title"
+    },
+    {
+      "contents": 11271,
+      "events": 11271,
+      "family": "capability",
+      "kind": "edam_operation"
+    },
+    {
+      "contents": 260,
+      "events": 830,
+      "family": "capability",
+      "kind": "feature"
+    },
+    {
+      "contents": 1,
+      "events": 3,
+      "family": "capability",
+      "kind": "feature_description"
+    },
+    {
+      "contents": 4,
+      "events": 22,
+      "family": "capability",
+      "kind": "feature_title"
+    },
+    {
+      "contents": 548,
+      "events": 983,
+      "family": "capability",
+      "kind": "provides"
+    },
+    {
+      "contents": 18,
+      "events": 25,
+      "family": "capability",
+      "kind": "provides_capability"
+    },
+    {
+      "contents": 166,
+      "events": 314,
+      "family": "capability",
+      "kind": "provides_description"
+    },
+    {
+      "contents": 163,
+      "events": 310,
+      "family": "capability",
+      "kind": "provides_key"
+    },
+    {
+      "contents": 1268,
+      "events": 1268,
+      "family": "capability",
+      "kind": "purpose"
+    },
+    {
+      "contents": 11326,
+      "events": 11328,
+      "family": "capability",
+      "kind": "short_description"
+    },
+    {
+      "contents": 230,
+      "events": 701,
+      "family": "capability",
+      "kind": "task"
+    },
+    {
+      "contents": 47,
+      "events": 47,
+      "family": "classification",
+      "kind": "action_tag"
+    },
+    {
+      "contents": 122473,
+      "events": 125812,
+      "family": "classification",
+      "kind": "category"
+    },
+    {
+      "contents": 9,
+      "events": 11,
+      "family": "classification",
+      "kind": "category_tag"
+    },
+    {
+      "contents": 2313,
+      "events": 2316,
+      "family": "classification",
+      "kind": "document_type"
+    },
+    {
+      "contents": 40274,
+      "events": 43374,
+      "family": "classification",
+      "kind": "domain"
+    },
+    {
+      "contents": 11299,
+      "events": 25106,
+      "family": "classification",
+      "kind": "edam_topic"
+    },
+    {
+      "contents": 1771,
+      "events": 5522,
+      "family": "classification",
+      "kind": "framework"
+    },
+    {
+      "contents": 364,
+      "events": 1624,
+      "family": "classification",
+      "kind": "gigabrain_tag"
+    },
+    {
+      "contents": 2007,
+      "events": 4912,
+      "family": "classification",
+      "kind": "graph_area"
+    },
+    {
+      "contents": 2007,
+      "events": 2030,
+      "family": "classification",
+      "kind": "graph_domain"
+    },
+    {
+      "contents": 516,
+      "events": 610,
+      "family": "classification",
+      "kind": "graph_topic"
+    },
+    {
+      "contents": 490,
+      "events": 1903,
+      "family": "classification",
+      "kind": "label"
+    },
+    {
+      "contents": 15792,
+      "events": 18926,
+      "family": "classification",
+      "kind": "language"
+    },
+    {
+      "contents": 16047,
+      "events": 42651,
+      "family": "classification",
+      "kind": "platform"
+    },
+    {
+      "contents": 32,
+      "events": 45,
+      "family": "classification",
+      "kind": "profile_tag"
+    },
+    {
+      "contents": 47,
+      "events": 47,
+      "family": "classification",
+      "kind": "role_tag"
+    },
+    {
+      "contents": 217,
+      "events": 217,
+      "family": "classification",
+      "kind": "routing_category"
+    },
+    {
+      "contents": 99,
+      "events": 99,
+      "family": "classification",
+      "kind": "routing_domain"
+    },
+    {
+      "contents": 88,
+      "events": 547,
+      "family": "classification",
+      "kind": "scope_tag"
+    },
+    {
+      "contents": 66,
+      "events": 264,
+      "family": "classification",
+      "kind": "seo_keyword"
+    },
+    {
+      "contents": 1730,
+      "events": 4764,
+      "family": "classification",
+      "kind": "skill_alias"
+    },
+    {
+      "contents": 13227,
+      "events": 13227,
+      "family": "classification",
+      "kind": "subdomain"
+    },
+    {
+      "contents": 42,
+      "events": 255,
+      "family": "classification",
+      "kind": "task_keyword"
+    },
+    {
+      "contents": 6495,
+      "events": 15833,
+      "family": "classification",
+      "kind": "tech_stack"
+    },
+    {
+      "contents": 8287,
+      "events": 9516,
+      "family": "classification",
+      "kind": "technique"
+    },
+    {
+      "contents": 128,
+      "events": 217,
+      "family": "classification",
+      "kind": "technology"
+    },
+    {
+      "contents": 32783,
+      "events": 152461,
+      "family": "classification",
+      "kind": "tool"
+    },
+    {
+      "contents": 1353,
+      "events": 4326,
+      "family": "exclusion",
+      "kind": "anti_trigger"
+    },
+    {
+      "contents": 283,
+      "events": 934,
+      "family": "exclusion",
+      "kind": "negative_trigger"
+    },
+    {
+      "contents": 473,
+      "events": 712,
+      "family": "exclusion",
+      "kind": "when_not_to_use"
+    }
+  ],
+  "top_keywords": [
+    {
+      "base_form_count": 1,
+      "content_count": 6968,
+      "cross_scope_contents": 1,
+      "evidence_count": 6971,
+      "keyword": "saas",
+      "keyword_contents": 3,
+      "raw_form_count": 3,
+      "tag_contents": 6965,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 5428,
+      "cross_scope_contents": 2,
+      "evidence_count": 5656,
+      "keyword": "security",
+      "keyword_contents": 140,
+      "raw_form_count": 3,
+      "tag_contents": 5293,
+      "topic_contents": 4
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 5349,
+      "cross_scope_contents": 13,
+      "evidence_count": 5378,
+      "keyword": "automation",
+      "keyword_contents": 144,
+      "raw_form_count": 3,
+      "tag_contents": 5206,
+      "topic_contents": 2
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 5014,
+      "cross_scope_contents": 1,
+      "evidence_count": 5018,
+      "keyword": "api",
+      "keyword_contents": 110,
+      "raw_form_count": 5,
+      "tag_contents": 4905,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 4,
+      "content_count": 4810,
+      "cross_scope_contents": 1,
+      "evidence_count": 4815,
+      "keyword": "ai",
+      "keyword_contents": 82,
+      "raw_form_count": 9,
+      "tag_contents": 4727,
+      "topic_contents": 3
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 4345,
+      "cross_scope_contents": 3,
+      "evidence_count": 4367,
+      "keyword": "workflow",
+      "keyword_contents": 93,
+      "raw_form_count": 3,
+      "tag_contents": 4258,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 3986,
+      "cross_scope_contents": 0,
+      "evidence_count": 3986,
+      "keyword": "cis",
+      "keyword_contents": 1,
+      "raw_form_count": 3,
+      "tag_contents": 3985,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 3491,
+      "cross_scope_contents": 2,
+      "evidence_count": 3501,
+      "keyword": "testing",
+      "keyword_contents": 139,
+      "raw_form_count": 3,
+      "tag_contents": 3348,
+      "topic_contents": 6
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 3480,
+      "cross_scope_contents": 0,
+      "evidence_count": 3480,
+      "keyword": "specialized",
+      "keyword_contents": 0,
+      "raw_form_count": 3,
+      "tag_contents": 3480,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 3291,
+      "cross_scope_contents": 10,
+      "evidence_count": 3309,
+      "keyword": "mcp",
+      "keyword_contents": 139,
+      "raw_form_count": 6,
+      "tag_contents": 3156,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 3107,
+      "cross_scope_contents": 4,
+      "evidence_count": 3188,
+      "keyword": "design",
+      "keyword_contents": 68,
+      "raw_form_count": 3,
+      "tag_contents": 3037,
+      "topic_contents": 2
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2931,
+      "cross_scope_contents": 7,
+      "evidence_count": 2948,
+      "keyword": "research",
+      "keyword_contents": 86,
+      "raw_form_count": 3,
+      "tag_contents": 2848,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2750,
+      "cross_scope_contents": 0,
+      "evidence_count": 2752,
+      "keyword": "expert",
+      "keyword_contents": 7,
+      "raw_form_count": 3,
+      "tag_contents": 2743,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2674,
+      "cross_scope_contents": 0,
+      "evidence_count": 2678,
+      "keyword": "skill",
+      "keyword_contents": 103,
+      "raw_form_count": 5,
+      "tag_contents": 2571,
+      "topic_contents": 4
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2584,
+      "cross_scope_contents": 2,
+      "evidence_count": 2590,
+      "keyword": "database",
+      "keyword_contents": 43,
+      "raw_form_count": 3,
+      "tag_contents": 2540,
+      "topic_contents": 2
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2563,
+      "cross_scope_contents": 9,
+      "evidence_count": 2579,
+      "keyword": "architecture",
+      "keyword_contents": 148,
+      "raw_form_count": 4,
+      "tag_contents": 2406,
+      "topic_contents": 13
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2556,
+      "cross_scope_contents": 1,
+      "evidence_count": 2557,
+      "keyword": "python",
+      "keyword_contents": 61,
+      "raw_form_count": 4,
+      "tag_contents": 2494,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 2,
+      "content_count": 2530,
+      "cross_scope_contents": 0,
+      "evidence_count": 2642,
+      "keyword": "kubernetes",
+      "keyword_contents": 51,
+      "raw_form_count": 8,
+      "tag_contents": 2478,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2494,
+      "cross_scope_contents": 3,
+      "evidence_count": 2502,
+      "keyword": "cli",
+      "keyword_contents": 69,
+      "raw_form_count": 4,
+      "tag_contents": 2424,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2292,
+      "cross_scope_contents": 0,
+      "evidence_count": 2292,
+      "keyword": "artifact/skill",
+      "keyword_contents": 0,
+      "raw_form_count": 1,
+      "tag_contents": 2292,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2252,
+      "cross_scope_contents": 0,
+      "evidence_count": 2253,
+      "keyword": "analysis",
+      "keyword_contents": 53,
+      "raw_form_count": 4,
+      "tag_contents": 2200,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2097,
+      "cross_scope_contents": 2,
+      "evidence_count": 2104,
+      "keyword": "documentation",
+      "keyword_contents": 118,
+      "raw_form_count": 3,
+      "tag_contents": 1982,
+      "topic_contents": 2
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2070,
+      "cross_scope_contents": 3,
+      "evidence_count": 2091,
+      "keyword": "performance",
+      "keyword_contents": 150,
+      "raw_form_count": 3,
+      "tag_contents": 1924,
+      "topic_contents": 8
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2057,
+      "cross_scope_contents": 0,
+      "evidence_count": 2057,
+      "keyword": "linux",
+      "keyword_contents": 12,
+      "raw_form_count": 3,
+      "tag_contents": 2045,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 2045,
+      "cross_scope_contents": 0,
+      "evidence_count": 2508,
+      "keyword": "backend",
+      "keyword_contents": 36,
+      "raw_form_count": 3,
+      "tag_contents": 2009,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1965,
+      "cross_scope_contents": 0,
+      "evidence_count": 1975,
+      "keyword": "compliance",
+      "keyword_contents": 34,
+      "raw_form_count": 3,
+      "tag_contents": 1934,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1957,
+      "cross_scope_contents": 2,
+      "evidence_count": 1966,
+      "keyword": "audit",
+      "keyword_contents": 101,
+      "raw_form_count": 3,
+      "tag_contents": 1861,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 2,
+      "content_count": 1911,
+      "cross_scope_contents": 1,
+      "evidence_count": 1918,
+      "keyword": "github",
+      "keyword_contents": 50,
+      "raw_form_count": 5,
+      "tag_contents": 1864,
+      "topic_contents": 2
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1885,
+      "cross_scope_contents": 11,
+      "evidence_count": 1899,
+      "keyword": "productivity",
+      "keyword_contents": 11,
+      "raw_form_count": 3,
+      "tag_contents": 1878,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1841,
+      "cross_scope_contents": 4,
+      "evidence_count": 1851,
+      "keyword": "quality",
+      "keyword_contents": 53,
+      "raw_form_count": 3,
+      "tag_contents": 1793,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1821,
+      "cross_scope_contents": 0,
+      "evidence_count": 1821,
+      "keyword": "mitre-attack",
+      "keyword_contents": 1,
+      "raw_form_count": 2,
+      "tag_contents": 1820,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1819,
+      "cross_scope_contents": 4,
+      "evidence_count": 1824,
+      "keyword": "planning",
+      "keyword_contents": 57,
+      "raw_form_count": 3,
+      "tag_contents": 1762,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1800,
+      "cross_scope_contents": 0,
+      "evidence_count": 1926,
+      "keyword": "frontend",
+      "keyword_contents": 41,
+      "raw_form_count": 3,
+      "tag_contents": 1758,
+      "topic_contents": 2
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1782,
+      "cross_scope_contents": 0,
+      "evidence_count": 1782,
+      "keyword": "domain/skills",
+      "keyword_contents": 0,
+      "raw_form_count": 1,
+      "tag_contents": 1782,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 2,
+      "content_count": 1771,
+      "cross_scope_contents": 4,
+      "evidence_count": 1777,
+      "keyword": "devops",
+      "keyword_contents": 33,
+      "raw_form_count": 4,
+      "tag_contents": 1737,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1749,
+      "cross_scope_contents": 2,
+      "evidence_count": 1754,
+      "keyword": "git",
+      "keyword_contents": 53,
+      "raw_form_count": 3,
+      "tag_contents": 1697,
+      "topic_contents": 2
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1744,
+      "cross_scope_contents": 7,
+      "evidence_count": 1753,
+      "keyword": "debugging",
+      "keyword_contents": 39,
+      "raw_form_count": 3,
+      "tag_contents": 1706,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 2,
+      "content_count": 1740,
+      "cross_scope_contents": 2,
+      "evidence_count": 1744,
+      "keyword": "typescript",
+      "keyword_contents": 115,
+      "raw_form_count": 5,
+      "tag_contents": 1624,
+      "topic_contents": 3
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1731,
+      "cross_scope_contents": 2,
+      "evidence_count": 1736,
+      "keyword": "monitoring",
+      "keyword_contents": 46,
+      "raw_form_count": 3,
+      "tag_contents": 1687,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1649,
+      "cross_scope_contents": 2,
+      "evidence_count": 1653,
+      "keyword": "react",
+      "keyword_contents": 76,
+      "raw_form_count": 5,
+      "tag_contents": 1573,
+      "topic_contents": 3
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1641,
+      "cross_scope_contents": 0,
+      "evidence_count": 1646,
+      "keyword": "optimization",
+      "keyword_contents": 94,
+      "raw_form_count": 3,
+      "tag_contents": 1551,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1614,
+      "cross_scope_contents": 8,
+      "evidence_count": 2098,
+      "keyword": "writing",
+      "keyword_contents": 20,
+      "raw_form_count": 3,
+      "tag_contents": 1594,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1588,
+      "cross_scope_contents": 3,
+      "evidence_count": 1594,
+      "keyword": "deployment",
+      "keyword_contents": 52,
+      "raw_form_count": 4,
+      "tag_contents": 1537,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1563,
+      "cross_scope_contents": 0,
+      "evidence_count": 1563,
+      "keyword": "omni enhanced",
+      "keyword_contents": 0,
+      "raw_form_count": 1,
+      "tag_contents": 1563,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1545,
+      "cross_scope_contents": 1,
+      "evidence_count": 1546,
+      "keyword": "ui",
+      "keyword_contents": 76,
+      "raw_form_count": 5,
+      "tag_contents": 1468,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 3,
+      "content_count": 1530,
+      "cross_scope_contents": 2,
+      "evidence_count": 1537,
+      "keyword": "code review",
+      "keyword_contents": 77,
+      "raw_form_count": 8,
+      "tag_contents": 1449,
+      "topic_contents": 6
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1508,
+      "cross_scope_contents": 0,
+      "evidence_count": 1508,
+      "keyword": "nist",
+      "keyword_contents": 3,
+      "raw_form_count": 2,
+      "tag_contents": 1505,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1501,
+      "cross_scope_contents": 0,
+      "evidence_count": 1976,
+      "keyword": "creative",
+      "keyword_contents": 4,
+      "raw_form_count": 3,
+      "tag_contents": 1497,
+      "topic_contents": 0
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1497,
+      "cross_scope_contents": 6,
+      "evidence_count": 1508,
+      "keyword": "review",
+      "keyword_contents": 120,
+      "raw_form_count": 4,
+      "tag_contents": 1380,
+      "topic_contents": 1
+    },
+    {
+      "base_form_count": 1,
+      "content_count": 1487,
+      "cross_scope_contents": 3,
+      "evidence_count": 1493,
+      "keyword": "memory",
+      "keyword_contents": 114,
+      "raw_form_count": 4,
+      "tag_contents": 1372,
+      "topic_contents": 2
+    }
+  ],
+  "v1": {
+    "contents": 144698,
+    "pairs": 748264,
+    "terms": 83376
+  },
+  "v2": {
+    "contents": 172667,
+    "pairs": 941005,
+    "terms": 107126
+  },
+  "v2_before_separator_and_form_rules": {
+    "contents": 172667,
+    "pairs": 941374,
+    "terms": 112200
+  },
+  "v2_tags_only": {
+    "contents": 144399,
+    "pairs": 747620,
+    "terms": 80389
+  },
+  "v2_without_possible_lists": {
+    "contents": 171061,
+    "pairs": 938756,
+    "terms": 105543
+  },
+  "withheld_declarations": 21
+}
